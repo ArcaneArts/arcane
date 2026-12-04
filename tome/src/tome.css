@@ -206,6 +206,18 @@ main { outline: none; }
 }
 .section-example { width: min(100%, 27rem); max-height: 17rem; overflow: auto; }
 .toast-example { position: relative; width: min(100%, 27rem); min-height: 15rem; display: grid; place-items: center; }
+.screen-specimen { width: 100%; height: 20rem; overflow: clip; border-radius: var(--arc-radius); }
+.screen-specimen-bar { min-height: 40px; display: flex; align-items: center; justify-content: space-between; gap: .25rem; font-size: .875rem; }
+.screen-specimen-bar strong { flex: 1; }
+.screen-specimen-side { padding: .75rem; color: var(--arc-muted); font-size: .75rem; }
+.screen-specimen-rows { display: grid; list-style: none; gap: .25rem; margin: 0; padding: .5rem .8rem; }
+.screen-specimen-rows li { border-radius: var(--arc-radius); background: var(--arc-surface); font-size: .84rem; padding: .9rem; }
+.screen-specimen-rows li[aria-current] { color: var(--arc-ink); background: var(--arc-soft); font-weight: 600; }
+.screen-specimen-fill { height: 100%; display: grid; align-content: center; place-items: center; }
+.screen-specimen-fill p { color: var(--arc-muted); font-size: .8rem; }
+.screen-art { display: grid; gap: .3rem; width: min(10rem, 90%); font-size: .72rem; }
+.screen-art span { padding: .25rem .4rem; border-radius: var(--arc-radius); background: var(--arc-soft); }
+.navigation-art { display: flex; align-items: center; justify-content: center; }
 .edition-form-fields { display: grid; gap: .875rem; padding-block: .75rem; }
 .edition-form-fields dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; }
 .edition-form-fields dd { margin: 0; overflow-wrap: anywhere; }

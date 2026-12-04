@@ -1,6 +1,6 @@
 import { expect } from '@playwright/test';
 
-async function sampleRows(page, rows) {
+export async function sampleRows(page, rows) {
   const screenshot = (await page.screenshot()).toString('base64');
   return page.evaluate(async ({ screenshot, rows }) => {
     const image = new Image();

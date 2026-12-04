@@ -58,11 +58,13 @@ export function AdaptiveDialog({ open, onOpenChange, title, description, trigger
             if (!trigger && opener.current?.isConnected) {
               event.preventDefault(); opener.current.focus({ preventScroll: true });
             }
-          }} onInteractOutside={event => event.preventDefault()}
-          onEscapeKeyDown={event => {
+          }} onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => event.preventDefault()}
+          onKeyDown={event => {
+            if (event.key !== 'Escape' || !(event.target instanceof Element) ||
+              event.target.closest('[role="menu"], [role="dialog"], [role="alertdialog"], [data-arc-escape-local]') !== panel.current) return;
             event.preventDefault();
-            const focusedDialog = event.target instanceof Element ? event.target.closest('[role="dialog"], [role="alertdialog"]') : null;
-            if (dismissal === 'outside' && (!focusedDialog || focusedDialog === panel.current)) onOpenChange(false);
+            event.stopPropagation();
+            if (dismissal === 'outside') onOpenChange(false);
           }}>
           <header className="arc-dialog-header">
             <EdgeBlur edge="top" tint={92} />
