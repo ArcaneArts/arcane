@@ -1,0 +1,14 @@
+{
+  "name": "arcane-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.15.1",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "tome": "node scripts/tome.mjs",
+    "tome:web": "pnpm --dir tome dev",
+    "tome:desktop": "pnpm --dir tome desktop",
+    "build": "pnpm --dir tome build",
+    "tome:check": "pnpm --dir tome catalog:check"
+  }
+}

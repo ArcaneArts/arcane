@@ -8,6 +8,8 @@
 
 ## Carry the decisions forward
 
+For React library or catalog work, read [Tome's field guide](tome/GUIDE.md). Every public component, including showcase primitives, ships with a discoverable entry, runnable example, adjustable parameters, and Markdown in the same change. Keep `packages/arcane` independent of `tome`. Screen demos compose the public components rather than copying their markup.
+
 Treat feedback on a particular app as evidence of a general design problem. The notes app and Prism were test cases, not templates. Keep the transferable decision in `SKILL.md` and put detailed techniques or visual examples in optional references.
 
 - **Flat shell, useful text.** Give the sidebar, header, footer, and content one continuous surface. Use spacing and alignment before dividers or boxes. Test whether a label helps someone decide or act; don't use status dots or sidebar footer text to fill space.

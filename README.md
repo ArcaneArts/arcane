@@ -1,11 +1,26 @@
 # Arcane
 
-Arcane is a collection of reusable skills for coding agents. Each skill bundles
+Arcane is a React component library, its interactive catalog **Tome**, and a collection of reusable skills for coding agents. Each skill bundles
 its instructions with any examples, references, and assets an agent needs to
 use it in another project. `ArcaneArts/Arcane` on `main` is the source of truth
 for these skills. `ArcaneArts/ArcaneArts` was their former home. The previous
 Arcane Flutter toolkit and its history are preserved on the `legacy` branch
 of this repository.
+
+## Run Tome
+
+From the repo root, with Node 22.13+ and pnpm 11:
+
+```sh
+pnpm install
+pnpm tome
+```
+
+On macOS, Windows, and graphical Linux sessions, the launcher runs Tome in a Tauri window. Install Rust and the [Tauri desktop prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS (on macOS, Xcode Command Line Tools). The first native build can take a few minutes. A headless session on Linux starts the local web server instead. If the desktop command fails, the launcher prints the error and starts Vite; open the local address it prints.
+
+Use `pnpm tome --web` to run only the web server, or `pnpm tome --desktop` to run only Tauri and see a native failure without fallback. `pnpm build` writes the static catalog to `tome/dist`. The Tauri development window uses loopback port 1420; the web-only command can pick another port if it is busy.
+
+Start with the [field guide](tome/GUIDE.md), [component and screen entries](tome/entries), and [public exports](packages/arcane/src/index.ts). Each entry keeps its Markdown, runnable example, and playground settings together. Run `pnpm tome:check` to check catalog coverage when adding a public component.
 
 ## Skills
 
