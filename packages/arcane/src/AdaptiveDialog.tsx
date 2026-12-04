@@ -1,0 +1,164 @@
+import { useRef, type PointerEvent, type ReactElement, type ReactNode } from 'react';
+import { Dialog } from 'radix-ui';
+import { ActionButton } from './ActionButton';
+import { EdgeBlur } from './EdgeBlur';
+
+export type AdaptiveDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  description: string;
+  trigger?: ReactElement;
+  placement?: 'adaptive' | 'center' | 'bottom';
+  dismissal?: 'outside' | 'explicit';
+  initialFocus?: 'title' | 'first-control';
+  children: ReactNode;
+  footer?: ReactNode;
+};
+
+export function AdaptiveDialog({ open, onOpenChange, title, description, trigger, placement = 'adaptive',
+  dismissal = 'outside', initialFocus = 'title', children, footer }: AdaptiveDialogProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  function startDrag(event: PointerEvent<HTMLDivElement>) {
+    if (dismissal !== 'outside' || !event.isPrimary || event.button !== 0) return;
+    drag.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function distance(event: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    if (!start || start.id !== event.pointerId) return 0;
+    const vertical = event.clientY - start.y;
+    return vertical > Math.abs(event.clientX - start.x) ? vertical : 0;
+  }
+
+  function resetDrag() {
+    drag.current = null;
+    panel.current?.style.removeProperty('--arc-dialog-offset');
+  }
+
+  return <Dialog.Root open={open} onOpenChange={onOpenChange}>
+    {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
+    <Dialog.Portal>
+      <div className="arc-dialog-layer" data-placement={placement}>
+        <Dialog.Overlay className="arc-dialog-overlay" onPointerDown={event => { if (dismissal === 'explicit') event.preventDefault(); }}
+          onClick={dismissal === 'outside' ? () => onOpenChange(false) : undefined} />
+        <Dialog.Content className="arc-dialog-panel" ref={panel} data-dismissal={dismissal}
+          onOpenAutoFocus={event => {
+            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            if (initialFocus === 'first-control') return;
+            event.preventDefault();
+            heading.current?.focus({ preventScroll: true });
+          }} onCloseAutoFocus={event => {
+            if (!trigger && opener.current?.isConnected) {
+              event.preventDefault(); opener.current.focus({ preventScroll: true });
+            }
+          }} onInteractOutside={event => event.preventDefault()}
+          onEscapeKeyDown={event => {
+            event.preventDefault();
+            const focusedDialog = event.target instanceof Element ? event.target.closest('[role="dialog"], [role="alertdialog"]') : null;
+            if (dismissal === 'outside' && (!focusedDialog || focusedDialog === panel.current)) onOpenChange(false);
+          }}>
+          <header className="arc-dialog-header">
+            <EdgeBlur edge="top" tint={92} />
+            {dismissal === 'outside' && <div className="arc-dialog-handle" aria-hidden="true" onPointerDown={startDrag}
+              onPointerMove={event => {
+                if (drag.current?.id === event.pointerId) panel.current?.style.setProperty('--arc-dialog-offset', `${distance(event)}px`);
+              }} onPointerUp={event => {
+                const dismiss = distance(event) > 80;
+                resetDrag();
+                if (dismiss) onOpenChange(false);
+              }} onLostPointerCapture={resetDrag} />}
+            <div className="arc-dialog-heading"><Dialog.Title ref={heading} tabIndex={-1}>{title}</Dialog.Title>
+              <Dialog.Close className="arc-action arc-dialog-close" aria-label="Close dialog">
+                <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+              </Dialog.Close></div>
+            <Dialog.Description>{description}</Dialog.Description>
+          </header>
+          <div className="arc-dialog-body">{children}</div>
+          {footer && <footer className="arc-dialog-footer"><EdgeBlur edge="bottom" tint={92} />{footer}</footer>}
+        </Dialog.Content>
+      </div>
+    </Dialog.Portal>
+  </Dialog.Root>;
+}
+
+type DialogActionProps = Pick<AdaptiveDialogProps, 'open' | 'onOpenChange' | 'title' | 'description' | 'trigger' | 'placement'> & {
+  cancelLabel?: string;
+  confirmLabel?: string;
+};
+
+export type ConfirmDialogProps = DialogActionProps & {
+  onConfirm: () => void;
+  destructive?: boolean;
+  verification?: { text: string; ignoreCase?: boolean };
+};
+
+export function ConfirmDialog({ onConfirm, destructive = false, verification, cancelLabel = 'Cancel',
+  confirmLabel = 'Confirm', ...dialog }: ConfirmDialogProps) {
+  return <AdaptiveDialog {...dialog} dismissal={verification ? 'explicit' : 'outside'}>
+    <ConfirmForm key={verification?.text} {...{ verification, destructive, confirmLabel, cancelLabel }}
+      onCancel={() => dialog.onOpenChange(false)} onConfirm={() => { dialog.onOpenChange(false); onConfirm(); }} />
+  </AdaptiveDialog>;
+}
+
+function ConfirmForm({ verification, destructive, confirmLabel, cancelLabel, onCancel, onConfirm }: {
+  verification: ConfirmDialogProps['verification']; destructive: boolean; confirmLabel: string; cancelLabel: string;
+  onCancel: () => void; onConfirm: () => void;
+}) {
+  const normalize = (text: string) => verification?.ignoreCase ? text.toLowerCase() : text;
+  return <form onSubmit={event => {
+    event.preventDefault();
+    const value = new FormData(event.currentTarget).get('verification');
+    if (!verification || typeof value === 'string' && normalize(value) === normalize(verification.text)) onConfirm();
+    else {
+      const field = event.currentTarget.elements.namedItem('verification');
+      if (field instanceof HTMLInputElement) {
+        field.setCustomValidity('Enter the verification text exactly as shown.');
+        field.reportValidity();
+      }
+    }
+  }}>
+    {verification && <label className="arc-dialog-field">Type <code>{verification.text}</code> to confirm
+      <input className="arc-control" name="verification" required autoComplete="off" onInput={event => event.currentTarget.setCustomValidity('')} />
+    </label>}
+    <div className="arc-dialog-actions"><ActionButton label={cancelLabel} onClick={onCancel} />
+      <ActionButton type="submit" label={confirmLabel} variant="solid" className={destructive ? 'arc-dialog-danger' : undefined} /></div>
+  </form>;
+}
+
+export type PromptDialogProps = DialogActionProps & {
+  fieldLabel: string;
+  kind?: 'text' | 'textarea' | 'email' | 'password';
+  initialValue?: string;
+  placeholder?: string;
+  maxLength?: number;
+  onConfirm: (value: string) => void;
+};
+
+export function PromptDialog({ fieldLabel, kind = 'text', initialValue = '', placeholder, maxLength, onConfirm,
+  cancelLabel = 'Cancel', confirmLabel = 'Save', ...dialog }: PromptDialogProps) {
+  const field = { name: 'value', className: 'arc-control', defaultValue: initialValue, placeholder, maxLength, required: true,
+    onInput: (event: React.FormEvent<HTMLInputElement | HTMLTextAreaElement>) => event.currentTarget.setCustomValidity('') };
+  return <AdaptiveDialog {...dialog} dismissal="explicit">
+    <form onSubmit={event => {
+      event.preventDefault();
+      const input = event.currentTarget.elements.namedItem('value');
+      if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+      const value = kind === 'password' ? input.value : input.value.trim();
+      if (!value) { input.setCustomValidity('Enter a value.'); input.reportValidity(); return; }
+      dialog.onOpenChange(false);
+      onConfirm(value);
+    }}>
+      <label className="arc-dialog-field">{fieldLabel}
+        {kind === 'textarea' ? <textarea {...field} rows={3} /> : <input {...field} type={kind} autoComplete={kind === 'password' ? 'new-password' : undefined} />}
+      </label>
+      <div className="arc-dialog-actions"><ActionButton label={cancelLabel} onClick={() => dialog.onOpenChange(false)} />
+        <ActionButton type="submit" label={confirmLabel} variant="solid" /></div>
+    </form>
+  </AdaptiveDialog>;
+}

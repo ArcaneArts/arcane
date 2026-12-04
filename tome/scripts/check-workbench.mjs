@@ -5,6 +5,7 @@ import { checkEdgeBlur } from './check-edge-blur.mjs';
 import { checkLayout, checkSectionAndForm } from './check-layout.mjs';
 import { checkInputs } from './check-inputs.mjs';
 import { checkActions } from './check-actions.mjs';
+import { checkDialogs } from './check-dialogs.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -18,6 +19,19 @@ async function checkTouchDismissal(browser, address) {
     await expect.poll(async () => (await dialog.boundingBox()).y).toBeGreaterThan(100);
     await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(dialog).toHaveCount(0);
+    await page.goto(`${address}/#/components/confirm-dialog`);
+    const opener = page.getByRole('button', { name: 'Delete proof' });
+    await opener.tap();
+    const confirmation = page.getByRole('dialog', { name: 'Delete proof?' });
+    const handle = await confirmation.locator('.arc-dialog-handle').boundingBox();
+    expect(handle).not.toBeNull();
+    const point = { x: Math.round(handle.x + handle.width / 2), y: Math.round(handle.y + handle.height / 2) };
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: point.x + 2, y: point.y + 100 }] });
+    await expect.poll(async () => (await confirmation.boundingBox()).y).toBeGreaterThan(point.y + 60);
+    await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(confirmation).toHaveCount(0);
+    await expect(page.getByRole('status')).toHaveText('Proof still on desk');
   } finally { await page.close(); }
 }
 
@@ -167,6 +181,7 @@ async function check(browserType, address) {
     await checkInputs(page, address);
     await checkActions(page, address);
     await checkSectionAndForm(page, address);
+    await checkDialogs(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });

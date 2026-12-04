@@ -46,8 +46,8 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 
 | Legacy source | Intended outcome |
 | --- | --- |
-| `component/dialog/dialog.dart`, `component/dialog/dialogs.dart`, `component/dialog/confirm.dart`, `component/dialog/confirm_text.dart` | **Open:** Dialog and Confirm Dialog with labeled actions, optional exact confirmation text, and adaptive placement. Dart launcher facade becomes React state, not a separate export. |
-| `component/dialog/text.dart`, `component/dialog/email.dart` | **Open:** Prompt Dialog with text/textarea and validated email. |
+| `component/dialog/dialog.dart`, `component/dialog/dialogs.dart`, `component/dialog/confirm.dart`, `component/dialog/confirm_text.dart` | [Adaptive Dialog](entries/adaptive-dialog/README.md), `AdaptiveDialog`, and [Confirm Dialog](entries/confirm-dialog/README.md), `ConfirmDialog`. Labeled actions, adaptive placement, and optional typed verification. React state replaces the launcher facade. |
+| `component/dialog/text.dart`, `component/dialog/email.dart` | [Prompt Dialog](entries/prompt-dialog/README.md), `PromptDialog`. Text, multiline, email and masked fields. |
 | `component/dialog/date.dart`, `component/dialog/date_multi.dart`, `component/dialog/date_range.dart`, `component/dialog/time.dart` | **Open:** Date and time pickers with single, multiple, and range selection as appropriate. |
 | `component/dialog/command.dart` | **Open:** Searchable, keyboard-driven Command Menu. |
 | `component/dialog/master_detail_dialog.dart` | **Open:** Master Detail Dialog with an in-place detail view at narrow widths. |
@@ -55,7 +55,7 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 | `component/dialog/toast.dart` | **Open:** Stackable, dismissible notifications with live announcements. |
 | `component/view/bar.dart`, `component/navigation/bottom_navigation_bar.dart`, `component/navigation/sidebar.dart`, `component/screen/navigation_screen.dart` | **Open:** Adaptive navigation, including sidebar toggle, top controls, bottom tabs, and live preview. Use Edge Blur for scrolling edges. |
 | `component/screen/abstract_screen.dart`, `component/screen/fill_screen.dart`, `component/screen/sliver_screen.dart` | **Open:** Screen Layout with header, body, optional footer and scroll/fill modes. Browser layout replaces slivers and screen lifecycle helpers. |
-| `component/screen/sheet.dart` | **Open:** Adaptive Sheet. Use the same dialog focus and dismissal infrastructure, with mobile placement. |
+| `component/screen/sheet.dart` | [Adaptive Dialog](entries/adaptive-dialog/README.md), `AdaptiveDialog`. The `bottom` placement uses the same focus and dismissal rules as the adaptive sheet. |
 | `component/screen/chat_screen.dart` | **Open:** Thread view and composed chat screen with grouped messages, sender/time, composer and loading states. |
 
 ## Collections, media and effects

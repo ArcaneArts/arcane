@@ -1,4 +1,5 @@
 export * from './ActionButton';
+export * from './AdaptiveDialog';
 export * from './ArcaneArtsLogo';
 export * from './ButtonPanel';
 export * from './Card';
