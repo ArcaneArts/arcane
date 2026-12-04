@@ -26,5 +26,6 @@ export * from './Section';
 export * from './Selector';
 export * from './SpecimenFrame';
 export * from './Tabbed';
+export * from './ThreadView';
 export * from './Tile';
 export * from './ToastStack';

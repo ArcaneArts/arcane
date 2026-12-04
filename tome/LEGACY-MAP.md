@@ -56,7 +56,7 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 | `component/view/bar.dart`, `component/navigation/bottom_navigation_bar.dart`, `component/navigation/sidebar.dart`, `component/screen/navigation_screen.dart` | [Adaptive Navigation](#/components/adaptive-navigation) uses collapsible sidebars, rails, drawers and bottom tabs. [Screen Layout](#/components/screen-layout) uses explicit bar slots instead of context injection; compose [Action Menu](#/components/action-menu) and [Action Button](#/components/action-button) for top controls and overflow. |
 | `component/screen/abstract_screen.dart`, `component/screen/fill_screen.dart`, `component/screen/sliver_screen.dart` | [Screen Layout](#/components/screen-layout) has pinned header and footer, sidebar, and scroll/fill modes. Browser layout replaces slivers and screen lifecycle helpers. |
 | `component/screen/sheet.dart` | [Adaptive Dialog](entries/adaptive-dialog/README.md), `AdaptiveDialog`. The `bottom` placement uses the same focus and dismissal rules as the adaptive sheet. |
-| `component/screen/chat_screen.dart` | **Open:** Thread view and composed chat screen with grouped messages, sender/time, composer and loading states. |
+| `component/screen/chat_screen.dart` | [Thread View](#/components/thread-view) groups by sender, day, and time gap. Try bubbles or tiles, message actions, loading, empty, and send failure. [Studio Chat](#/screens/studio-chat) composes channel navigation and retained message history. |
 
 ## Collections, media and effects
 

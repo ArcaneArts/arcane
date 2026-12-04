@@ -274,7 +274,7 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
 .arc-nav-sidebar-extra:last-child { margin-block-start: auto; }
 .arc-nav[data-rail=true] .arc-nav-sidebar { width: 3.75rem; }
 .arc-nav[data-rail=true] .arc-nav-sidebar-extra { display: none; }
-.arc-nav[data-side=end] .arc-screen-sidebar { order: 1; }
+.arc-nav[data-side=end] > .arc-screen > .arc-screen-sidebar { order: 1; }
 .arc-nav-links { display: flex; flex-direction: column; gap: .25rem; }
 .arc-nav-link.arc-action { min-width: 0; justify-content: start; white-space: normal; text-align: start; background: transparent; }
 .arc-nav-link.arc-action[aria-current=page] { background: var(--arc-soft); color: var(--arc-ink); }
@@ -284,8 +284,25 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
 .arc-nav-links[data-placement=drawer] .arc-nav-link,.arc-nav-links[data-placement=tabs] .arc-nav-link { min-height: 44px; }
 .arc-nav-links[data-placement=tabs] { flex-direction: row; overflow-x: auto; }
 .arc-nav-links[data-placement=tabs] .arc-nav-link { flex: 1 0 3.5rem; flex-direction: column; justify-content: center; gap: .2rem; padding: .35rem; font-size: .7rem; text-align: center; }
-.arc-nav:not([data-wide=drawer]) .arc-nav-menu,.arc-nav .arc-screen-bar[data-edge=bottom] { display: none; }
+.arc-nav:not([data-wide=drawer]) .arc-nav-menu,.arc-nav > .arc-screen > .arc-screen-pane > .arc-screen-bar[data-edge=bottom] { display: none; }
 @container arcane-navigation (max-width: 36rem) {
-  .arc-nav .arc-screen-sidebar,.arc-nav .arc-nav-toggle,.arc-nav[data-narrow=tabs] .arc-nav-menu { display: none; }
-  .arc-nav[data-narrow=drawer] .arc-nav-menu,.arc-nav[data-narrow=tabs] .arc-screen-bar[data-edge=bottom] { display: block; }
+  .arc-nav > .arc-screen > .arc-screen-sidebar,.arc-nav .arc-nav-toggle,.arc-nav[data-narrow=tabs] .arc-nav-menu { display: none; }
+  .arc-nav[data-narrow=drawer] .arc-nav-menu,.arc-nav[data-narrow=tabs] > .arc-screen > .arc-screen-pane > .arc-screen-bar[data-edge=bottom] { display: block; }
 }
+.arc-thread { padding: .8rem 1rem; font-size: .875rem; }
+.arc-thread ol { list-style: none; margin: 0; padding: 0; }
+.arc-thread-date { text-align: center; font-size: .72rem; color: var(--arc-muted); padding: .5rem 0; }
+.arc-thread-message { display: grid; justify-items: start; margin-block: .75rem 0; }
+.arc-thread-message[data-grouped=true] { margin-block-start: .25rem; }
+.arc-thread[data-variant=bubbles] .arc-thread-message[data-own=true] { justify-items: end; }
+.arc-thread-message header { display: flex; align-items: center; gap: .4rem; margin-block-end: .25rem; font-size: .76rem; }
+.arc-thread-message time { color: var(--arc-muted); }
+.arc-thread-message-line { display: flex; align-items: center; gap: .25rem; max-width: 100%; min-width: 0; }
+.arc-thread-message-body { overflow-wrap: anywhere; white-space: pre-wrap; }
+.arc-thread[data-variant=bubbles] .arc-thread-message-body { padding: .4rem .65rem; background: var(--arc-surface); border-radius: var(--arc-radius); }
+.arc-thread[data-variant=bubbles] .arc-thread-message[data-own=true] .arc-thread-message-body { background: var(--arc-soft); }
+.arc-thread-composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .4rem; }
+.arc-thread-composer textarea { resize: none; }
+.arc-thread-composer p { grid-column: 1 / -1; font-size: .75rem; margin: 0; color: var(--arc-muted); }
+.arc-thread-composer p:empty { margin-block-start: -.4rem; }
+.arc-thread-composer p[data-error=true] { color: var(--arc-danger); }
