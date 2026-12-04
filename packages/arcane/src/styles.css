@@ -390,3 +390,56 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
 .arc-markdown pre { padding: .7em .9em; }
 .arc-markdown table { border-collapse: collapse; }
 .arc-markdown table :is(th,td) { padding: .35em .65em; border-bottom: 1px solid var(--arc-line); }
+.arc-image-effect { position: relative; overflow: clip; }
+.arc-image-effect img { display: block; width: 100%; height: auto; }
+.arc-image-effect canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.arc-image-effect[data-renderer=image] canvas { visibility: hidden; }
+.arc-image-effect[data-renderer=canvas] img { opacity: 0; }
+.arc-glass { position: relative; }
+.arc-glass-backdrop, .arc-glass-finish { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.arc-glass-backdrop { background: var(--arc-bg); overflow: clip; }
+.arc-glass-content { position: relative; padding: 1rem; }
+.arc-glass-refraction { display: none; }
+.arc-animated-surface { display: grid; place-items: center; }
+.arc-animated-surface svg { display: block; width: 100%; height: auto; max-width: 20rem; }
+.arc-effect-art { opacity: var(--arc-effect-intensity); }
+@media (prefers-reduced-motion: no-preference) {
+  .arc-animated-surface[data-playing=true] .arc-effect-spin {
+    transform-origin: 0 0; animation: arc-effect-spin var(--arc-effect-duration) linear infinite;
+  }
+  .arc-animated-surface[data-playing=true] .arc-effect-fast { animation-duration: calc(var(--arc-effect-duration) / 5); }
+  .arc-animated-surface[data-playing=true] .arc-effect-slow { animation-duration: calc(var(--arc-effect-duration) * 2); }
+  .arc-animated-surface[data-playing=true] .arc-effect-wave {
+    transform-origin: 0 0; animation: arc-effect-wave calc(var(--arc-effect-duration) / 2) var(--arc-ease) infinite;
+    animation-delay: calc(var(--arc-effect-duration) * -.065 * var(--arc-effect-phase, 0));
+  }
+}
+@keyframes arc-effect-spin { to { transform: rotate(360deg); } }
+@keyframes arc-effect-wave { 0%,100% { transform: scale(.92); } 55% { transform: scale(1.08); opacity: .38; } }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .arc-glass:not([data-appearance=flat]) .arc-glass-backdrop {
+    background: color-mix(in srgb, var(--arc-bg) var(--arc-glass-tint), transparent);
+    -webkit-backdrop-filter: blur(var(--arc-glass-blur));
+    backdrop-filter: blur(var(--arc-glass-blur));
+  }
+  .arc-glass[data-appearance=ice] .arc-glass-backdrop {
+    -webkit-backdrop-filter: blur(var(--arc-glass-blur)) saturate(.75) brightness(1.18);
+    backdrop-filter: blur(var(--arc-glass-blur)) saturate(.75) brightness(1.18);
+  }
+  .arc-glass[data-appearance=sparkle] .arc-glass-backdrop {
+    -webkit-backdrop-filter: blur(calc(var(--arc-glass-blur) / 4)) saturate(1.25);
+    backdrop-filter: blur(calc(var(--arc-glass-blur) / 4)) saturate(1.25);
+  }
+  .arc-glass-refraction { display: block; width: 100%; height: 100%; opacity: .48; }
+  .arc-glass[data-appearance=liquid] .arc-glass-finish {
+    box-shadow: inset 0 1px 1px #fff7, inset 0 -1px 2px #a5d4ff70, inset 0 0 14px #6482af40;
+    background: linear-gradient(150deg,#e9f5ff38,transparent 22%,transparent 76%,#a2b7f328);
+  }
+  .arc-glass[data-appearance=ice] .arc-glass-finish {
+    background: repeating-linear-gradient(115deg,#cde4ff19 0 1px,transparent 2px 9px,#7caee01f 10px 14px);
+  }
+  .arc-glass[data-appearance=sparkle] .arc-glass-finish {
+    background: radial-gradient(circle at 25% 25%, #eaf6ff5c 0 .65px, transparent 1px) 0 0 / 13px 17px,
+      radial-gradient(circle at 70% 65%, #8fa9e99c 0 .5px, transparent 1px) 2px 4px / 19px 23px;
+  }
+}

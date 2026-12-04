@@ -224,6 +224,13 @@ main { outline: none; }
 .thread-art span:last-child { justify-self: end; }
 .collection-specimen { width: 100%; }
 .collection-specimen .arc-card { height: 100%; }
+.glass-specimen { position: relative; width: 100%; display: grid; place-items: center; min-height: 200px; border-radius: var(--arc-radius); overflow: clip; }
+.glass-specimen-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.glass-specimen-panel { text-align: center; min-width: min(210px, 100%); }
+.glass-specimen-panel h3 { margin: 0 0 10px; font-weight: 650; }
+.glass-thumbnail { border-radius: 10px; padding: 10px; background: var(--arc-bg); box-shadow: inset 0 1px 1px var(--arc-line); }
+.animated-specimen { width: 100%; border-radius: var(--arc-radius); background: radial-gradient(ellipse at center,#1e2235,#11121b 75%); }
+.animated-specimen .arc-animated-surface { max-width: 360px; margin: auto; }
 .collection-sample-row { display: block; font-size: .85rem; padding: .55rem .7rem; background: var(--arc-surface); border-radius: var(--arc-radius); }
 .edition-form-fields { display: grid; gap: .875rem; padding-block: .75rem; }
 .edition-form-fields dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; }
