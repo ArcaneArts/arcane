@@ -3,8 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./styles.css": "./src/styles.css" },
-  "peerDependencies": { "react": "^19", "react-dom": "^19" },
-  "dependencies": { "@radix-ui/react-collapsible": "^1.1.12" },
-  "devDependencies": { "@types/react": "^19" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "dependencies": {
+    "@radix-ui/react-collapsible": "^1.1.12",
+    "radix-ui": "^1.8.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19"
+  }
 }

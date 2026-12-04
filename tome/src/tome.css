@@ -168,6 +168,10 @@ main { outline: none; }
 .input-example { width: min(100%, 24rem); display: grid; gap: .6rem; }
 .input-example :is(output,ul,p) { margin: 0; color: var(--arc-muted); font-size: 13px; }
 .input-example ul { padding-inline-start: 1rem; list-style: disc; }
+.control-example { display: grid; justify-items: center; gap: .6rem; }
+.control-example output,.floating-example output { color: var(--arc-muted); font-size: 13px; }
+.floating-example { display: grid; align-content: end; justify-items: end; gap: 12px; min-height: 9rem; width: min(100%,20rem); }
+.entry-art .floating-example { min-height: 0; padding-inline: 14px; }
 
 @media (max-width:980px) { .shell { --rail-inset: 12px; --workspace-gutter: 22px; } .shell-content { grid-template-columns: 156px minmax(0,1fr); } }
 @media (max-width:760px) { .bench { grid-template-columns: minmax(0,1fr); } }

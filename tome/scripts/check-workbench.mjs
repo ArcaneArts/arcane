@@ -4,6 +4,7 @@ import { preview } from 'vite';
 import { checkEdgeBlur } from './check-edge-blur.mjs';
 import { checkLayout } from './check-layout.mjs';
 import { checkInputs } from './check-inputs.mjs';
+import { checkActions } from './check-actions.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -164,6 +165,7 @@ async function check(browserType, address) {
     await expect(dialog).toHaveAccessibleName('Edge Blur');
     await checkLayout(page, address);
     await checkInputs(page, address);
+    await checkActions(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });
