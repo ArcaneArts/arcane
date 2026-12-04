@@ -1,4 +1,5 @@
 export * from './ActionButton';
+export * from './ArcaneArtsLogo';
 export * from './ButtonPanel';
 export * from './Card';
 export * from './CycleButton';
@@ -14,6 +15,7 @@ export * from './FormField';
 export * from './Gutter';
 export * from './ParameterField';
 export * from './SearchField';
+export * from './Section';
 export * from './Selector';
 export * from './SpecimenFrame';
 export * from './Tabbed';

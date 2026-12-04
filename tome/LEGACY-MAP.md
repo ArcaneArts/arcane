@@ -23,17 +23,17 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 | `component/view/center_body.dart` | [Empty State](entries/empty-state/README.md), `EmptyState`. Centered icon, message, and optional action. |
 | `component/layout/button_panel.dart` | [Button Panel](entries/button-panel/README.md), `ButtonPanel`. Group labeled actions. |
 | `component/layout/form_header.dart`, `component/form/field_wrapper.dart` | [Form Field](entries/form-field/README.md), `FormField`. Shared label, description, input and multiline variants, and validation. |
-| `component/layout/section.dart` | **Open:** Sticky section bar, expandable section, glass behind a pinned heading. Compose with Expander and Edge Blur. |
+| `component/layout/section.dart` | [Section](entries/section/README.md), `Section`. Sticky or inline, with optional disclosure and Edge Blur. |
 | `component/layout/tabs.dart`, `util/fixed_tabs.dart` | [Tabbed](entries/tabbed/README.md), `Tabbed`. Both placements and optional kept-mounted panels. |
 | `component/delegate/card.dart`, `component/view/card_section.dart` | [Card](entries/card/README.md), `Card`. Soft, outline and dashed variants with leading/trailing content. |
 | `component/view/tile.dart`, `util/glass_magic_tile.dart` | [Tile](entries/tile/README.md), `Tile`. Plain, action, switch, mixed checkbox, and glass variants. |
-| `component/view/logo.dart` | **Open:** Brand mark with a text alternative. |
+| `component/view/logo.dart` | [Arcane Arts Logo](entries/arcane-arts-logo/README.md), `ArcaneArtsLogo`. Original vector artwork, sizing, tint and text alternative. |
 
 ## Inputs and fields
 
 | Legacy source | Intended outcome |
 | --- | --- |
-| `component/form/field.dart`, `component/form/provider.dart` | **Open:** Form demo. Demonstrate keyed data, validation and controlled field values. React form state and native submit replace Flutter provider/listener adapters. |
+| `component/form/field.dart`, `component/form/provider.dart` | [Edition Form](entries/edition-form/README.md) composes `Section`, `FormField` and `ActionButton`. Typed nested data, validation and a review step replace Flutter provider and listener adapters. |
 | `component/form/node/bool.dart`, `component/form/node/color.dart`, `component/form/node/date.dart`, `component/form/node/enum.dart`, `component/form/node/string.dart`, `component/form/node/time.dart` | [Form Field](entries/form-field/README.md), `FormField`, and [Selector](entries/selector/README.md), `Selector`. Switch, checkbox, color, date, time, choice, single-line, and multiline variants. |
 | `component/input/icon_button.dart`, `util/underline_text_button.dart` | [Action Button](entries/action-button/README.md), `ActionButton`. Icon-only and inline text variants, disabled and pressed states. |
 | `component/input/fab.dart` | [Floating Actions](entries/floating-actions/README.md), `FloatingActions`, and Action Button for a single command. |

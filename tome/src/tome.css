@@ -204,3 +204,8 @@ main { outline: none; }
   .entry-card,.playground-dialog,.playground-overlay { animation: none; }
   .shell [data-slot],.playground-dialog [data-slot],.library-nav a,.entry-art { transition: none; }
 }
+.section-example { width: min(100%, 27rem); max-height: 17rem; overflow: auto; }
+.edition-form-fields { display: grid; gap: .875rem; padding-block: .75rem; }
+.edition-form-fields dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; }
+.edition-form-fields dd { margin: 0; overflow-wrap: anywhere; }
+.edition-form-actions { display: flex; justify-content: end; gap: .5rem; padding-block: .75rem; }

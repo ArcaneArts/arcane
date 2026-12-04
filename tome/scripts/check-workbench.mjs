@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { chromium, webkit, expect } from '@playwright/test';
 import { preview } from 'vite';
 import { checkEdgeBlur } from './check-edge-blur.mjs';
-import { checkLayout } from './check-layout.mjs';
+import { checkLayout, checkSectionAndForm } from './check-layout.mjs';
 import { checkInputs } from './check-inputs.mjs';
 import { checkActions } from './check-actions.mjs';
 
@@ -166,6 +166,7 @@ async function check(browserType, address) {
     await checkLayout(page, address);
     await checkInputs(page, address);
     await checkActions(page, address);
+    await checkSectionAndForm(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });
