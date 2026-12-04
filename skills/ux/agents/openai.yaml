@@ -1,0 +1,6 @@
+interface:
+  display_name: "$ux"
+  short_description: "Apply UX defaults when building or changing a UI"
+  default_prompt: "Use $ux before making UI changes. Fill in missing design decisions without overriding the project's rules."
+policy:
+  allow_implicit_invocation: true
