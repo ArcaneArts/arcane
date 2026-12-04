@@ -59,6 +59,26 @@
 .arc-picker-dates { list-style: none; margin: .5rem 0 1rem; padding: 0; }
 .arc-picker-dates li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .arc-picker-notice { margin-block: .25rem; min-height: 1em; font-size: .8rem; color: var(--arc-muted); }
+.arc-command { display: grid; gap: .625rem; }
+.arc-command ul { list-style: none; max-height: 16rem; overflow: auto; padding: 0; margin: 0; }
+.arc-command [role=option],.arc-master-item { padding: .65rem; border-radius: var(--arc-radius); }
+.arc-command [role=option] { cursor: pointer; }
+.arc-command [aria-selected=true],.arc-master-item[aria-current=true] { background: var(--arc-soft); }
+.arc-command [aria-disabled=true] { color: var(--arc-muted); cursor: not-allowed; }
+.arc-master-detail { display: grid; grid-template-columns: minmax(8rem, 35%) minmax(0, 1fr); gap: 1rem; }
+.arc-master-detail[data-single=true] { grid-template-columns: minmax(0, 1fr); }
+.arc-master-list { display: grid; align-content: start; gap: .25rem; }
+.arc-master-item { display: flex; gap: .4rem; align-items: center; width: 100%; text-align: start; border: 0; font: inherit; background: none; color: inherit; cursor: pointer; }
+.arc-master-item small { display: block; font-size: .8rem; color: var(--arc-muted); }
+.arc-master-panel h3 { margin: .5rem 0; }
+.arc-master-detail .arc-master-back { display: none; }
+@media (max-width: 640px) {
+  .arc-master-detail { grid-template-columns: minmax(0, 1fr); }
+  .arc-master-detail[data-single=false][data-show-detail=false] .arc-master-panel,
+  .arc-master-detail[data-show-detail=true] .arc-master-list { display: none; }
+  .arc-master-detail .arc-master-back { display: inline-flex; }
+  .arc-master-item { min-height: 44px; }
+}
 .arc-action.arc-dialog-danger { background: var(--arc-danger); color: var(--arc-on-danger); }
 .arc-dialog-layer[data-placement=bottom] { place-items: end center; }
 .arc-dialog-layer[data-placement=bottom] .arc-dialog-panel { border-end-start-radius: 0; border-end-end-radius: 0; }

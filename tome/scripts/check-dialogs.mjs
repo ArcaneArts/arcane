@@ -119,3 +119,49 @@ export async function checkDateTimeDialog(page, address) {
     await expect(page.getByRole('status')).toHaveText('15:09:23');
   }
 }
+
+export async function checkSelectionDialogs(page, address) {
+  for (const width of [1240, 390]) {
+    await page.setViewportSize({ width, height: 680 });
+    await page.goto(`${address}/#/components/command-menu`);
+    const opener = page.getByRole('button', { name: 'Find a command' });
+    await opener.click();
+    const command = page.getByRole('dialog', { name: 'Proof commands' });
+    const search = command.getByRole('combobox');
+    await expect(search).toBeFocused();
+    await search.fill('release');
+    await expect(command.getByRole('option')).toHaveCount(1);
+    await expect(command.getByRole('option', { name: 'Publish proof' })).toBeDisabled();
+    await search.press('Enter');
+    await expect(command).toBeVisible();
+    await search.fill('invalid command');
+    await expect(command.getByRole('status')).toHaveText('No matching commands.');
+    await search.fill('proof');
+    await search.press('ArrowDown');
+    await expect(command.getByRole('option', { selected: true })).toHaveText('Archive proof');
+    await search.press('Enter');
+    await expect(opener).toBeFocused();
+    await expect(page.getByRole('status')).toHaveText('Ran archive');
+
+    await page.goto(`${address}/#/components/master-detail-dialog`);
+    await page.getByRole('button', { name: 'Open edition parts' }).click();
+    const detail = page.getByRole('dialog', { name: 'Edition parts' });
+    const list = detail.getByRole('navigation', { name: 'Details list' });
+    const cover = list.getByRole('button', { name: 'Cover 1 sheet' });
+    await cover.press('Enter');
+    const toggle = detail.getByRole('switch', { name: 'Include cover proof' });
+    await toggle.uncheck();
+    if (width === 390) {
+      await expect(list).toBeHidden();
+      await detail.getByRole('button', { name: 'Back to list' }).click();
+      await expect(cover).toBeFocused();
+      await expect(toggle).toBeHidden();
+    } else {
+      await expect(list).toBeVisible();
+      await list.getByRole('button', { name: 'Interior 12 pages' }).click();
+    }
+    await cover.click();
+    await expect(toggle).not.toBeChecked();
+    await detail.getByRole('button', { name: 'Close dialog' }).click();
+  }
+}

@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent, type ReactElement, type ReactNode } from 'react';
+import { useRef, type PointerEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { Dialog } from 'radix-ui';
 import { ActionButton } from './ActionButton';
 import { EdgeBlur } from './EdgeBlur';
@@ -11,7 +11,7 @@ export type AdaptiveDialogProps = {
   trigger?: ReactElement;
   placement?: 'adaptive' | 'center' | 'bottom';
   dismissal?: 'outside' | 'explicit';
-  initialFocus?: 'title' | 'first-control';
+  initialFocus?: 'title' | 'first-control' | RefObject<HTMLElement | null>;
   children: ReactNode;
   footer?: ReactNode;
 };
@@ -52,7 +52,8 @@ export function AdaptiveDialog({ open, onOpenChange, title, description, trigger
             opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
             if (initialFocus === 'first-control') return;
             event.preventDefault();
-            heading.current?.focus({ preventScroll: true });
+            const destination = initialFocus === 'title' ? heading.current : initialFocus.current ?? heading.current;
+            destination?.focus({ preventScroll: true });
           }} onCloseAutoFocus={event => {
             if (!trigger && opener.current?.isConnected) {
               event.preventDefault(); opener.current.focus({ preventScroll: true });
