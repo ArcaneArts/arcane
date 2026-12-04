@@ -222,6 +222,9 @@ main { outline: none; }
 .studio-chat-specimen { height: 25rem; }
 .thread-art span { width: fit-content; }
 .thread-art span:last-child { justify-self: end; }
+.collection-specimen { width: 100%; }
+.collection-specimen .arc-card { height: 100%; }
+.collection-sample-row { display: block; font-size: .85rem; padding: .55rem .7rem; background: var(--arc-surface); border-radius: var(--arc-radius); }
 .edition-form-fields { display: grid; gap: .875rem; padding-block: .75rem; }
 .edition-form-fields dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .35rem 1rem; }
 .edition-form-fields dd { margin: 0; overflow-wrap: anywhere; }

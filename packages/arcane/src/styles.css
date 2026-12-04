@@ -306,3 +306,20 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
 .arc-thread-composer p { grid-column: 1 / -1; font-size: .75rem; margin: 0; color: var(--arc-muted); }
 .arc-thread-composer p:empty { margin-block-start: -.4rem; }
 .arc-thread-composer p[data-error=true] { color: var(--arc-danger); }
+.arc-collection { display: grid; gap: .65rem; container: arcane-collection / inline-size; }
+.arc-collection-items { --arc-collection-tracks: var(--arc-collection-columns); display: grid; grid-template-columns: repeat(var(--arc-collection-tracks), minmax(0, 1fr)); gap: var(--arc-collection-gap); list-style: none; margin: 0; padding: 0; }
+.arc-collection[data-layout=list] .arc-collection-items { grid-template-columns: minmax(0, 1fr); }
+.arc-collection-items > li { min-width: 0; overflow-wrap: anywhere; }
+.arc-collection[data-layout=quilt] .arc-collection-items > li { grid-column: span min(var(--arc-collection-span), var(--arc-collection-tracks)); grid-row: span var(--arc-collection-rows); }
+@container arcane-collection (max-width: 32rem) {
+  .arc-collection-items { --arc-collection-tracks: min(2, var(--arc-collection-columns)); }
+}
+@container arcane-collection (max-width: 15rem) {
+  .arc-collection-items { --arc-collection-tracks: 1; }
+  .arc-collection[data-layout=quilt] .arc-collection-items > li { grid-row: auto; }
+}
+.arc-refresh { display: grid; gap: .7rem; }
+.arc-refresh-control { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .75rem; }
+.arc-refresh-control > [role=status] { color: var(--arc-muted); font-size: .8rem; }
+.arc-refresh-control > [data-error=true] { color: var(--arc-danger); }
+.arc-refresh-control > [aria-disabled=true] { opacity: .55; cursor: default; }

@@ -62,10 +62,10 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 
 | Legacy source | Intended outcome |
 | --- | --- |
-| `component/collection/collection.dart`, `component/collection/section.dart`, `component/layout/carpet.dart` | **Open:** Collection with section headings, list/grid and mixed-span layouts. CSS grid replaces the Flutter placement engine; no renderer classes become exports. |
+| `component/collection/collection.dart`, `component/collection/section.dart`, `component/layout/carpet.dart` | [Collection](#/components/collection) uses [Section](#/components/section) for headings and supports list, grid and authored quilt spans. Compose [Refresh Region](#/components/refresh-region) for paging in both directions; CSS grid replaces runtime packing. |
 | `component/collection/card_carousel.dart`, `util/parallax_flow_delegate.dart` | **Open:** Card Carousel with scroll snap, keyboard navigation and optional parallax. |
 | `util/better_list_view.dart` | **Open:** Reorderable list. Drag plus accessible explicit move controls. |
-| `component/support/refresher.dart` | **Open:** Async refresh/pagination behaviors with pending/error feedback and explicit controls. |
+| `component/support/refresher.dart` | [Refresh Region](#/components/refresh-region) uses explicit top and bottom actions, with pending, retry, and end-of-list states. |
 | `component/view/data_table.dart`, `component/view/static_table.dart` | **Open:** Data Table and static variant, with sorting, column sizing and horizontally scrollable overflow. |
 | `component/view/image.dart`, `component/support/future_image_provider_builder.dart`, `util/appearance/unicorn.dart` | **Open:** Image View with fit, loading placeholder and fallback. The Dart provider and ThumbHash sampler are not separate exports. |
 | `component/view/markdown.dart`, `util/force_markdown.dart` | **Open:** Markdown View. Selectable text, safe links, code, and tables. |

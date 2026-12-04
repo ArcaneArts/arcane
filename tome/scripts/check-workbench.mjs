@@ -9,6 +9,7 @@ import { checkDateTimeDialog, checkDialogs, checkSelectionDialogs } from './chec
 import { checkMenus, checkTouchMenu } from './check-menus.mjs';
 import { checkNavigation } from './check-navigation.mjs';
 import { checkThread } from './check-thread.mjs';
+import { checkCollections } from './check-collections.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -191,6 +192,7 @@ async function check(browserType, address) {
     await checkMenus(page, address);
     await checkNavigation(page, address, { verifyPixels: browserType === chromium });
     await checkThread(page, address);
+    await checkCollections(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });
