@@ -1,4 +1,4 @@
-Tome is Arcane's working component catalog. **Components** contains the public React controls and the two primitives used to showcase them. **Screens** puts the controls together in a reader and a print queue.
+Tome is Arcane's working component catalog. **Components** contains the public React library, including the primitives that showcase it. **Screens** puts those components together in Reading Desk, Print Queue, Edition Form, Studio Chat, and Proof Lab.
 
 ## Use a specimen
 

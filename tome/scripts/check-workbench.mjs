@@ -14,6 +14,7 @@ import { checkOrder } from './check-order.mjs';
 import { checkContent } from './check-content.mjs';
 import { checkImageEffects } from './check-image-effects.mjs';
 import { checkAnimatedSurface } from './check-animated-surface.mjs';
+import { checkProofLab } from './check-proof-lab.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -201,6 +202,7 @@ async function check(browserType, address) {
     await checkContent(page, address);
     await checkImageEffects(page, address, { verifyBlurPixels: browserType === chromium });
     await checkAnimatedSurface(page, address);
+    await checkProofLab(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });
