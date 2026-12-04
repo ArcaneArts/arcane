@@ -100,3 +100,31 @@
 .arc-button-panel[data-compact=true] .arc-action { min-height: 32px; padding-inline: .55rem; }
 @media (hover:hover) { .arc-action:not(:disabled):hover { background: color-mix(in srgb, var(--arc-ink) 8%, var(--arc-soft)); } }
 @media (pointer:coarse) { .arc-button-panel .arc-action { min-height: 44px; } }
+.arc-control { box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px; padding: .5rem .7rem; border: 1px solid var(--arc-line); border-radius: var(--arc-radius); background: var(--arc-bg); color: var(--arc-ink); font: inherit; }
+textarea.arc-control { min-height: 5rem; resize: vertical; }
+.arc-control:focus-visible,.arc-field-toggle:focus-visible,.arc-radio-card:has(:focus-visible) { outline: 2px solid var(--arc-accent); outline-offset: 2px; }
+.arc-control:disabled,.arc-selector:disabled { opacity: .55; }
+.arc-control[aria-invalid=true] { border-color: light-dark(#b4232f,#f59098); }
+.arc-editable { display: grid; gap: .5rem; }
+.arc-editable-value,.arc-editable-trigger > span:first-child { overflow-wrap: anywhere; }
+.arc-editable-trigger { text-align: start; justify-content: space-between; width: 100%; }
+.arc-editable-hint { color: var(--arc-muted); font-size: .75rem; }
+.arc-editable-actions,.arc-search { display: flex; gap: .5rem; }
+.arc-search input { flex: 1; }
+.arc-search input::-webkit-search-cancel-button { display: none; }
+.arc-form-field,.arc-selector { min-width: 0; display: grid; gap: .35rem; border: 0; padding: 0; margin: 0; font-size: .875rem; }
+.arc-form-field > label,.arc-selector > legend { font-weight: 600; }
+.arc-form-field small,.arc-radio-card small { display: block; font-size: .8rem; color: var(--arc-muted); }
+.arc-form-field .arc-field-error { margin: 0; color: light-dark(#b4232f,#f9aeb3); font-size: .8rem; }
+.arc-control[type=color] { width: 4rem; }
+.arc-field-toggle,.arc-radio-card input { accent-color: var(--arc-accent); }
+.arc-field-toggle { width: 20px; height: 20px; margin: 0; }
+.arc-field-toggle[role=switch] { appearance: none; display: grid; align-items: center; width: 36px; height: 22px; padding: 2px; border-radius: 99px; border: 1px solid var(--arc-line); background: var(--arc-soft); }
+.arc-field-toggle[role=switch]::before { content: ''; width: 16px; height: 16px; border-radius: 99px; background: var(--arc-muted); }
+.arc-field-toggle[role=switch]:checked { background: var(--arc-primary); }
+.arc-field-toggle[role=switch]:checked::before { justify-self: end; background: var(--arc-on-primary); }
+.arc-selector-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem,100%), 1fr)); gap: .5rem; margin-top: .4rem; }
+.arc-radio-card { display: flex; align-items: start; gap: .45rem; border: 1px solid var(--arc-line); border-radius: var(--arc-radius); padding: .65rem; background: var(--arc-bg); }
+.arc-radio-card:has(:checked) { border-color: var(--arc-accent); }
+.arc-radio-card input { margin-top: .22rem; }
+@media (forced-colors:active) { .arc-field-toggle[role=switch] { appearance: auto; } .arc-field-toggle[role=switch]::before { display: none; } }

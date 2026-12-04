@@ -22,7 +22,7 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 | `component/layout/fancy_icon.dart` | [Fancy Icon](entries/fancy-icon/README.md), `FancyIcon`. Themed, tinted tile. |
 | `component/view/center_body.dart` | [Empty State](entries/empty-state/README.md), `EmptyState`. Centered icon, message, and optional action. |
 | `component/layout/button_panel.dart` | [Button Panel](entries/button-panel/README.md), `ButtonPanel`. Group labeled actions. |
-| `component/layout/form_header.dart`, `component/form/field_wrapper.dart` | **Open:** Form Field. Shared label, description, helper text, and validation with input and multiline examples. |
+| `component/layout/form_header.dart`, `component/form/field_wrapper.dart` | [Form Field](entries/form-field/README.md), `FormField`. Shared label, description, input and multiline variants, and validation. |
 | `component/layout/section.dart` | **Open:** Sticky section bar, expandable section, glass behind a pinned heading. Compose with Expander and Edge Blur. |
 | `component/layout/tabs.dart`, `util/fixed_tabs.dart` | **Open:** Tabs with both placements and optional kept-mounted panels. |
 | `component/delegate/card.dart`, `component/view/card_section.dart` | **Open:** Card. Variants for an outline or dashed drop target and sections with optional leading/trailing content. |
@@ -34,12 +34,12 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 | Legacy source | Intended outcome |
 | --- | --- |
 | `component/form/field.dart`, `component/form/provider.dart` | **Open:** Form demo. Demonstrate keyed data, validation and controlled field values. React form state and native submit replace Flutter provider/listener adapters. |
-| `component/form/node/bool.dart`, `component/form/node/color.dart`, `component/form/node/date.dart`, `component/form/node/enum.dart`, `component/form/node/string.dart`, `component/form/node/time.dart` | **Open:** Form Field and Selector. Show switch/checkbox, color, date, time, choice, single-line and multiline variants with their labeled inputs. |
+| `component/form/node/bool.dart`, `component/form/node/color.dart`, `component/form/node/date.dart`, `component/form/node/enum.dart`, `component/form/node/string.dart`, `component/form/node/time.dart` | [Form Field](entries/form-field/README.md), `FormField`, and [Selector](entries/selector/README.md), `Selector`. Switch, checkbox, color, date, time, choice, single-line, and multiline variants. |
 | `component/input/icon_button.dart`, `util/underline_text_button.dart` | **Open:** Action Button. Named icon-only and inline text variants, disabled and pressed states where relevant. |
 | `component/input/fab.dart` | **Open:** Floating action and action group with optional labels. |
-| `component/input/mutable_text.dart` | **Open:** Editable Text. Edit, save, cancel, autofocus and keyboard handling. |
-| `component/input/search.dart` | **Open:** Search Field. Inline and expandable modes, query update and clear. |
-| `component/input/selector.dart`, `component/layout/radio_cards.dart` | **Open:** Selector for popover selection and radio cards for visible choices. |
+| `component/input/mutable_text.dart` | [Editable Text](entries/editable-text/README.md), `EditableText`. Edit, save, cancel and focus restoration. |
+| `component/input/search.dart` | [Search Field](entries/search-field/README.md), `SearchField`. Inline and expandable modes, query update and clear. |
+| `component/input/selector.dart`, `component/layout/radio_cards.dart` | [Selector](entries/selector/README.md), `Selector`. Native picker and inline radio cards. |
 | `component/input/popup_menu.dart`, `component/support/delete_icon_button.dart`, `component/support/delete_menu_button.dart` | **Open:** Action Menu variants and a destructive confirmation example for a button and menu item. |
 
 ## Dialogs, navigation and screens

@@ -66,7 +66,9 @@ export function PlaygroundDialog({ entry, onClose, onReturnFocus }: { entry: Ent
   return <Dialog.Root open onOpenChange={open => { if (!open) dismiss(); }}>
     <Dialog.Portal>
       <Dialog.Overlay className="playground-overlay" />
-      <Dialog.Content ref={panel} className="playground-dialog" onOpenAutoFocus={event => {
+      <Dialog.Content ref={panel} className="playground-dialog" onEscapeKeyDown={event => {
+        if (event.target instanceof Element && event.target.closest('[data-arc-escape-local]')) event.preventDefault();
+      }} onOpenAutoFocus={event => {
         event.preventDefault(); title.current?.focus({ preventScroll: true });
       }} onCloseAutoFocus={event => {
         event.preventDefault(); onReturnFocus();
