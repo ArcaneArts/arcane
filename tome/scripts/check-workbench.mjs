@@ -11,6 +11,7 @@ import { checkNavigation } from './check-navigation.mjs';
 import { checkThread } from './check-thread.mjs';
 import { checkCollections } from './check-collections.mjs';
 import { checkOrder } from './check-order.mjs';
+import { checkContent } from './check-content.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -116,7 +117,7 @@ async function check(browserType, address) {
         await go(path);
         await expect(dialog).toBeVisible();
         await tab('Example code').click();
-        expect(await dialog.locator('pre code').textContent()).toBe(await readFile(new URL(`${slug}/Example.tsx`, entries), 'utf8'));
+        expect(await dialog.getByRole('tabpanel', { name: 'Example code' }).locator('pre code').textContent()).toBe(await readFile(new URL(`${slug}/Example.tsx`, entries), 'utf8'));
         await tab('Documentation').click();
         await expect(dialog.locator('.prose p').first()).toBeVisible();
         await close.click();
@@ -195,6 +196,7 @@ async function check(browserType, address) {
     await checkThread(page, address);
     await checkCollections(page, address);
     await checkOrder(page, address);
+    await checkContent(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });

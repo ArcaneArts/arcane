@@ -159,7 +159,7 @@
 .arc-frame { --grid-line: color-mix(in srgb,var(--arc-muted) 22%,transparent); position: relative; isolation: isolate; display: grid; place-items: center; min-width: 0; min-height: 10rem; padding: 2rem 1rem; box-sizing: border-box; border-radius: var(--arc-radius); color: var(--arc-ink); background-color: var(--arc-surface); }
 .arc-frame[data-pattern=dots] { background-image: radial-gradient(var(--grid-line) .8px,transparent 1px); background-size: 12px 12px; }
 .arc-frame[data-pattern=grid] { background-image: linear-gradient(90deg,var(--grid-line) 1px,transparent 1px),linear-gradient(var(--grid-line) 1px,transparent 1px); background-size: 16px 16px; }
-.arc-frame-content { width: 100%; min-width: 0; display: grid; place-items: center; }
+.arc-frame-content { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
 .arc-field { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; font-size: .875rem; }
 .arc-field label { font-weight: 500; }
 .arc-field output { color: var(--arc-muted); font-variant-numeric: tabular-nums; }
@@ -350,3 +350,43 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
   .arc-reorder-handle { display: none; }
   .arc-reorder-actions button,.arc-carousel-controls button { width: 44px; min-height: 44px; }
 }
+.arc-table-scroll { overflow: auto; max-width: 100%; border-radius: var(--arc-radius); }
+.arc-table { table-layout: fixed; border-spacing: 0; font-size: .875rem; text-align: start; }
+.arc-table caption { text-align: start; color: var(--arc-muted); font-size: .8rem; padding: .5rem .65rem; }
+.arc-table :is(th, td) { text-align: start; padding: .6rem .65rem; background: var(--arc-bg); overflow-wrap: anywhere; }
+.arc-table[data-compact=true] :is(th, td) { padding-block: .32rem; }
+.arc-table :is(thead, tfoot) :is(th, td) { background: var(--arc-surface); font-weight: 600; }
+.arc-table[data-striped=true] tbody tr:nth-child(even) td { background: var(--arc-surface); }
+.arc-table tbody tr[data-selected=true] td { background: var(--arc-soft); }
+.arc-table [data-numeric=true] { text-align: end; font-variant-numeric: tabular-nums; }
+.arc-table [data-pinned=true] { position: sticky; inset-inline-start: var(--arc-table-inset, 0); z-index: 1; }
+.arc-table[data-sticky=true] thead th { position: sticky; inset-block-start: 0; z-index: 2; }
+.arc-table[data-sticky=true] thead th[data-pinned=true] { z-index: 3; }
+.arc-table input { accent-color: var(--arc-accent); }
+.arc-table-sort { padding: 0; border: none; background: transparent; color: inherit; font: inherit; cursor: pointer; text-align: inherit; }
+.arc-table-sort span { padding-inline-start: .35rem; color: var(--arc-muted); }
+.arc-image-view { position: relative; width: 100%; overflow: clip; border-radius: var(--arc-radius); background: var(--arc-surface); }
+.arc-image-view img,.arc-image-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arc-image-preview { filter: blur(12px); scale: 1.06; }
+.arc-image-full { opacity: 0; transition: opacity .2s var(--arc-ease); }
+.arc-image-view[data-state=loaded] .arc-image-full { opacity: 1; }
+.arc-image-fallback { display: grid; place-items: center; padding: 1rem; font-size: .875rem; color: var(--arc-muted); }
+@media (prefers-reduced-motion: reduce) { .arc-image-full { transition: none; } }
+.arc-markdown { font-size: .9rem; line-height: 1.65; min-width: 0; overflow-wrap: anywhere; }
+.arc-markdown :is(h1,h2,h3,h4) { font-weight: 650; line-height: 1.3; margin-block: 1em .45em; }
+.arc-markdown h1 { font-size: 1.6em; }
+.arc-markdown h2 { font-size: 1.36em; }
+.arc-markdown h3 { font-size: 1.18em; }
+.arc-markdown > :first-child { margin-block-start: 0; }
+.arc-markdown :is(p,ul,ol,pre,blockquote) { margin-block: .6em; }
+.arc-markdown :is(ul,ol) { padding-inline-start: 1.35em; }
+.arc-markdown ul { list-style: disc; }
+.arc-markdown ol { list-style: decimal; }
+.arc-markdown a { color: var(--arc-accent); text-decoration: underline; }
+.arc-markdown img { max-width: 100%; height: auto; }
+.arc-markdown blockquote { margin-inline: 0; padding-inline-start: .8em; border-inline-start: 2px solid var(--arc-line); color: var(--arc-muted); }
+.arc-markdown pre,.arc-markdown-scroll { overflow: auto; }
+.arc-markdown pre,.arc-markdown :not(pre) > code { padding: .15em .3em; border-radius: .3em; background: var(--arc-surface); }
+.arc-markdown pre { padding: .7em .9em; }
+.arc-markdown table { border-collapse: collapse; }
+.arc-markdown table :is(th,td) { padding: .35em .65em; border-bottom: 1px solid var(--arc-line); }
