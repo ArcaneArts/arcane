@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
+import { EdgeBlur } from '@arcanearts/react';
 import { BookOpen, Component, PanelsTopLeft } from 'lucide-react';
 import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { entries } from './catalog/registry';
 import { CatalogSearch, IndexView } from './IndexView';
 import { PlaygroundDialog } from './DetailView';
 import { ThemeControl } from './ThemeControl';
 import { closePlayground, currentRoute, useRoute } from './navigation';
 import guide from '../GUIDE.md?raw';
+import migration from '../LEGACY-MAP.md?raw';
 
 const destinations = [
   { slug: 'components', title: 'Components', icon: Component },
@@ -16,14 +19,15 @@ const destinations = [
 
 export default function App() {
   const path = useRoute();
+  const readingMigration = path === '/guide/legacy';
   const entry = entries.find(item => item.href === `#${path}`);
-  const destination = destinations.find(item => path === `/${item.slug}` || entry?.section === item.slug);
+  const destination = destinations.find(item => path === `/${item.slug}` || entry?.section === item.slug || (readingMigration && item.slug === 'guide'));
   const section = destination?.slug === 'guide' ? undefined : destination?.slug;
-  const title = entry?.title ?? destination?.title ?? 'Not found';
+  const title = entry?.title ?? (readingMigration ? 'Legacy migration map' : destination?.title) ?? 'Not found';
   const main = useRef<HTMLElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const [queries, setQueries] = useState({ components: '', screens: '' });
-  const page = destination?.slug ?? path;
+  const page = readingMigration ? path : (destination?.slug ?? path);
   const previous = useRef(page);
   useEffect(() => {
     document.title = `${title} · Tome`;
@@ -49,7 +53,7 @@ export default function App() {
       </nav>
       <main id="main" className="workspace" ref={main} tabIndex={-1} key={page}>{section && destination ? <IndexView section={section} title={destination.title}
         query={queries[section]} clearQuery={() => { setQueries(current => ({ ...current, [section]: '' })); search.current?.focus(); }} />
-        : destination?.slug === 'guide' ? <><header className="page-heading"><h1>Field guide</h1></header><div className="prose"><Markdown>{guide}</Markdown></div></>
+        : destination?.slug === 'guide' ? <GuidePage migration={readingMigration} />
         : <section className="page-heading"><h1>Page not found</h1><a href="#/components">Return to components</a></section>}</main>
     </div></div>
     {entry && <PlaygroundDialog key={entry.slug} entry={entry} onClose={() => closePlayground(entry.section)} onReturnFocus={() => {
@@ -59,4 +63,19 @@ export default function App() {
     }} />}
   </>;
 }
-import { EdgeBlur } from '@arcanearts/react';
+
+function GuidePage({ migration: showMigration }: { migration: boolean }) {
+  return <>
+    <header className="page-heading">
+      {showMigration && <a className="guide-back" href="#/guide">Field guide</a>}
+      <h1>{showMigration ? 'Legacy migration map' : 'Field guide'}</h1>
+    </header>
+    <div className="prose"><Markdown remarkPlugins={[remarkGfm]} components={{
+      a: ({ href, children }) => {
+        const entry = entries.find(item => href === `entries/${item.slug}/README.md`);
+        return <a href={entry?.href ?? (href === './LEGACY-MAP.md' ? '#/guide/legacy' : href)}>{children}</a>;
+      },
+      table: ({ children }) => <div className="guide-table"><table>{children}</table></div>,
+    }}>{showMigration ? migration.replace(/^# [^\n]+\n+/, '') : guide}</Markdown></div>
+  </>;
+}

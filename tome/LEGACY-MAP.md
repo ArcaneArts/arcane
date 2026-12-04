@@ -1,0 +1,83 @@
+# Legacy migration map
+
+The baseline is `b7f6df7` on `legacy`. Paths below are relative to `lib/` at that revision. `lib/arcane.dart` identifies the public API. The inventory also checks the handwritten `lib/component/` and `lib/util/` trees, including `DialogCommand` and `Flow`, which the barrel does not export. The legacy example's home, settings, and showcase use these same components. `arcane_docs/lib/` describes installation and theme setup rather than a separate set of widgets.
+
+Links identify shipped entries; **Open** identifies work still to do. A shared equivalent can replace several wrappers, but its example must let people try the behaviors that differ. Generated `arcane_shadcn` code and private rendering helpers are not separate ports.
+
+## Shipped
+
+| Legacy source | React export and Tome entry |
+| --- | --- |
+| `component/input/cycle_button.dart` | [Cycle Button](entries/cycle-button/README.md), `CycleButton` |
+| `component/layout/fancy_progress.dart` | [Fancy Progress](entries/fancy-progress/README.md), `FancyProgress` |
+| `component/view/expander.dart` | [Expander](entries/expander/README.md), `Expander` |
+| `component/shaders/arcane_blur.dart` | [Edge Blur](entries/edge-blur/README.md), `EdgeBlur`. Composites several CSS blur strengths and separates contrast tint. |
+
+## Layout and display
+
+| Legacy source | Intended outcome |
+| --- | --- |
+| `component/layout/flow.dart`, `component/support/maybe_stack.dart` | **Open:** Flow. Row, column, wrap and overlapping stack. |
+| `component/layout/gutter.dart`, `component/support/switch_size.dart` | **Open:** Gutter. Responsive inline padding and alternate narrow/wide layouts. CSS handles the viewport measurement. |
+| `component/layout/fancy_icon.dart` | **Open:** Fancy Icon. Icon on a themed, tinted tile. |
+| `component/view/center_body.dart` | **Open:** Empty State. Centered icon, message, optional action. |
+| `component/layout/button_panel.dart` | **Open:** Button Panel. Group labeled actions. |
+| `component/layout/form_header.dart`, `component/form/field_wrapper.dart` | **Open:** Form Field. Shared label, description, helper text, and validation with input and multiline examples. |
+| `component/layout/section.dart` | **Open:** Sticky section bar, expandable section, glass behind a pinned heading. Compose with Expander and Edge Blur. |
+| `component/layout/tabs.dart`, `util/fixed_tabs.dart` | **Open:** Tabs with both placements and optional kept-mounted panels. |
+| `component/delegate/card.dart`, `component/view/card_section.dart` | **Open:** Card. Variants for an outline or dashed drop target and sections with optional leading/trailing content. |
+| `component/view/tile.dart`, `util/glass_magic_tile.dart` | **Open:** Tile. Plain, clickable, switch, checkbox (including mixed), and glass variants. |
+| `component/view/logo.dart` | **Open:** Brand mark with a text alternative. |
+
+## Inputs and fields
+
+| Legacy source | Intended outcome |
+| --- | --- |
+| `component/form/field.dart`, `component/form/provider.dart` | **Open:** Form demo. Demonstrate keyed data, validation and controlled field values. React form state and native submit replace Flutter provider/listener adapters. |
+| `component/form/node/bool.dart`, `component/form/node/color.dart`, `component/form/node/date.dart`, `component/form/node/enum.dart`, `component/form/node/string.dart`, `component/form/node/time.dart` | **Open:** Form Field and Selector. Show switch/checkbox, color, date, time, choice, single-line and multiline variants with their labeled inputs. |
+| `component/input/icon_button.dart`, `util/underline_text_button.dart` | **Open:** Action Button. Named icon-only and inline text variants, disabled and pressed states where relevant. |
+| `component/input/fab.dart` | **Open:** Floating action and action group with optional labels. |
+| `component/input/mutable_text.dart` | **Open:** Editable Text. Edit, save, cancel, autofocus and keyboard handling. |
+| `component/input/search.dart` | **Open:** Search Field. Inline and expandable modes, query update and clear. |
+| `component/input/selector.dart`, `component/layout/radio_cards.dart` | **Open:** Selector for popover selection and radio cards for visible choices. |
+| `component/input/popup_menu.dart`, `component/support/delete_icon_button.dart`, `component/support/delete_menu_button.dart` | **Open:** Action Menu variants and a destructive confirmation example for a button and menu item. |
+
+## Dialogs, navigation and screens
+
+| Legacy source | Intended outcome |
+| --- | --- |
+| `component/dialog/dialog.dart`, `component/dialog/dialogs.dart`, `component/dialog/confirm.dart`, `component/dialog/confirm_text.dart` | **Open:** Dialog and Confirm Dialog with labeled actions, optional exact confirmation text, and adaptive placement. Dart launcher facade becomes React state, not a separate export. |
+| `component/dialog/text.dart`, `component/dialog/email.dart` | **Open:** Prompt Dialog with text/textarea and validated email. |
+| `component/dialog/date.dart`, `component/dialog/date_multi.dart`, `component/dialog/date_range.dart`, `component/dialog/time.dart` | **Open:** Date and time pickers with single, multiple, and range selection as appropriate. |
+| `component/dialog/command.dart` | **Open:** Searchable, keyboard-driven Command Menu. |
+| `component/dialog/master_detail_dialog.dart` | **Open:** Master Detail Dialog with an in-place detail view at narrow widths. |
+| `component/dialog/menus.dart`, `util/shortcuts.dart`, `component/support/shortcuts.dart`, `component/support/gesture.dart` | **Open:** Action Menu, contextual trigger and command shortcuts. Preserve menu groups and disabled items; support right-click, keyboard and touch long-press. |
+| `component/dialog/toast.dart` | **Open:** Stackable, dismissible notifications with live announcements. |
+| `component/view/bar.dart`, `component/navigation/bottom_navigation_bar.dart`, `component/navigation/sidebar.dart`, `component/screen/navigation_screen.dart` | **Open:** Adaptive navigation, including sidebar toggle, top controls, bottom tabs, and live preview. Use Edge Blur for scrolling edges. |
+| `component/screen/abstract_screen.dart`, `component/screen/fill_screen.dart`, `component/screen/sliver_screen.dart` | **Open:** Screen Layout with header, body, optional footer and scroll/fill modes. Browser layout replaces slivers and screen lifecycle helpers. |
+| `component/screen/sheet.dart` | **Open:** Adaptive Sheet. Use the same dialog focus and dismissal infrastructure, with mobile placement. |
+| `component/screen/chat_screen.dart` | **Open:** Thread view and composed chat screen with grouped messages, sender/time, composer and loading states. |
+
+## Collections, media and effects
+
+| Legacy source | Intended outcome |
+| --- | --- |
+| `component/collection/collection.dart`, `component/collection/section.dart`, `component/layout/carpet.dart` | **Open:** Collection with section headings, list/grid and mixed-span layouts. CSS grid replaces the Flutter placement engine; no renderer classes become exports. |
+| `component/collection/card_carousel.dart`, `util/parallax_flow_delegate.dart` | **Open:** Card Carousel with scroll snap, keyboard navigation and optional parallax. |
+| `util/better_list_view.dart` | **Open:** Reorderable list. Drag plus accessible explicit move controls. |
+| `component/support/refresher.dart` | **Open:** Async refresh/pagination behaviors with pending/error feedback and explicit controls. |
+| `component/view/data_table.dart`, `component/view/static_table.dart` | **Open:** Data Table and static variant, with sorting, column sizing and horizontally scrollable overflow. |
+| `component/view/image.dart`, `component/support/future_image_provider_builder.dart`, `util/appearance/unicorn.dart` | **Open:** Image View with fit, loading placeholder and fallback. The Dart provider and ThumbHash sampler are not separate exports. |
+| `component/view/markdown.dart`, `util/force_markdown.dart` | **Open:** Markdown View. Selectable text, safe links, code, and tables. |
+| `component/view/glass.dart`, `util/appearance/surface_effect.dart`, `component/shaders/liquid_glass.dart` | **Open:** Glass Surface and effect variants. Edge Blur already covers the progressive blur helper. |
+| `component/shaders/black_hole.dart`, `component/shaders/cascade.dart`, `component/shaders/glyph.dart`, `component/shaders/loader.dart`, `component/shaders/lux.dart`, `util/appearance/shaders.dart` | **Open:** Animated surfaces. Keep the distinct lens, falling columns, glyphs, loader, and moving light effects as selectable variants. Honor reduced motion. |
+| `component/shaders/edge.dart`, `component/shaders/frost.dart`, `component/shaders/invert.dart`, `component/shaders/pixelate.dart`, `component/shaders/pixelate_blur.dart`, `component/shaders/rgb.dart`, `component/shaders/warp.dart` | **Open:** Image-effect variants for edges, frost, inversion, pixelation, pixelation with blur, color separation, and warp. Render actual changed pixels; document web approximations and fallback. |
+
+## No separate port
+
+| Legacy source | Reason |
+| --- | --- |
+| `component/support/app.dart`, `util/arcane.dart`, `util/appearance/theme.dart` | Flutter app initializer, global routing and theme infrastructure. The React stylesheet and Tome theme controls replace the defaults, while reusable surface effects belong in the catalog. |
+| `component/support/icons.dart` | Flutter icon namespace. Use actual SVG components from Lucide; do not duplicate its catalog. |
+| `component/support/sliver.dart` | Flutter scroll protocol and viewport geometry. Fill, scrolling, lists and grids remain in Screen Layout and Collection. |
+| `util/tools/extensions.dart`, `util/tools/logging.dart`, `util/promotions.dart` | Dart conveniences, logging, and Arcane promotional content. They are not reusable UI components. |

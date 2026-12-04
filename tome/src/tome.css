@@ -100,6 +100,13 @@ main { outline: none; }
 .parameters .arc-field:is([data-kind=select],[data-kind=text]) { grid-template-columns: 1fr; }
 .parameters .arc-field :is(select,input[type=text]) { grid-column: 1; }
 .prose { max-width: 72ch; font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
+.guide-back { display: inline-block; margin-bottom: 8px; color: var(--arc-muted); font-size: 13px; }
+.guide-back:hover { text-decoration: underline; }
+.guide-table { overflow-x: auto; margin-block: 12px 24px; }
+.guide-table table { width: 100%; text-align: start; }
+.guide-table :is(th,td) { padding: 8px 12px 8px 0; vertical-align: top; text-align: start; }
+.guide-table th { border-bottom: 1px solid var(--arc-line); }
+.guide-table td:first-child { width: 44%; }
 .prose h2,.prose h3 { font-weight: 610; letter-spacing: -.025em; margin: 1.4em 0 .45em; }
 .prose h2 { font-size: 22px; } .prose h3 { font-size: 17px; } .prose > :first-child { margin-top: 0; }
 .prose :is(p,ul,ol) { margin: .65em 0; } .prose ul,.prose ol { padding-inline-start: 22px; } .prose ul { list-style: disc; } .prose ol { list-style: decimal; } .prose li { margin: .35em 0; }

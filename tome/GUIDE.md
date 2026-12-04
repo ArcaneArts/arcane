@@ -25,7 +25,7 @@ export function DownloadProgress({ fraction }: { fraction: number }) {
 - `tome/entries/<slug>/README.md` is the Markdown shown in Docs.
 - `tome/entries/<slug>/Example.tsx` is both the executable example and the text shown in Code.
 - `tome/entries/<slug>/entry.tsx` records its section, category, defaults, and adjustable parameters. Screen demos follow the same layout.
-- The three Flutter sources are on `legacy` at commit `b7f6df7`. Each port names its original file. Inspect one with `git show b7f6df7:lib/component/input/cycle_button.dart`.
+- The [legacy migration map](./LEGACY-MAP.md) connects the original Flutter components at `b7f6df7` to their Tome entries. Inspect an original with `git show b7f6df7:lib/component/input/cycle_button.dart`.
 
 ## Add to the catalog
 

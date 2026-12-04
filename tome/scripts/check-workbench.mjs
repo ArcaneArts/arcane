@@ -154,6 +154,12 @@ async function check(browserType, address) {
     await button('Reset parameters and preview').click();
     await expect(sample.locator('.arc-edge-blur')).toHaveCSS('--arc-edge-tint', '58%');
     await expect(sample.locator('.arc-edge-blur')).toHaveAttribute('data-edge', 'top');
+    await go('guide');
+    await link('legacy migration map').click();
+    await expect(page.getByRole('heading', { name: 'Legacy migration map' })).toBeVisible();
+    await expect(page.getByRole('table').first()).toBeVisible();
+    await link('Edge Blur').click();
+    await expect(dialog).toHaveAccessibleName('Edge Blur');
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });
