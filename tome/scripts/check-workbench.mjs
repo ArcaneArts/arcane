@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { chromium, webkit, expect } from '@playwright/test';
 import { preview } from 'vite';
 import { checkEdgeBlur } from './check-edge-blur.mjs';
+import { checkLayout } from './check-layout.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -160,6 +161,7 @@ async function check(browserType, address) {
     await expect(page.getByRole('table').first()).toBeVisible();
     await link('Edge Blur').click();
     await expect(dialog).toHaveAccessibleName('Edge Blur');
+    await checkLayout(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });

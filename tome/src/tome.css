@@ -157,6 +157,14 @@ main { outline: none; }
 .edge-example-bar[data-edge=bottom] { bottom: 0; }
 .edge-art { width: min(84%, 15rem); height: 5rem; overflow: hidden; background: repeating-linear-gradient(0deg, var(--arc-soft) 0 2px, var(--arc-bg) 2px 5px); }
 .edge-art > div { top: 0; background: linear-gradient(var(--arc-bg), transparent); }
+.flow-example { width: min(100%, 16rem); }
+.flow-example[data-sample=stack] { width: 9rem; padding-bottom: 36px; }
+.flow-example .arc-flow > span { padding: 6px 8px; border: 1px solid var(--arc-line); border-radius: var(--arc-radius); background: var(--arc-bg); font-size: 12px; }
+.flow-example .arc-flow[data-mode=stack] > span { width: 7rem; }
+.gutter-example { max-width: 100%; border-radius: var(--arc-radius); background: var(--arc-soft); }
+.gutter-example .arc-gutter > div { padding: 10px; background: var(--arc-bg); font-size: 13px; text-align: center; }
+.panel-example { display: grid; gap: .6rem; }
+.panel-example output { font-size: 12px; color: var(--arc-muted); }
 
 @media (max-width:980px) { .shell { --rail-inset: 12px; --workspace-gutter: 22px; } .shell-content { grid-template-columns: 156px minmax(0,1fr); } }
 @media (max-width:760px) { .bench { grid-template-columns: minmax(0,1fr); } }

@@ -17,11 +17,11 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 
 | Legacy source | Intended outcome |
 | --- | --- |
-| `component/layout/flow.dart`, `component/support/maybe_stack.dart` | **Open:** Flow. Row, column, wrap and overlapping stack. |
-| `component/layout/gutter.dart`, `component/support/switch_size.dart` | **Open:** Gutter. Responsive inline padding and alternate narrow/wide layouts. CSS handles the viewport measurement. |
-| `component/layout/fancy_icon.dart` | **Open:** Fancy Icon. Icon on a themed, tinted tile. |
-| `component/view/center_body.dart` | **Open:** Empty State. Centered icon, message, optional action. |
-| `component/layout/button_panel.dart` | **Open:** Button Panel. Group labeled actions. |
+| `component/layout/flow.dart`, `component/support/maybe_stack.dart` | [Flow](entries/flow/README.md), `Flow`. Row, column, wrap and overlapping stack. |
+| `component/layout/gutter.dart`, `component/support/switch_size.dart` | [Gutter](entries/gutter/README.md), `Gutter`. Responsive inline padding; CSS container queries replace Flutter viewport-based layout switching. |
+| `component/layout/fancy_icon.dart` | [Fancy Icon](entries/fancy-icon/README.md), `FancyIcon`. Themed, tinted tile. |
+| `component/view/center_body.dart` | [Empty State](entries/empty-state/README.md), `EmptyState`. Centered icon, message, and optional action. |
+| `component/layout/button_panel.dart` | [Button Panel](entries/button-panel/README.md), `ButtonPanel`. Group labeled actions. |
 | `component/layout/form_header.dart`, `component/form/field_wrapper.dart` | **Open:** Form Field. Shared label, description, helper text, and validation with input and multiline examples. |
 | `component/layout/section.dart` | **Open:** Sticky section bar, expandable section, glass behind a pinned heading. Compose with Expander and Edge Blur. |
 | `component/layout/tabs.dart`, `util/fixed_tabs.dart` | **Open:** Tabs with both placements and optional kept-mounted panels. |
