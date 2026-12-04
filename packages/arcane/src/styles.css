@@ -323,3 +323,30 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
 .arc-refresh-control > [role=status] { color: var(--arc-muted); font-size: .8rem; }
 .arc-refresh-control > [data-error=true] { color: var(--arc-danger); }
 .arc-refresh-control > [aria-disabled=true] { opacity: .55; cursor: default; }
+.arc-carousel-track { --arc-carousel-gap: 8px; --arc-carousel-leading: var(--arc-carousel-feather); --arc-carousel-trailing: var(--arc-carousel-feather); --arc-carousel-direction: to right; display: flex; gap: var(--arc-carousel-gap); position: relative; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline mandatory; list-style: none; margin: 0; padding: 0; mask-image: linear-gradient(var(--arc-carousel-direction), transparent, black var(--arc-carousel-leading), black calc(100% - var(--arc-carousel-trailing)), transparent); }
+.arc-carousel-track:dir(rtl) { --arc-carousel-direction: to left; }
+.arc-carousel[data-start=true] .arc-carousel-track { --arc-carousel-leading: 0px; }
+.arc-carousel[data-end=true] .arc-carousel-track { --arc-carousel-trailing: 0px; }
+.arc-carousel-track:has(.arc-carousel-slide:nth-child(2))::after { content: ''; flex: 0 0 max(0px, calc(28% - var(--arc-carousel-gap))); }
+.arc-carousel-slide { position: relative; flex: 0 0 72%; min-width: 0; overflow: clip; display: flex; align-items: end; min-height: 9rem; scroll-snap-align: start; border-radius: var(--arc-radius); background: var(--arc-soft); }
+.arc-carousel-slide:only-child { flex-basis: 100%; }
+.arc-carousel-art { position: absolute; inset: 0 -14px; pointer-events: none; }
+.arc-carousel-art > * { width: 100%; height: 100%; }
+.arc-carousel-copy { position: relative; width: 100%; padding: .65rem; background: color-mix(in srgb, var(--arc-bg) 86%, transparent); }
+.arc-carousel-controls { display: flex; justify-content: center; align-items: center; gap: .45rem; padding-block-start: .35rem; font-size: .8rem; }
+.arc-carousel-controls [aria-disabled=true],.arc-reorder-actions [aria-disabled=true] { opacity: .45; cursor: default; }
+@media (prefers-reduced-motion: no-preference) {
+  .arc-carousel[data-parallax=true] .arc-carousel-art { translate: var(--arc-slide-offset, 0px) 0; }
+}
+.arc-reorder ol { display: grid; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+.arc-reorder-item { display: flex; align-items: center; min-height: 44px; gap: .45rem; padding: .35rem .5rem; border-radius: var(--arc-radius); background: var(--arc-surface); font-size: .875rem; }
+.arc-reorder-item[data-over=true] { outline: 2px inset var(--arc-accent); }
+.arc-reorder-content { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.arc-reorder-content small { display: block; color: var(--arc-muted); }
+.arc-reorder-actions { display: flex; gap: .15rem; }
+.arc-reorder-handle { cursor: grab; user-select: none; color: var(--arc-muted); }
+.arc-reorder-status { min-height: 1.1em; margin: .45rem 0 0; color: var(--arc-muted); font-size: .75rem; }
+@media (pointer: coarse) {
+  .arc-reorder-handle { display: none; }
+  .arc-reorder-actions button,.arc-carousel-controls button { width: 44px; min-height: 44px; }
+}
