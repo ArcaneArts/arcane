@@ -68,3 +68,54 @@ export async function checkDialogs(page, address) {
   }
   await page.emulateMedia({ reducedMotion: null });
 }
+
+export async function checkDateTimeDialog(page, address) {
+  for (const width of [1240, 390]) {
+    await page.setViewportSize({ width, height: 680 });
+    await page.goto(`${address}/#/components/date-time-dialog`);
+    const trigger = page.getByRole('button', { name: 'Set proof schedule' });
+    await page.getByRole('button', { name: 'Reset parameters and preview' }).click();
+    const picker = page.getByRole('dialog', { name: 'Schedule proofing' });
+    const apply = picker.getByRole('button', { name: 'Apply' });
+
+    await trigger.click();
+    await picker.getByLabel('Date', { exact: true }).fill('2027-02-20');
+    await apply.click();
+    await expect(page.getByRole('status')).toHaveText('2027-02-20');
+
+    await page.getByLabel('Selection', { exact: true }).selectOption('multiple');
+    await trigger.click();
+    const add = picker.getByLabel('Add a date');
+    for (const date of ['2027-02-24', '2027-02-22', '2027-02-24']) {
+      await add.fill(date);
+      await picker.getByRole('button', { name: 'Add date', exact: true }).click();
+    }
+    await expect(picker.getByRole('status')).toHaveText('2027-02-24 is already selected.');
+    const selected = picker.getByRole('list', { name: 'Selected dates' }).getByRole('listitem');
+    await expect(selected).toHaveCount(2);
+    await expect(selected.first()).toContainText('2027-02-22');
+    await picker.getByRole('button', { name: 'Remove 2027-02-24' }).click();
+    await apply.click();
+    await expect(page.getByRole('status')).toHaveText('2027-02-22');
+
+    await page.getByLabel('Selection', { exact: true }).selectOption('range');
+    await trigger.click();
+    await picker.getByLabel('Start date').fill('2027-03-20');
+    const end = picker.getByLabel('End date');
+    await end.fill('2027-03-19');
+    await apply.click();
+    await expect(picker).toBeVisible();
+    expect(await end.evaluate(field => field.validity.rangeUnderflow)).toBe(true);
+    await end.fill('2027-03-22');
+    await apply.click();
+    await expect(page.getByRole('status')).toHaveText('2027-03-20 to 2027-03-22');
+
+    await page.getByLabel('Selection', { exact: true }).selectOption('time');
+    await page.getByRole('switch', { name: 'Include seconds' }).check();
+    await trigger.click();
+    await picker.getByLabel('Time', { exact: true }).fill('15:09:23');
+    await apply.click();
+    await expect(trigger).toBeFocused();
+    await expect(page.getByRole('status')).toHaveText('15:09:23');
+  }
+}

@@ -5,7 +5,7 @@ import { checkEdgeBlur } from './check-edge-blur.mjs';
 import { checkLayout, checkSectionAndForm } from './check-layout.mjs';
 import { checkInputs } from './check-inputs.mjs';
 import { checkActions } from './check-actions.mjs';
-import { checkDialogs } from './check-dialogs.mjs';
+import { checkDateTimeDialog, checkDialogs } from './check-dialogs.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -182,6 +182,7 @@ async function check(browserType, address) {
     await checkActions(page, address);
     await checkSectionAndForm(page, address);
     await checkDialogs(page, address);
+    await checkDateTimeDialog(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });

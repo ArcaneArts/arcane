@@ -56,6 +56,9 @@
 .arc-dialog-field { display: block; margin-block: .25rem 1rem; font-size: .875rem; }
 .arc-dialog-field :is(input,textarea) { display: block; margin-block-start: .375rem; }
 .arc-dialog-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: .5rem; }
+.arc-picker-dates { list-style: none; margin: .5rem 0 1rem; padding: 0; }
+.arc-picker-dates li { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.arc-picker-notice { margin-block: .25rem; min-height: 1em; font-size: .8rem; color: var(--arc-muted); }
 .arc-action.arc-dialog-danger { background: var(--arc-danger); color: var(--arc-on-danger); }
 .arc-dialog-layer[data-placement=bottom] { place-items: end center; }
 .arc-dialog-layer[data-placement=bottom] .arc-dialog-panel { border-end-start-radius: 0; border-end-end-radius: 0; }
