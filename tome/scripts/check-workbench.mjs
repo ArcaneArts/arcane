@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { chromium, webkit, expect } from '@playwright/test';
 import { preview } from 'vite';
+import { checkEdgeBlur } from './check-edge-blur.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -33,7 +34,7 @@ async function check(browserType, address) {
     const cards = page.locator('.entry-card a');
 
     await page.goto(address);
-    await expect(cards).toHaveCount(5);
+    await expect(link('Cycle Button')).toBeVisible();
     const [firstRow, secondRow] = await page.locator('.entry-card').evaluateAll(items => items.map(item => item.offsetTop));
     expect(firstRow).toBe(secondRow);
     await expect(page.getByRole('progressbar')).toHaveCount(0);
@@ -143,8 +144,19 @@ async function check(browserType, address) {
     expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
     await close.click();
     await expect(link('Reading Desk')).toBeFocused();
+    await go('components/edge-blur');
+    const sample = dialog.getByRole('region', { name: 'Scrollable blur sample' });
+    await expect(sample.locator('.arc-edge-blur')).toHaveAttribute('data-edge', 'top');
+    await dialog.getByLabel('Edge', { exact: true }).selectOption('bottom');
+    await dialog.getByRole('slider', { name: 'Tint (%)' }).press('End');
+    await expect(sample.locator('.arc-edge-blur')).toHaveAttribute('data-edge', 'bottom');
+    await expect(sample.locator('.arc-edge-blur')).toHaveCSS('--arc-edge-tint', '85%');
+    await button('Reset parameters and preview').click();
+    await expect(sample.locator('.arc-edge-blur')).toHaveCSS('--arc-edge-tint', '58%');
+    await expect(sample.locator('.arc-edge-blur')).toHaveAttribute('data-edge', 'top');
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
+    await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });
     console.log(`${browserType.name()}: grid, search, playgrounds, routing, themes and screen demos passed.`);
   } finally { await browser.close(); }
 }

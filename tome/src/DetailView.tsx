@@ -1,4 +1,5 @@
 import { useRef, useState, type PointerEvent } from 'react';
+import { EdgeBlur } from '@arcanearts/react';
 import { Check, Code2, Copy, FileText, Scan, X } from 'lucide-react';
 import { Dialog } from 'radix-ui';
 import Markdown from 'react-markdown';
@@ -70,13 +71,14 @@ export function PlaygroundDialog({ entry, onClose, onReturnFocus }: { entry: Ent
       }} onCloseAutoFocus={event => {
         event.preventDefault(); onReturnFocus();
       }}>
-        <header className="playground-header edge-blur" onPointerDown={startSwipe} onPointerMove={event => {
+        <header className="playground-header" onPointerDown={startSwipe} onPointerMove={event => {
           if (swipe.current?.pointer === event.pointerId) panel.current?.style.setProperty('--swipe-offset', `${swipeDistance(event)}px`);
         }} onPointerUp={event => {
           const passedThreshold = swipeDistance(event) > 88;
           resetSwipe();
           if (passedThreshold) dismiss();
         }} onLostPointerCapture={resetSwipe}>
+          <EdgeBlur edge="top" />
           <div className="playground-inner">
             <Dialog.Title ref={title} tabIndex={-1}>{entry.title}</Dialog.Title>
             <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close playground"><X /></Button></Dialog.Close>

@@ -13,6 +13,7 @@ type Meta = {
 export function defineEntry<Settings extends object>(spec: Meta & {
   defaults: Settings;
   Example: ComponentType<NoInfer<Settings>>;
+  thumbnail?: ComponentType;
   fields: (settings: Settings, change: (patch: Partial<Settings>) => void) => ReactNode;
 }) {
   const { Example, defaults } = spec;
@@ -36,7 +37,7 @@ export function defineEntry<Settings extends object>(spec: Meta & {
     </div>;
   }
   return { title: spec.title, description: spec.description, section: spec.section,
-    category: spec.category, icon: spec.icon, Thumbnail, Playground };
+    category: spec.category, icon: spec.icon, Thumbnail: spec.thumbnail ?? Thumbnail, Playground };
 }
 
 export function Choice<Value extends string>({ label, value, choices, onChange }: {

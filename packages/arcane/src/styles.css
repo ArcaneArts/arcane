@@ -36,6 +36,32 @@
 .arc-expander-body > div { padding: 0 0 .7rem; }
 .arc-expander-body[data-state=open] { animation: arc-open .23s var(--arc-ease); }
 @keyframes arc-open { from { height: 0; opacity: 0; } to { height: var(--radix-collapsible-content-height); opacity: 1; } }
+.arc-edge-blur { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+.arc-edge-blur[data-edge=top] { --arc-edge-direction: to bottom; }
+.arc-edge-blur[data-edge=bottom] { --arc-edge-direction: to top; }
+.arc-edge-blur > span { position: absolute; inset: 0; }
+.arc-edge-blur[data-edge=top] > span { bottom: calc(-1 * var(--arc-edge-reach)); }
+.arc-edge-blur[data-edge=bottom] > span { top: calc(-1 * var(--arc-edge-reach)); }
+.arc-edge-blur-far { --arc-edge-reach: 36px; --arc-edge-radius: 3px; }
+.arc-edge-blur-near { --arc-edge-reach: 24px; --arc-edge-radius: 8px; }
+.arc-edge-blur-core { --arc-edge-reach: 12px; --arc-edge-radius: 20px; }
+.arc-edge-blur :is(.arc-edge-blur-far, .arc-edge-blur-near, .arc-edge-blur-core) {
+  -webkit-backdrop-filter: blur(var(--arc-edge-radius));
+  backdrop-filter: blur(var(--arc-edge-radius));
+  -webkit-mask-image: linear-gradient(var(--arc-edge-direction), #000 calc(100% - var(--arc-edge-reach)), transparent);
+  mask-image: linear-gradient(var(--arc-edge-direction), #000 calc(100% - var(--arc-edge-reach)), transparent);
+}
+.arc-edge-blur-tint {
+  --arc-edge-reach: 32px;
+  --arc-edge-fill: color-mix(in srgb, var(--arc-bg) var(--arc-edge-tint), transparent);
+  background: linear-gradient(var(--arc-edge-direction), var(--arc-edge-fill) calc(100% - var(--arc-edge-reach)), transparent);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .arc-edge-blur-tint { --arc-edge-fill: var(--arc-bg); }
+}
+@media (forced-colors: active) {
+  .arc-edge-blur-tint { --arc-edge-reach: 0px; background: Canvas; forced-color-adjust: none; }
+}
 .arc-frame { --grid-line: color-mix(in srgb,var(--arc-muted) 22%,transparent); position: relative; isolation: isolate; display: grid; place-items: center; min-width: 0; min-height: 10rem; padding: 2rem 1rem; box-sizing: border-box; border-radius: var(--arc-radius); color: var(--arc-ink); background-color: var(--arc-surface); }
 .arc-frame[data-pattern=dots] { background-image: radial-gradient(var(--grid-line) .8px,transparent 1px); background-size: 12px 12px; }
 .arc-frame[data-pattern=grid] { background-image: linear-gradient(90deg,var(--grid-line) 1px,transparent 1px),linear-gradient(var(--grid-line) 1px,transparent 1px); background-size: 16px 16px; }

@@ -35,14 +35,15 @@ export default function App() {
   }, [entry, page, title]);
 
   return <><div className="shell"><a className="skip" href="#main" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
-    <header className="topbar edge-blur"><div className="topbar-inner">
+    <header className="topbar"><EdgeBlur edge="top" /><div className="topbar-inner">
       <a className="brand" href="#/components" aria-label="Tome"><img src="./tome.svg" alt="" /><span>Tome</span></a>
       {section && <CatalogSearch section={section} input={search} query={queries[section]} dialogOpen={Boolean(entry)}
         onChange={value => setQueries(current => ({ ...current, [section]: value }))} />}
       <ThemeControl />
     </div></header>
     <div className="shell-content">
-      <nav className="library-nav edge-blur" aria-label="Library">
+      <nav className="library-nav" aria-label="Library">
+        <EdgeBlur edge="bottom" className="library-nav-blur" />
         {destinations.map(({ slug, title: name, icon: Icon }) => <a key={slug} href={`#/${slug}`} aria-current={destination?.slug === slug ? 'page' : undefined}>
           <Icon size={17} aria-hidden="true" /><span>{name}</span></a>)}
       </nav>
@@ -58,3 +59,4 @@ export default function App() {
     }} />}
   </>;
 }
+import { EdgeBlur } from '@arcanearts/react';
