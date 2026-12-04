@@ -40,7 +40,7 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 | `component/input/mutable_text.dart` | [Editable Text](entries/editable-text/README.md), `EditableText`. Edit, save, cancel and focus restoration. |
 | `component/input/search.dart` | [Search Field](entries/search-field/README.md), `SearchField`. Inline and expandable modes, query update and clear. |
 | `component/input/selector.dart`, `component/layout/radio_cards.dart` | [Selector](entries/selector/README.md), `Selector`. Native picker and inline radio cards. |
-| `component/input/popup_menu.dart`, `component/support/delete_icon_button.dart`, `component/support/delete_menu_button.dart` | **Open:** Action Menu variants and a destructive confirmation example for a button and menu item. |
+| `component/input/popup_menu.dart`, `component/support/delete_icon_button.dart`, `component/support/delete_menu_button.dart` | [Action Menu](entries/action-menu/README.md), `ActionMenu`, and [Confirm Dialog](entries/confirm-dialog/README.md), `ConfirmDialog`. Confirmation from a menu item or icon-only button. |
 
 ## Dialogs, navigation and screens
 
@@ -51,8 +51,8 @@ Links identify shipped entries; **Open** identifies work still to do. A shared e
 | `component/dialog/date.dart`, `component/dialog/date_multi.dart`, `component/dialog/date_range.dart`, `component/dialog/time.dart` | [Date Time Dialog](entries/date-time-dialog/README.md), `DateTimeDialog`. Native single, multiple, range and time inputs with optional seconds. |
 | `component/dialog/command.dart` | [Command Menu](entries/command-menu/README.md), `CommandMenu`. Keyword filtering, disabled options, and arrow-key selection. |
 | `component/dialog/master_detail_dialog.dart` | [Master Detail Dialog](entries/master-detail-dialog/README.md), `MasterDetailDialog`. Sidebar or in-place detail view, with focus return. |
-| `component/dialog/menus.dart`, `util/shortcuts.dart`, `component/support/shortcuts.dart`, `component/support/gesture.dart` | **Open:** Action Menu, contextual trigger and command shortcuts. Preserve menu groups and disabled items; support right-click, keyboard and touch long-press. |
-| `component/dialog/toast.dart` | **Open:** Stackable, dismissible notifications with live announcements. |
+| `component/dialog/menus.dart`, `util/shortcuts.dart`, `component/support/shortcuts.dart`, `component/support/gesture.dart` | [Action Menu](entries/action-menu/README.md), `ActionMenu`. Shared grouped items, focus-scoped shortcuts, and contextual actions by right-click, keyboard or touch and hold. |
+| `component/dialog/toast.dart` | [Toast Stack](entries/toast-stack/README.md), `ToastStack`. Stackable, dismissible notices with live announcements and configurable placement and timing. |
 | `component/view/bar.dart`, `component/navigation/bottom_navigation_bar.dart`, `component/navigation/sidebar.dart`, `component/screen/navigation_screen.dart` | **Open:** Adaptive navigation, including sidebar toggle, top controls, bottom tabs, and live preview. Use Edge Blur for scrolling edges. |
 | `component/screen/abstract_screen.dart`, `component/screen/fill_screen.dart`, `component/screen/sliver_screen.dart` | **Open:** Screen Layout with header, body, optional footer and scroll/fill modes. Browser layout replaces slivers and screen lifecycle helpers. |
 | `component/screen/sheet.dart` | [Adaptive Dialog](entries/adaptive-dialog/README.md), `AdaptiveDialog`. The `bottom` placement uses the same focus and dismissal rules as the adaptive sheet. |

@@ -6,6 +6,7 @@ import { checkLayout, checkSectionAndForm } from './check-layout.mjs';
 import { checkInputs } from './check-inputs.mjs';
 import { checkActions } from './check-actions.mjs';
 import { checkDateTimeDialog, checkDialogs, checkSelectionDialogs } from './check-dialogs.mjs';
+import { checkMenus, checkTouchMenu } from './check-menus.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -32,6 +33,7 @@ async function checkTouchDismissal(browser, address) {
     await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(confirmation).toHaveCount(0);
     await expect(page.getByRole('status')).toHaveText('Proof still on desk');
+    await checkTouchMenu(page, address, touch);
   } finally { await page.close(); }
 }
 
@@ -184,6 +186,7 @@ async function check(browserType, address) {
     await checkDialogs(page, address);
     await checkDateTimeDialog(page, address);
     await checkSelectionDialogs(page, address);
+    await checkMenus(page, address);
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });
