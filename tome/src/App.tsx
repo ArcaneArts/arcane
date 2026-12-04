@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
-import { BookOpen, ChevronRight, Component, PanelsTopLeft } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { BookOpen, Component, PanelsTopLeft } from 'lucide-react';
 import Markdown from 'react-markdown';
 import { entries } from './catalog/registry';
-import { IndexView } from './IndexView';
-import { DetailView } from './DetailView';
+import { CatalogSearch, IndexView } from './IndexView';
+import { PlaygroundDialog } from './DetailView';
 import { ThemeControl } from './ThemeControl';
-import { useRoute } from './navigation';
+import { closePlayground, currentRoute, useRoute } from './navigation';
 import guide from '../GUIDE.md?raw';
 
 const destinations = [
@@ -16,32 +16,45 @@ const destinations = [
 
 export default function App() {
   const path = useRoute();
-  const destination = destinations.find(item => path === `/${item.slug}` || path.startsWith(`/${item.slug}/`));
   const entry = entries.find(item => item.href === `#${path}`);
-  const atIndex = destination && path === `/${destination.slug}`;
-  const title = entry?.title ?? (atIndex ? destination.title : 'Not found');
+  const destination = destinations.find(item => path === `/${item.slug}` || entry?.section === item.slug);
+  const section = destination?.slug === 'guide' ? undefined : destination?.slug;
+  const title = entry?.title ?? destination?.title ?? 'Not found';
   const main = useRef<HTMLElement>(null);
-  const previous = useRef(path);
+  const search = useRef<HTMLInputElement>(null);
+  const [queries, setQueries] = useState({ components: '', screens: '' });
+  const page = destination?.slug ?? path;
+  const previous = useRef(page);
   useEffect(() => {
     document.title = `${title} · Tome`;
-    if (previous.current !== path) {
-      main.current?.focus({ preventScroll: true });
+    if (previous.current !== page) {
+      if (!entry) main.current?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
-      previous.current = path;
+      previous.current = page;
     }
-  }, [path, title]);
-  const links = destinations.map(({ slug, title: name, icon: Icon }) => <a key={slug} href={`#/${slug}`} aria-current={destination?.slug === slug ? (entry ? 'location' : 'page') : undefined}>
-    <Icon size={17} /><span>{name}</span></a>);
-  return <div className="shell"><a className="skip" href="#main" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
-    <aside className="sidebar"><a className="brand" href="#/components"><img src="./tome.svg" alt="" />Tome</a>
-      <div className="side-group"><h2>Library</h2><nav aria-label="Library">{links}</nav></div>
-      <div className="side-group"><h2>Screen demos</h2><nav aria-label="Screen demos">{entries.filter(item => item.section === 'screens').map(item =>
-        <a key={item.slug} href={item.href} aria-current={entry === item ? 'page' : undefined}><item.icon size={16} />{item.title}</a>)}</nav></div>
-    </aside>
-    <div className="workspace"><header className="topbar"><nav aria-label="Breadcrumb"><a href="#/components" className="crumb-home"><img src="./tome.svg" alt="" />Tome</a><ChevronRight size={13} />
-      {entry && destination && <><a href={`#/${destination.slug}`}>{destination.title}</a><ChevronRight size={13} /></>}<span aria-current="page">{title}</span></nav><ThemeControl /></header>
-      <main id="main" ref={main} tabIndex={-1} key={path}>{entry ? <DetailView entry={entry} /> : atIndex && destination.slug !== 'guide' ? <IndexView section={destination.slug} />
-        : atIndex ? <><header className="page-heading"><h1>Field guide</h1></header><div className="prose"><Markdown>{guide}</Markdown></div></>
+  }, [entry, page, title]);
+
+  return <><div className="shell"><a className="skip" href="#main" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
+    <header className="topbar edge-blur"><div className="topbar-inner">
+      <a className="brand" href="#/components" aria-label="Tome"><img src="./tome.svg" alt="" /><span>Tome</span></a>
+      {section && <CatalogSearch section={section} input={search} query={queries[section]} dialogOpen={Boolean(entry)}
+        onChange={value => setQueries(current => ({ ...current, [section]: value }))} />}
+      <ThemeControl />
+    </div></header>
+    <div className="shell-content">
+      <nav className="library-nav edge-blur" aria-label="Library">
+        {destinations.map(({ slug, title: name, icon: Icon }) => <a key={slug} href={`#/${slug}`} aria-current={destination?.slug === slug ? 'page' : undefined}>
+          <Icon size={17} aria-hidden="true" /><span>{name}</span></a>)}
+      </nav>
+      <main id="main" className="workspace" ref={main} tabIndex={-1} key={page}>{section && destination ? <IndexView section={section} title={destination.title}
+        query={queries[section]} clearQuery={() => { setQueries(current => ({ ...current, [section]: '' })); search.current?.focus(); }} />
+        : destination?.slug === 'guide' ? <><header className="page-heading"><h1>Field guide</h1></header><div className="prose"><Markdown>{guide}</Markdown></div></>
         : <section className="page-heading"><h1>Page not found</h1><a href="#/components">Return to components</a></section>}</main>
-    </div><nav className="mobile-nav" aria-label="Library">{links}</nav></div>;
+    </div></div>
+    {entry && <PlaygroundDialog key={entry.slug} entry={entry} onClose={() => closePlayground(entry.section)} onReturnFocus={() => {
+      if (currentRoute() !== `/${entry.section}`) return;
+      const card = main.current?.querySelector<HTMLAnchorElement>(`a[href="${entry.href}"]`);
+      (card ?? search.current)?.focus({ preventScroll: true });
+    }} />}
+  </>;
 }

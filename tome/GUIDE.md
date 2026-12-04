@@ -2,7 +2,7 @@ Tome is Arcane's working component catalog. **Components** contains the public R
 
 ## Use a specimen
 
-Press `/` to search by name, category, or description. On a wide screen, select a row to try it in the workbench. The arrow beside its title opens a dedicated playground with a shareable address. On a narrow screen, tap the row to open that playground directly.
+Use the search in the top bar, or press `/`, to find a component by name, category, or description. Open a card to try it in a full-screen playground. The address points to that playground, so you can share it. Close it to return to the grid without clearing your search.
 
 Change the parameters in **Preview**. **Reset** restores both the controls and the example's local state. **Code** shows the source of the running example. **Docs** explains the API, keyboard behavior, and port decisions.
 

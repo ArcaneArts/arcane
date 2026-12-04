@@ -16,6 +16,9 @@ export function defineEntry<Settings extends object>(spec: Meta & {
   fields: (settings: Settings, change: (patch: Partial<Settings>) => void) => ReactNode;
 }) {
   const { Example, defaults } = spec;
+  function Thumbnail() {
+    return <Example {...defaults} />;
+  }
   function Playground() {
     const [settings, setSettings] = useState(defaults);
     const [revision, reset] = useState(0);
@@ -33,7 +36,7 @@ export function defineEntry<Settings extends object>(spec: Meta & {
     </div>;
   }
   return { title: spec.title, description: spec.description, section: spec.section,
-    category: spec.category, icon: spec.icon, Playground };
+    category: spec.category, icon: spec.icon, Thumbnail, Playground };
 }
 
 export function Choice<Value extends string>({ label, value, choices, onChange }: {
