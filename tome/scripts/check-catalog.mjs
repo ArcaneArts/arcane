@@ -16,10 +16,7 @@ try {
     const slug = name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
     if (!slugs.has(slug)) throw new Error(`${name} has no component entry: ${slug}`);
   }
-  const figures = new Set();
   for (const entry of entries) {
-    if (figures.has(entry.number)) throw new Error(`Duplicate figure number ${entry.number}: ${entry.slug}`);
-    figures.add(entry.number);
     console.log(`${entry.title}: tome/entries/${entry.slug}/README.md`);
   }
   console.log(`${controls.length} components; ${entries.length} documented catalog entries.`);

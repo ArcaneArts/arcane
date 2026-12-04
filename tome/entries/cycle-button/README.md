@@ -12,7 +12,7 @@ Use `CycleButton` when the choices are short, ordered, and safe to change immedi
 
 ### Interaction
 
-Click, tap, Space, and Enter all advance once. A disabled button cannot change the value. The Grid example and the theme switcher use the same component.
+Click, tap, Space, and Enter all advance once. A disabled button cannot change the value. In the example, switch between Grid, List, and Gallery to rearrange the same three assets. Tome's theme switcher uses the same component.
 
 ### Port notes
 

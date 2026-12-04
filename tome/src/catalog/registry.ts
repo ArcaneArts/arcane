@@ -14,7 +14,6 @@ export const entries = Object.entries(modules).map(([path, spec]) => {
   const slug = folder.slice(folder.lastIndexOf('/') + 1);
   return { ...spec, slug, href: `#/${spec.section}/${slug}`,
     markdown: readFile(`${folder}/README.md`), source: readFile(`${folder}/Example.tsx`) };
-}).sort((left, right) => left.number - right.number);
+}).sort((left, right) => left.title.localeCompare(right.title, 'en'));
 
 export type Entry = typeof entries[number];
-export const plate = (number: number) => String(number).padStart(2, '0');

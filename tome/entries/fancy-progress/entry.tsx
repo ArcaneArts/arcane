@@ -1,8 +1,9 @@
+import { Activity } from 'lucide-react';
 import { ParameterField } from '@arcanearts/react';
 import { defineEntry } from '../../src/catalog/model';
 import Example, { type Settings } from './Example';
 
-export default defineEntry<Settings>({ title: 'Fancy Progress', section: 'components', category: 'Feedback', number: 2, paper: 'sage',
+export default defineEntry<Settings>({ title: 'Fancy Progress', section: 'components', category: 'Feedback', icon: Activity,
   description: 'Show measured progress or an ongoing task.', Example, defaults: { percent: 64, thickness: 7, spark: true, indeterminate: false },
   fields: (settings, change) => <>
     <ParameterField kind="toggle" label="Indeterminate" value={settings.indeterminate} onChange={indeterminate => change({ indeterminate })} />

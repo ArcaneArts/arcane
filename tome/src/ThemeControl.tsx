@@ -11,8 +11,16 @@ export function ThemeControl() {
     catch { return 'System' as const; }
   });
   useEffect(() => {
-    document.documentElement.style.colorScheme = theme === 'System' ? 'light dark' : theme.toLowerCase();
-    try { localStorage.setItem('tome-theme', theme); } catch { return; }
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply() {
+      const dark = theme === 'System' ? media.matches : theme === 'Dark';
+      document.documentElement.classList.toggle('dark', dark);
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    }
+    apply();
+    media.addEventListener('change', apply);
+    try { localStorage.setItem('tome-theme', theme); } catch {}
+    return () => media.removeEventListener('change', apply);
   }, [theme]);
   const Icon = icons[theme];
   return <div className="theme-control"><CycleButton label="Theme" value={theme} values={themes} onValueChange={setTheme}

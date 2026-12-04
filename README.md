@@ -22,6 +22,8 @@ Use `pnpm tome --web` to run only the web server, or `pnpm tome --desktop` to ru
 
 Start with the [field guide](tome/GUIDE.md), [component and screen entries](tome/entries), and [public exports](packages/arcane/src/index.ts). Each entry keeps its Markdown, runnable example, and playground settings together. Run `pnpm tome:check` to check catalog coverage when adding a public component.
 
+To test the workbench in Chromium and WebKit, run `pnpm --dir tome exec playwright install chromium webkit` once, then `pnpm --dir tome workbench:check`. The check builds Tome and opens the catalog in headless browsers on a temporary port.
+
 ## Skills
 
 ### `$ux`

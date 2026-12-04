@@ -1,14 +1,13 @@
 ## Specimen Frame
 
-Use `SpecimenFrame` to present an isolated, live example. Tome uses the same frame in index cards and in the playground. It does not handle navigation or intercept the example's input. Import it from `@arcanearts/react`.
+Use `SpecimenFrame` to present a live example. The index workbench and dedicated playground use the same frame. It does not handle navigation or intercept the example's input. Import it from `@arcanearts/react`.
 
 ### API
 
 - `label`: required accessible name for the preview region.
 - `children`: the live specimen. The frame centers it and leaves its focus and pointer events alone.
-- `paper`: `vellum` (default), `sage`, `clay`, or `slate`. Each has light and dark values.
-- `grid`: show the paper's dot grid, default `true`.
+- `pattern`: `dots` (default), `grid`, or `plain`. All three surfaces follow the active color scheme. This replaces the former `paper` and `grid` props.
 
 ### Usage
 
-Keep component names, descriptions, and links outside the frame. Give the content a useful maximum width. The registration marks and grid are decorative. This is a new showcase primitive, not a Flutter port.
+Keep component names, descriptions, and links outside the frame. Give the content a useful maximum width. The pattern is decorative. This is a new showcase primitive, not a Flutter port.

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@theme inline {
+  --color-background: var(--arc-bg);
+  --color-foreground: var(--arc-ink);
+  --color-primary: var(--arc-primary);
+  --color-primary-foreground: var(--arc-on-primary);
+  --color-secondary: var(--arc-surface);
+  --color-secondary-foreground: var(--arc-ink);
+  --color-muted: var(--arc-surface);
+  --color-muted-foreground: var(--arc-muted);
+  --color-border: var(--arc-line);
+  --color-input: var(--arc-line);
+  --color-ring: var(--arc-accent);
+  --color-accent: var(--arc-soft);
+  --color-accent-foreground: var(--arc-ink);
+  --radius-md: var(--arc-radius);
+}

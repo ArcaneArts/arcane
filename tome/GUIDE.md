@@ -2,7 +2,9 @@ Tome is Arcane's working component catalog. **Components** contains the public R
 
 ## Use a specimen
 
-Try a sample directly in the index, or open its name for the full playground. Change a parameter beside the preview. **Reset** restores both the controls and the example's local state. **Example code** shows the running example's source; **Documentation** explains the API, keyboard behavior, and port decisions.
+Press `/` to search by name, category, or description. On a wide screen, select a row to try it in the workbench. The arrow beside its title opens a dedicated playground with a shareable address. On a narrow screen, tap the row to open that playground directly.
+
+Change the parameters in **Preview**. **Reset** restores both the controls and the example's local state. **Code** shows the source of the running example. **Docs** explains the API, keyboard behavior, and port decisions.
 
 ## Use a component
 
@@ -20,8 +22,8 @@ export function DownloadProgress({ fraction }: { fraction: number }) {
 ## Read the source without Tome
 
 - `packages/arcane/src/index.ts` lists the public components. Each implementation exports its prop types.
-- `tome/entries/<slug>/README.md` is the Markdown shown in Documentation.
-- `tome/entries/<slug>/Example.tsx` is both the executable example and the text shown in Example code.
+- `tome/entries/<slug>/README.md` is the Markdown shown in Docs.
+- `tome/entries/<slug>/Example.tsx` is both the executable example and the text shown in Code.
 - `tome/entries/<slug>/entry.tsx` records its section, category, defaults, and adjustable parameters. Screen demos follow the same layout.
 - The three Flutter sources are on `legacy` at commit `b7f6df7`. Each port names its original file. Inspect one with `git show b7f6df7:lib/component/input/cycle_button.dart`.
 
@@ -29,6 +31,10 @@ export function DownloadProgress({ fraction }: { fraction: number }) {
 
 1. Put the reusable component and its prop type in `packages/arcane/src/` and export them from `index.ts`. Keep dependencies pointing from Tome to the library, never the other way around.
 2. Create `tome/entries/<kebab-case-name>/`. Write `Example.tsx` with a default component and a `Settings` type. Give the example real keyboard and pointer interactions where appropriate.
-3. In `entry.tsx`, call `defineEntry<Settings>` with the example, defaults, controls, and a unique figure number. Use section `components` or `screens`. Use `ParameterField` for controls; `defineEntry` supplies the shared frame, parameter panel, and reset. No route or sidebar edits are needed.
+3. In `entry.tsx`, call `defineEntry<Settings>` with the example, defaults, controls, and a Lucide icon. Use section `components` or `screens`. Use `ParameterField` for controls; `defineEntry` supplies the shared frame, parameter panel, and reset. No route or sidebar edits are needed.
 4. Write `README.md` in the same directory. Describe purpose, props, defaults, accessibility, and any differences from the original. The index, navigation, and source views discover these files together.
 5. Run `pnpm tome:check` and `pnpm build`, then open the entry. Try its controls, reset, source, and docs at desktop and phone widths. Add it to a screen demo when it helps explain how components work together.
+
+## Catalog styling
+
+The library owns its CSS tokens in `packages/arcane/src/styles.css`. Tome maps shadcn's theme to those tokens in `tome/src/theme.css`. Use the local shadcn controls in `tome/src/components/ui` for the shell. The preview adapts the pointer effect from [React Bits’ Spotlight Card](https://github.com/DavidHDev/react-bits/blob/c83b5e7e026f003af33ff9ebc3d93afb5c86ad22/src/ts-default/Components/SpotlightCard/SpotlightCard.tsx). It stays off for touch and reduced motion. Keep app-specific effects out of the public component exports.
