@@ -1,6 +1,7 @@
 import { expect } from '@playwright/test';
 
 export async function checkFilters(page, address, touch = false) {
+  if (!touch) await page.setViewportSize({ width: 1280, height: 800 });
   const activate = locator => touch ? locator.tap() : locator.click();
   await page.goto(address + '/#/screens/project-studio');
   const trigger = page.getByRole('button', { name: 'Filters', exact: true });
@@ -29,12 +30,39 @@ export async function checkFilters(page, address, touch = false) {
   await activate(rows.first().getByRole('button'));
   await activate(page.getByRole('button', { name: 'Close dialog' }));
   await expect(rows).toHaveCount(2);
+  await activate(page.getByRole('button', { name: 'Find a proof' }));
+  const search = page.getByRole('searchbox', { name: 'Find a proof' });
+  await search.fill('key');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('Contour key');
+  await search.fill('Island');
+  await expect(page.getByText('No matching proofs', { exact: true })).toBeVisible();
+  await search.fill('');
   await activate(trigger);
   await activate(panel.getByRole('button', { name: 'Clear filter' }));
   if (touch) await activate(panel.getByRole('button', { name: 'Close dialog' }));
   else await page.mouse.click(6, 6);
   await expect(panel).toHaveCount(0);
   await expect(rows).toHaveCount(6);
+  if (touch) return;
+  await page.goto(address + '/#/components/combobox');
+  await page.getByLabel('Roster', { exact: true }).selectOption('all');
+  const reviewer = page.getByRole('combobox', { name: 'Reviewer' });
+  await reviewer.press('ArrowDown');
+  const unavailable = page.getByRole('option', { name: 'Leo Grant' });
+  await expect(unavailable).toBeDisabled();
+  await reviewer.press('ArrowDown');
+  await reviewer.press('Enter');
+  await expect(reviewer).toHaveValue('Imani Cole');
+  await page.goto(address + '/#/components/tooltip');
+  const undo = page.getByRole('button', { name: 'Undo last edit' });
+  await undo.focus();
+  await expect(page.getByRole('tooltip')).toBeVisible();
+  await undo.press('Escape');
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
+  await expect(undo).toBeFocused();
+  await undo.press('Enter');
+  await expect(page.getByText('Revision 3', { exact: true })).toBeVisible();
 }
 
 export async function checkFiles(page, address) {
@@ -68,4 +96,35 @@ export async function checkFiles(page, address) {
   await page.goto(address + '/#/components/inline-alert');
   await page.getByRole('button', { name: 'Retry preview' }).click();
   await expect(page.getByText('Preview ready.', { exact: true })).toBeVisible();
+}
+
+export async function checkPagination(page, address) {
+  await page.goto(address + '/#/components/pagination');
+  const nav = page.getByRole('navigation', { name: 'Pagination' });
+  const next = nav.getByRole('button', { name: 'Next' });
+  const previous = nav.getByRole('button', { name: 'Previous' });
+  const selected = page.getByRole('checkbox', { name: 'Select Winter reader/Cover', exact: true });
+  await expect(previous).toBeDisabled();
+  await selected.check();
+  await page.getByRole('button', { name: 'Edition' }).click();
+  await expect(selected).toHaveCount(0);
+  await expect(page.getByRole('cell', { name: 'Colour studies', exact: true })).toHaveCount(5);
+  for (let i = 0; i < 3; i++) await next.click();
+  await expect(selected).toBeChecked();
+  await next.click();
+  await expect(next).toBeDisabled();
+  await expect(nav.getByRole('status')).toContainText('21–24 of 24');
+  await expect(page.locator('.arc-table tbody tr')).toHaveCount(4);
+  const search = page.getByRole('searchbox', { name: 'Find a register entry' });
+  await search.fill('cover');
+  await expect(page.getByRole('cell', { name: 'Cover', exact: true })).toHaveCount(4);
+  await expect(selected).toBeChecked();
+  await search.fill('missing');
+  await expect(nav.getByRole('status')).toHaveText('0 results');
+  await expect(next).toBeDisabled();
+  await expect(previous).toBeDisabled();
+  await search.fill('');
+  await nav.getByLabel('Rows per page').selectOption('10');
+  await expect(page.locator('.arc-table tbody tr')).toHaveCount(10);
+  await expect(nav.getByRole('status')).toContainText('1–10 of 24');
 }

@@ -50,3 +50,4 @@ export * from './Tooltip';
 export * from './Combobox';
 export * from './FilePicker';
 export * from './InlineAlert';
+export * from './Pagination';

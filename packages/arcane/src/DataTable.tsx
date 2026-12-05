@@ -1,5 +1,7 @@
 import { useId, useState, type CSSProperties, type ReactNode } from 'react';
 
+import { pageRange } from './pageRange';
+
 export type DataColumn<Row> = {
   id: string;
   heading: string;
@@ -14,6 +16,7 @@ export type DataTableProps<Row> = {
   columns: readonly DataColumn<Row>[];
   rows: readonly Row[];
   rowId: (row: Row) => string;
+  pagination?: { page: number; pageSize: number };
   striped?: boolean;
   compact?: boolean;
   stickyHeader?: boolean;
@@ -28,11 +31,13 @@ type Sort = { id: string; direction: 'ascending' | 'descending' };
 const selectionWidth = 46;
 
 export function DataTable<Row>({ label, columns, rows, rowId, striped = false, compact = false,
-  stickyHeader = false, pinnedColumns = 0, maxHeight, empty = 'No rows.', footer, selection }: DataTableProps<Row>) {
+  stickyHeader = false, pinnedColumns = 0, maxHeight, empty = 'No rows.', footer, selection, pagination }: DataTableProps<Row>) {
   const id = useId();
   const [sort, setSort] = useState<Sort | null>(null);
   const compare = columns.find(column => column.id === sort?.id)?.compare;
   const sorted = !compare ? rows : [...rows].sort((left, right) => (sort?.direction === 'descending' ? -1 : 1) * compare(left, right));
+  const range = pagination && pageRange(rows.length, pagination.page, pagination.pageSize);
+  const visible = range ? sorted.slice(range.start, range.end) : sorted;
   const allSelected = rows.length > 0 && rows.every(row => selection?.ids.has(rowId(row)));
   const anySelected = rows.some(row => selection?.ids.has(rowId(row)));
   const widths = columns.map(column => column.width ?? 160);
@@ -70,7 +75,7 @@ export function DataTable<Row>({ label, columns, rows, rowId, striped = false, c
           </th>;
         })}
       </tr></thead>
-      <tbody>{sorted.length === 0 ? <tr><td colSpan={columns.length + (selection ? 1 : 0)}>{empty}</td></tr> : sorted.map(row => {
+      <tbody>{visible.length === 0 ? <tr><td colSpan={columns.length + (selection ? 1 : 0)}>{empty}</td></tr> : visible.map(row => {
         const key = rowId(row);
         const checked = selection?.ids.has(key) ?? false;
         return <tr key={key} data-selected={checked}>

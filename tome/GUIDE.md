@@ -72,6 +72,14 @@ Open [Inbox](entries/inbox/README.md) and switch folders. The group enters once 
 - In [Field Library](entries/field-library/README.md), open an edition, save it, and find it in Saved. Narrow the preview until the shelves move to bottom tabs. Scroll Browse to see the header and safe-area tab bar taper independently.
 - In [Project Studio](entries/project-studio/README.md), choose a project from the sidebar or phone drawer. Find a proof from the [Top Bar](entries/top-bar/README.md), open it and follow the [Breadcrumbs](entries/breadcrumbs/README.md) back to the filtered project. Approving a proof updates its row.
 
+### Filter, revise and page through proofs
+
+In [Project Studio](entries/project-studio/README.md), open **Filters**, type a reviewer, and combine that selection with **Find a proof**. Collapse the sidebar and focus a destination to see its tooltip.
+
+Open a proof in Project Studio and drop a PDF or PNG on **Revised proof**. Remove the file or choose a replacement. Try [Inline Alert](entries/inline-alert/README.md) to retry a failed preview.
+
+In [Pagination](entries/pagination/README.md), select a proof, sort by **Edition**, then page to its new position. Filter by “cover” and change **Rows per page** to see the displayed range adjust.
+
 ### What uses UI SDK
 
 The library uses shadcn's UI SDK (`@ui-sdk/react`) where it takes over behavior that would otherwise be hand-written. Arcane components and tokens still own the look.
@@ -119,7 +127,3 @@ Agents that write code learn from the same entries, props and checks as people. 
 ## Catalog styling
 
 The library owns its CSS tokens in `packages/arcane/src/styles.css`. Tome maps shadcn's theme to those tokens in `tome/src/theme.css`. Use the local shadcn controls in `tome/src/components/ui` for the shell. The shared playground has a plain surface. Hover, press, and focus feedback belong to the component being tested.
-
-In [Project Studio](entries/project-studio/README.md), open **Filters**, type a reviewer, and combine that selection with **Find a proof**. Collapse the sidebar and focus a destination to see its tooltip.
-
-Open a proof in Project Studio and drop a PDF or PNG on **Revised proof**. Remove the file or choose a replacement. Try [Inline Alert](entries/inline-alert/README.md) to retry a failed preview.
