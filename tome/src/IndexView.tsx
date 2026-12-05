@@ -95,7 +95,7 @@ export function IndexView({ section, title, query, clearQuery }: { section: Sect
       </div>}</div>
     </header>
     <p className="sr-only" role="status">{cards.length} {section} found</p>
-    {cards.length > 0 ? <ul key={group} ref={enterGroup} data-searching={search ? '' : undefined} className={visual ? 'entry-grid' : 'entry-list'} aria-label={title}>
+    {cards.length > 0 ? <ul key={group} ref={enterGroup} data-section={section} data-searching={search ? '' : undefined} className={visual ? 'entry-grid' : 'entry-list'} aria-label={title}>
       {cards.map(entry => <EntryCard key={entry.slug} entry={entry} visual={visual} />)}
     </ul> : <div className="empty"><SearchX size={22} aria-hidden="true" /><h2>No matches</h2><p>Try another name or category.</p>
       <Button variant="outline" size="sm" onClick={() => { clearQuery(); }}>Clear filters</Button></div>}
