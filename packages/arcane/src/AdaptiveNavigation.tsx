@@ -3,6 +3,7 @@ import { Button } from './Button';
 import { AdaptiveDialog } from './AdaptiveDialog';
 import { ScreenLayout, type ScreenLayoutProps } from './ScreenLayout';
 
+import { TopBar } from './TopBar';
 import { Sidebar } from './Sidebar';
 import { BottomTabBar } from './BottomTabBar';
 import { NavigationLinks, type NavigationProps } from './NavigationLinks';
@@ -27,7 +28,7 @@ export function AdaptiveNavigation({ title, label = 'Sections', items, activeId,
 
   return <div className="arc-nav" data-wide={wide} data-narrow={narrow} data-side={side} data-rail={rail}>
     <ScreenLayout label={title} mode={mode} tint={tint}
-      header={<div className="arc-nav-header">
+      header={<TopBar title={title} actions={actions} leading={<>
         {wide === 'sidebar' && <span className="arc-nav-toggle"><Button label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           icon={<NavigationIcon sidebar />} iconOnly onClick={() => setCollapsed(value => !value)} /></span>}
         {(wide === 'drawer' || narrow === 'drawer') && <span className="arc-nav-menu">
@@ -36,8 +37,7 @@ export function AdaptiveNavigation({ title, label = 'Sections', items, activeId,
             {sidebarHeader}<NavigationLinks {...nav} placement="drawer" onNavigate={id => { setOpen(false); if (id !== activeId) onNavigate(id); }} />{sidebarFooter}
           </AdaptiveDialog>
         </span>}
-        <span className="arc-nav-title">{title}</span>{actions}
-      </div>}
+      </>} />}
       sidebar={wide !== 'drawer' ? <Sidebar {...nav} rail={rail} header={sidebarHeader} footer={sidebarFooter} /> : undefined}
       footer={narrow === 'tabs' ? <BottomTabBar {...nav} /> : undefined}>
       {children}

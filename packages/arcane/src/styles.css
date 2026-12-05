@@ -551,3 +551,12 @@ button.arc-tile-main:disabled { opacity: .5; cursor: not-allowed; }
 @media (prefers-reduced-motion:reduce) { .arc-preview-detail { transition: none; } }
 @media (forced-colors:active) { .arc-preview-caption { background: Canvas; } .arc-preview-material { display: none; } }
 .arc-preview-material::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top,color-mix(in srgb,var(--arc-surface) 85%,transparent),color-mix(in srgb,var(--arc-surface) 65%,transparent) calc(100% - 2rem),transparent); }
+.arc-screen[data-mode=scroll] > .arc-screen-pane:not([data-content-above]) > .arc-screen-bar[data-edge=top] > .arc-edge-blur,
+.arc-screen[data-mode=scroll] > .arc-screen-pane:not([data-content-below]) > .arc-screen-bar[data-edge=bottom] > .arc-edge-blur { overflow: clip; }
+.arc-nav-group { margin: .7rem .6rem .15rem; font-size: .72rem; color: var(--arc-muted); }
+.arc-breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; margin: 0; padding: 0; }
+.arc-breadcrumbs li { display: inline-flex; align-items: baseline; gap: .4rem; min-width: 0; overflow-wrap: anywhere; font-size: .8rem; }
+.arc-breadcrumbs button,.arc-breadcrumbs a { background: transparent; border: 0; color: var(--arc-muted); font: inherit; cursor: pointer; padding: .35rem 0; }
+.arc-breadcrumbs li > span { color: var(--arc-muted); }
+.arc-breadcrumbs :is(a,button):hover { text-decoration: underline; }
+.arc-breadcrumbs :is(a,button):focus-visible { outline: 2px solid var(--arc-accent); outline-offset: 2px; }

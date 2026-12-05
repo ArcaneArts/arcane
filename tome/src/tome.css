@@ -300,3 +300,4 @@ main { outline: none; }
 .specimen-paper { padding: .85rem 1rem; background: var(--arc-bg); border-radius: var(--arc-radius); }
 .specimen-actions { display: flex; align-items: center; gap: .6rem; }
 .catalog-specimen > .arc-nav-sidebar { min-height: auto; }
+.scene-bar-example { width: min(100%,28rem); height: 14rem; }
