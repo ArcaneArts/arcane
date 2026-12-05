@@ -16,6 +16,7 @@ import { checkImageEffects } from './check-image-effects.mjs';
 import { checkAnimatedSurface } from './check-animated-surface.mjs';
 import { checkProofLab } from './check-proof-lab.mjs';
 import { checkAgent } from './check-agent.mjs';
+import { checkInbox, checkTouchInbox } from './check-inbox.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -44,6 +45,7 @@ async function checkTouchDismissal(browser, address) {
     await expect(page.getByRole('status')).toHaveText('Proof still on desk');
     await checkTouchMenu(page, address, touch);
     await checkTouchRowMenu(page, address, touch);
+    await checkTouchInbox(page, address, touch);
   } finally { await page.close(); }
 }
 
@@ -207,6 +209,7 @@ async function check(browserType, address) {
     await checkImageEffects(page, address, { verifyBlurPixels: browserType === chromium });
     await checkAnimatedSurface(page, address);
     await checkProofLab(page, address);
+    await checkInbox(page, address, { verifyPixels: browserType === chromium });
     expect(errors).toEqual([]);
     if (browserType === chromium) await checkTouchDismissal(browser, address);
     await checkEdgeBlur(browser, address, { verifyPixels: browserType === chromium });

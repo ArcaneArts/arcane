@@ -78,6 +78,31 @@ export async function checkAgent(browser, address) {
     const press = await agent.act('Clear Search people', 'press');
     expect(press.ok).toBe(false);
     await expect(page.getByRole('dialog').getByRole('searchbox', { name: 'Search people' })).toHaveValue('editor');
+
+    // The Inbox screen: the same two SDK controls drive the list; rows, menus and dialogs stay with the person.
+    await page.goto(`${address}/#/screens/inbox`);
+    const inbox = page.getByRole('region', { name: 'Inbox preview' });
+    const rows = inbox.getByRole('list', { name: 'Inbox messages' });
+    await expect(rows.getByRole('listitem')).toHaveCount(4);
+    expect((await agent.act('Show', 'setValue', ['Unread'])).ok).toBe(true);
+    await expect(rows.getByRole('listitem')).toHaveCount(2);
+    await expect(inbox.getByRole('radio', { name: 'Unread' })).toBeChecked();
+    await inbox.getByRole('radio', { name: 'All' }).click();
+    await expect(rows.getByRole('listitem')).toHaveCount(4);
+    expect((await agent.act('Search mail', 'setValue', ['invoice'])).ok).toBe(true);
+    await expect(rows.getByRole('listitem')).toHaveCount(1);
+    expect((await agent.act('Search mail', 'clear')).ok).toBe(true);
+    await expect(rows.getByRole('listitem')).toHaveCount(4);
+    expect((await agent.act('Actions for Thursday proofs', 'press', ['Archive'])).ok).toBe(false);
+    expect((await agent.act('Mail folders', 'press', ['Trash'])).ok).toBe(false);
+    await expect(rows.getByRole('listitem')).toHaveCount(4);
+    await rows.getByRole('button', { name: /^Mara Lin/ }).click();
+    await expect(page.getByRole('dialog', { name: 'Thursday proofs' })).toBeVisible();
+    expect((await agent.act('Show', 'setValue', ['Unread'])).ok).toBe(false);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'Thursday proofs' })).toHaveCount(0);
+    await expect(inbox.getByRole('radio', { name: 'All' })).toBeChecked();
+    await expect(rows.getByRole('listitem')).toHaveCount(4);
   } finally { await page.close(); }
 
   // Without the test host, the same controls work through ordinary input.

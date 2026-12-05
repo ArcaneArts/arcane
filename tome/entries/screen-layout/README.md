@@ -18,6 +18,7 @@ import '@arcanearts/react/styles.css';
 - `header`, `footer`, and `sidebar` are optional slots. The sidebar scrolls independently. Use real headings and label any icon-only actions.
 - `background` is decorative. `foreground` sits over the screen and passes pointer events through except on its direct children.
 - `tint` is `68` by default. The bars use `EdgeBlur` to sample the actual content; the tint only aids contrast.
+- In `scroll` mode the body reserves the blur's 36 px feather below a header and above a footer, so content is sharp at rest and blurs only once it scrolls beneath a bar. Override it with the `--arc-screen-edge-reach` custom property if you change the blur.
 - `paneRef` exposes the body region when a consumer needs to coordinate its scroll position.
 
 Focus the scroll region and use the browser's scroll keys, or use the scrollbar, wheel, or touch. Top and bottom bars account for safe-area insets.

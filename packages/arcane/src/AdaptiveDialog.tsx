@@ -12,12 +12,14 @@ export type AdaptiveDialogProps = {
   placement?: 'adaptive' | 'center' | 'bottom';
   dismissal?: 'outside' | 'explicit';
   initialFocus?: 'title' | 'first-control' | RefObject<HTMLElement | null>;
+  /** Where focus goes on close when the control that opened the dialog is gone, for example a deleted row. */
+  returnFocus?: RefObject<HTMLElement | null>;
   children: ReactNode;
   footer?: ReactNode;
 };
 
 export function AdaptiveDialog({ open, onOpenChange, title, description, trigger, placement = 'adaptive',
-  dismissal = 'outside', initialFocus = 'title', children, footer }: AdaptiveDialogProps) {
+  dismissal = 'outside', initialFocus = 'title', returnFocus, children, footer }: AdaptiveDialogProps) {
   const heading = useRef<HTMLHeadingElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -49,14 +51,17 @@ export function AdaptiveDialog({ open, onOpenChange, title, description, trigger
           onClick={dismissal === 'outside' ? () => onOpenChange(false) : undefined} />
         <Dialog.Content className="arc-dialog-panel" ref={panel} data-dismissal={dismissal}
           onOpenAutoFocus={event => {
-            opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+            opener.current = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
             if (initialFocus === 'first-control') return;
             event.preventDefault();
             const destination = initialFocus === 'title' ? heading.current : initialFocus.current ?? heading.current;
             destination?.focus({ preventScroll: true });
           }} onCloseAutoFocus={event => {
-            if (!trigger && opener.current?.isConnected) {
-              event.preventDefault(); opener.current.focus({ preventScroll: true });
+            // Radix returns focus to a trigger. Without one, go back to the opener, or to returnFocus once the opener is gone.
+            const fallback = returnFocus?.current?.isConnected ? returnFocus.current : null;
+            const destination = opener.current?.isConnected ? (trigger ? null : opener.current) : fallback;
+            if (destination) {
+              event.preventDefault(); destination.focus({ preventScroll: true });
             }
           }} onInteractOutside={event => event.preventDefault()} onEscapeKeyDown={event => event.preventDefault()}
           onKeyDown={event => {
@@ -90,7 +95,7 @@ export function AdaptiveDialog({ open, onOpenChange, title, description, trigger
   </Dialog.Root>;
 }
 
-type DialogActionProps = Pick<AdaptiveDialogProps, 'open' | 'onOpenChange' | 'title' | 'description' | 'trigger' | 'placement'> & {
+type DialogActionProps = Pick<AdaptiveDialogProps, 'open' | 'onOpenChange' | 'title' | 'description' | 'trigger' | 'placement' | 'returnFocus'> & {
   cancelLabel?: string;
   confirmLabel?: string;
 };

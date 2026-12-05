@@ -1,6 +1,6 @@
 ## Confirm Dialog
 
-Pass `title`, `description`, `open`, `onOpenChange`, and `onConfirm`. Use a button as `trigger`, or open it from another control. `placement` follows Adaptive Dialog. Set `destructive` to highlight the confirm action; it defaults to `false`. `confirmLabel` and `cancelLabel` default to Confirm and Cancel.
+Pass `title`, `description`, `open`, `onOpenChange`, and `onConfirm`. Pass `returnFocus` (see Adaptive Dialog) when confirming removes the control that opened it. Use a button as `trigger`, or open it from another control. `placement` follows Adaptive Dialog. Set `destructive` to highlight the confirm action; it defaults to `false`. `confirmLabel` and `cancelLabel` default to Confirm and Cancel.
 
 Pass `verification={{ text: 'DELETE' }}` to require a matching entry. Text is case-sensitive and preserves whitespace unless `ignoreCase: true` is present, which changes only letter case. An invalid submission leaves the dialog open and focuses the field. Verification text clears when the dialog closes.
 

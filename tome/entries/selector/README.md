@@ -26,6 +26,7 @@ const [show, setShow] = useState<'all' | 'unread'>('all');
 | `mode` | `select` | `segmented`, `cards` or `select`. |
 | `disabled` | `false` | Disables the whole control. |
 | `allowNone` | `false` | Accept `null` and add an unselected choice named by `emptyLabel` (default `None`). |
+| `hideLabel` | `false` | Keep the label for screen readers and agents but don't draw it. Use it in a toolbar or header where the options explain themselves, such as All and Unread. |
 
 ### Behavior
 
