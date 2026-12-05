@@ -2,3 +2,4 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 button, input, select { font: inherit; }
+#root { height: 100dvh; }

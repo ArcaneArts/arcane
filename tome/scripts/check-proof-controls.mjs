@@ -25,7 +25,7 @@ export async function checkFilters(page, address, touch = false) {
   if (touch) await activate(panel.getByRole('button', { name: 'Close dialog' }));
   else await field.press('Escape');
   await expect(trigger).toBeFocused();
-  const rows = page.locator('.example-rows li');
+  const rows = page.getByRole('list', { name: 'Proofs' }).getByRole('listitem');
   await expect(rows).toHaveCount(2);
   await activate(rows.first().getByRole('button'));
   await activate(page.getByRole('button', { name: 'Close dialog' }));

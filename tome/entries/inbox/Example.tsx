@@ -1,4 +1,4 @@
-import { enterGroup } from '../../src/enterGroup';
+import { enterGroup } from '@arcanearts/react/motion';
 import { useRef, useState } from 'react';
 import {
   AdaptiveDialog, AdaptiveNavigation, Button, ConfirmDialog, EmptyState, ListTile, Menu, MenuTarget, SearchField, Selector,

@@ -4,7 +4,7 @@ import { PreviewCard } from '@arcanearts/react';
 import { entries, type Entry } from './catalog/registry';
 import type { Section } from './catalog/model';
 import { openPlayground } from './navigation';
-import { enterGroup } from './enterGroup';
+import { enterGroup } from '@arcanearts/react/motion';
 import { Input } from './components/ui/input';
 import { Button } from './components/ui/button';
 

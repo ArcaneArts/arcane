@@ -10,6 +10,8 @@ Change the parameters in **Preview**. **Reset** restores both the controls and t
 
 ## Use a component
 
+For a separate app, run `sh scripts/create-review-queue.sh ../review-queue` from the Arcane checkout. The generated app includes Project Studio’s queue and a locally packed copy of Arcane.
+
 In this pnpm workspace, depend on `@arcanearts/react` using `workspace:*`. Import the shared stylesheet once. The package exposes TypeScript source for bundlers such as Vite; it is not published to npm.
 
 ```tsx
@@ -65,7 +67,7 @@ Start with the content people recognize. In [Collection](entries/collection/READ
 
 Open [Edge Blur](entries/edge-blur/README.md) and scroll the same lines under each edge. The host includes the full control area. The blur radius decreases into the scrolling text, and a separate theme tint keeps the controls legible. In the catalog shell and playground, the taper stays within the bar at a scroll boundary. A scrolling dialog measures its own content above and below independently.
 
-Open [Inbox](entries/inbox/README.md) and switch folders. The group enters once in reading order. Star a message or type in Search mail and the remaining rows stay still. For the same effect, apply the shared `arc-enter` class to each entering sibling and set its zero-based `--arc-enter-order`. Tome’s `src/enterGroup.ts` callback does this on mount and removes the class when the animation finishes. Give the group a key for its view or folder and each item a key for its record. The stylesheet supplies the curve, delay cap, focus treatment and reduced-motion behavior.
+Open [Inbox](entries/inbox/README.md) and switch folders. The group enters once in reading order. Star a message or type in Search mail and the remaining rows stay still. For the same effect, apply the shared `arc-enter` class to each entering sibling and set its zero-based `--arc-enter-order`. The `enterGroup` callback from `@arcanearts/react/motion` does this on mount and removes the class when the animation finishes. Give the group a key for its view or folder and each item a key for its record. The stylesheet supplies the curve, delay cap, focus treatment and reduced-motion behavior.
 
 ### Explore navigation in a scene
 

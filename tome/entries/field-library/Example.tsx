@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { AdaptiveDialog, AdaptiveNavigation, Button, EmptyState, ListTile, SearchField } from '@arcanearts/react';
 import { Bookmark, Clock3, Library } from 'lucide-react';
-import { enterGroup } from '../../src/enterGroup';
+import { enterGroup } from '@arcanearts/react/motion';
 
 export type Settings = { authors: boolean };
 const books = [

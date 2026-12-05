@@ -317,7 +317,7 @@ main { outline: none; }
 .navigation-thumbnail { display: flex; align-items: center; gap: .9rem; }
 .navigation-thumbnail strong,.navigation-thumbnail small { display: block; }
 .navigation-thumbnail small { font-size: .75rem; color: var(--arc-muted); }
-.proof-review-note { line-height: 1.55; margin-block-start: 1rem; }
+.preview-surface .review-queue { height: min(32rem,65dvh); min-height: 16rem; }
 
 /* The native traffic lights overlay the webview. Only the controls need an
    inset; the header and its backdrop still span the whole window. */
