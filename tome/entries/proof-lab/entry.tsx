@@ -11,5 +11,5 @@ export default defineEntry<Settings>({ title: 'Proof Lab', section: 'screens', c
     <ParameterField kind="toggle" label="Glass controls" value={settings.glass} onChange={glass => change({ glass })} />
     <ParameterField kind="toggle" label="Animated indicator" value={settings.motion} onChange={motion => change({ motion })} />
   </>,
-  thumbnail: () => <img width="320" height="120" src="/tome-registration.svg" alt="" />,
+  thumbnail: () => <img width="320" height="120" src="./tome-registration.svg" alt="" />,
 });

@@ -3,7 +3,7 @@ import { Button, AnimatedSurface, GlassSurface, ImageEffect, MarkdownView, Scree
 
 export const filters = ['rgb', 'edge', 'frost', 'pixelate-blur', 'warp'] as const satisfies readonly ImageEffectKind[];
 export type Settings = { filter: typeof filters[number]; glass: boolean; motion: boolean };
-const proof = '/tome-registration.svg';
+const proof = './tome-registration.svg';
 const notes = '### Registration checklist\n\n- Check the middle crosshairs against the original.\n- Inspect color separation near the outside marks.\n- Record alignment before sending the plates to press.';
 
 export default function Example({ filter, glass, motion }: Settings) {

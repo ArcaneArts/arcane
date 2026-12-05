@@ -64,7 +64,7 @@ export async function checkImageEffects(page, address, { verifyBlurPixels }) {
       await appearance.selectOption(name);
       await expect(glass).toHaveAttribute('data-appearance', name);
     }
-    await expect(glass.locator('svg image')).toHaveAttribute('href', '/tome-registration.svg');
+    await expect(glass.locator('svg image')).toHaveAttribute('href', './tome-registration.svg');
     await page.getByRole('switch', { name: 'Disable glass' }).check();
     await expect(backdrop).toHaveCSS('backdrop-filter', 'none');
     await expect(glass.locator('svg image')).toHaveCount(0);

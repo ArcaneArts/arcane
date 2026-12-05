@@ -13,5 +13,5 @@ export default defineEntry<Settings>({ title: 'Image Effect', section: 'componen
     {settings.effect === 'rgb' && <ParameterField kind="range" label="Separation angle" value={settings.angle} min={0} max={360} step={15} onChange={angle => change({ angle })} />}
     {settings.effect === 'warp' && <ParameterField kind="toggle" label="Animate warp" value={settings.animate} onChange={animate => change({ animate })} />}
   </>,
-  thumbnail: () => <img width="320" height="120" src="/tome-registration.svg" alt="" />,
+  thumbnail: () => <img width="320" height="120" src="./tome-registration.svg" alt="" />,
 });
