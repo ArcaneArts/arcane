@@ -11,5 +11,5 @@ export default defineEntry<Settings>({ title: 'Card Carousel', section: 'compone
     <ParameterField kind="range" label="Feather (px)" value={settings.feather} min={0} max={40} step={1} onChange={feather => change({ feather })} />
     <ParameterField kind="range" label="Slides" value={settings.count} min={1} max={4} step={1} onChange={count => change({ count })} />
   </>,
-  thumbnail: () => <div className="screen-art navigation-art"><span>Cover</span><span>Endpapers</span></div>,
+  thumbnail: () => <div className="carousel-thumbnail"><span>Cover</span><span>Endpapers</span><span>Colophon</span></div>,
 });

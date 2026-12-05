@@ -161,7 +161,7 @@ main { outline: none; }
 .edge-example-bar[data-edge=top] { top: 0; }
 .edge-example-bar[data-edge=bottom] { bottom: 0; }
 .edge-art { width: min(84%, 15rem); height: 5rem; overflow: hidden; background: repeating-linear-gradient(0deg, var(--arc-soft) 0 2px, var(--arc-bg) 2px 5px); }
-.edge-art > div { top: 0; background: linear-gradient(var(--arc-bg), transparent); }
+.edge-art > div { top: 0; }
 .flow-example { width: min(100%, 16rem); }
 .flow-example[data-sample=stack] { width: 9rem; padding-bottom: 36px; }
 .flow-example .arc-flow > span { padding: 6px 8px; border-radius: var(--arc-radius); background: var(--arc-bg); font-size: 12px; }
@@ -233,7 +233,11 @@ main { outline: none; }
 .glass-specimen-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .glass-specimen-panel { text-align: center; min-width: min(210px, 100%); }
 .glass-specimen-panel h3 { margin: 0 0 10px; font-weight: 650; }
-.glass-thumbnail { border-radius: 10px; padding: 10px; background: var(--arc-bg); box-shadow: inset 0 1px 1px var(--arc-line); }
+.glass-cover { position: absolute; inset: 0; display: grid; place-items: center; padding-bottom: 1.5rem; background: center / cover url(/tome-registration.svg); }
+.glass-cover .arc-glass-content { padding: .65rem .9rem; }
+.carousel-thumbnail { display: flex; gap: .6rem; overflow: hidden; width: 100%; }
+.carousel-thumbnail span { flex: 0 0 44%; display: grid; align-items: end; padding: .6rem; height: 4.8rem; border-radius: 6px; font-size: .75rem; color: white; background: repeating-linear-gradient(125deg,#35486a 0 14px,#4c6384 15px 22px); }
+.carousel-thumbnail span:nth-child(2) { background: repeating-linear-gradient(125deg,#345948 0 14px,#50785f 15px 22px); }
 .animated-specimen { width: 100%; border-radius: var(--arc-radius); background: radial-gradient(ellipse at center,#1e2235,#11121b 75%); }
 .animated-specimen .arc-animated-surface { max-width: 360px; margin: auto; }
 .proof-lab .arc-screen { min-height: 310px; }
