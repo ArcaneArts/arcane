@@ -20,7 +20,7 @@ async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
   try {
     await page.goto(`${address}/#/components`);
-    await page.getByRole('link', { name: 'Cycle Button', exact: true }).tap();
+    await page.getByRole('link', { name: 'Button', exact: true }).tap();
     const dialog = page.getByRole('dialog');
     const touch = await page.context().newCDPSession(page);
     await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 175, y: 32 }] });
@@ -61,7 +61,7 @@ async function check(browserType, address) {
     const cards = page.locator('.entry-card a');
 
     await page.goto(address);
-    await expect(link('Cycle Button')).toBeVisible();
+    expect((await cards.allTextContents()).slice(0, 5)).toEqual(['Button', 'Menu', 'List Tile', 'Bottom Tab Bar', 'Sidebar']);
     const [firstRow, secondRow] = await page.locator('.entry-card').evaluateAll(items => items.map(item => item.offsetTop));
     expect(firstRow).toBe(secondRow);
     await expect(page.getByRole('progressbar')).toHaveCount(0);
@@ -114,6 +114,7 @@ async function check(browserType, address) {
     const entries = new URL('../entries/', import.meta.url);
     for (const section of ['components', 'screens']) {
       await go(section);
+      if (section === 'components') await button('All').click();
       await cards.first().waitFor({ state: 'attached' });
       for (const path of await cards.evaluateAll(items => items.map(anchor => anchor.hash.slice(2)))) {
         const slug = path.split('/').at(-1);
@@ -145,7 +146,7 @@ async function check(browserType, address) {
     const library = page.getByRole('navigation', { name: 'Library' });
     const navBox = await library.boundingBox();
     expect(navBox.y + navBox.height).toBe(500);
-    const lastCard = link('Specimen Frame');
+    const lastCard = cards.last();
     await lastCard.evaluate(anchor => anchor.scrollIntoView({ block: 'end' }));
     const scrollBeforeOpen = await page.evaluate(() => scrollY);
     await lastCard.click();

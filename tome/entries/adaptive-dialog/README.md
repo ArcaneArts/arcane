@@ -2,7 +2,7 @@
 
 ```tsx
 <AdaptiveDialog open={open} onOpenChange={setOpen} title="Proof details" description="Review the next proof."
-  trigger={<ActionButton label="Open proof details" />}>
+  trigger={<Button label="Open proof details" />}>
   <p>Proof 14 of 24</p>
 </AdaptiveDialog>
 ```

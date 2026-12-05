@@ -272,15 +272,15 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
 .arc-nav-title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .9rem; font-weight: 600; }
 .arc-nav-sidebar { display: flex; flex-direction: column; min-height: 100%; gap: .65rem; padding: .6rem; width: 10.5rem; }
 .arc-nav-sidebar-extra:last-child { margin-block-start: auto; }
-.arc-nav[data-rail=true] .arc-nav-sidebar { width: 3.75rem; }
-.arc-nav[data-rail=true] .arc-nav-sidebar-extra { display: none; }
+.arc-nav-sidebar[data-rail=true] { width: 3.75rem; }
+.arc-nav-sidebar[data-rail=true] .arc-nav-sidebar-extra { display: none; }
 .arc-nav[data-side=end] > .arc-screen > .arc-screen-sidebar { order: 1; }
 .arc-nav-links { display: flex; flex-direction: column; gap: .25rem; }
 .arc-nav-link.arc-action { min-width: 0; justify-content: start; white-space: normal; text-align: start; background: transparent; }
 .arc-nav-link.arc-action[aria-current=page] { background: var(--arc-soft); color: var(--arc-ink); }
 .arc-nav-label { overflow-wrap: anywhere; }
-.arc-nav[data-rail=true] .arc-nav-link { justify-content: center; }
-.arc-nav[data-rail=true] .arc-nav-links[data-placement=sidebar] .arc-nav-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.arc-nav-links[data-rail=true] .arc-nav-link { justify-content: center; }
+.arc-nav-links[data-rail=true] .arc-nav-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .arc-nav-links[data-placement=drawer] .arc-nav-link,.arc-nav-links[data-placement=tabs] .arc-nav-link { min-height: 44px; }
 .arc-nav-links[data-placement=tabs] { flex-direction: row; overflow-x: auto; }
 .arc-nav-links[data-placement=tabs] .arc-nav-link { flex: 1 0 3.5rem; flex-direction: column; justify-content: center; gap: .2rem; padding: .35rem; font-size: .7rem; text-align: center; }
@@ -443,3 +443,6 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
       radial-gradient(circle at 70% 65%, #8fa9e99c 0 .5px, transparent 1px) 2px 4px / 19px 23px;
   }
 }
+
+.arc-nav-links[data-placement=tabs] .arc-nav-link { color: var(--arc-muted); }
+.arc-nav-links[data-placement=tabs] .arc-nav-link[aria-current=page] { background: transparent; color: var(--arc-ink); font-weight: 650; }

@@ -14,7 +14,7 @@ const messages = [{ id: 'proof', sender: { id: 'm', name: 'Marina' }, sentAt: ne
 - `groupMinutes` defaults to `5`. Adjacent messages from the same sender within that window share a byline. A new day always starts a new group.
 - `loading` defaults to `false`; `empty` replaces the default empty message. `header` is optional. `formatTime` defaults to local time.
 - `onSend` receives trimmed text and an abort signal. Append accepted messages to `messages` in your own store. Reject to show retry feedback and keep the draft. Unmounting signals cancellation; honor the signal in the caller.
-- `maxLength` defaults to `2000`. `refocusOnSend` defaults to `true` and does not steal focus from another control. `messageActions` returns per-message action groups for `ActionMenu`.
+- `maxLength` defaults to `2000`. `refocusOnSend` defaults to `true` and does not steal focus from another control. `messageActions` returns per-message action groups for `Menu`.
 
 Enter sends; Shift+Enter adds a line break. The composer ignores Enter while an input method is composing text. Messages added at the end follow the scroll only if you were already near the end or just sent a reply. The message log announces additions, and the composer announces send success or failure.
 

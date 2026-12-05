@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActionButton, AdaptiveNavigation, type NavigationItem } from '@arcanearts/react';
+import { Button, AdaptiveNavigation, type NavigationItem } from '@arcanearts/react';
 import { BookOpen, Boxes, Printer, Star } from 'lucide-react';
 
 export const wideModes = ['sidebar', 'rail', 'drawer'] as const;
@@ -19,7 +19,7 @@ export default function Example({ wide, narrow, side, actions }: Settings) {
   return <div className="screen-specimen">
     <AdaptiveNavigation title={room.label} label="Print studio" items={rooms} activeId={activeId} onNavigate={setActiveId}
       wide={wide} narrow={narrow} side={side} sidebarHeader={<strong>Print studio</strong>}
-      actions={actions ? <ActionButton label={`Star ${room.label}`} aria-pressed={starred.includes(room.id)}
+      actions={actions ? <Button label={`Star ${room.label}`} aria-pressed={starred.includes(room.id)}
         icon={<Star size={17} fill={starred.includes(room.id) ? 'currentColor' : 'none'} />} iconOnly
         onClick={() => setStarred(previous => previous.includes(room.id) ? previous.filter(id => id !== room.id) : [...previous, room.id])} /> : undefined}>
       <ol className="screen-specimen-rows">{Array.from({ length: 12 }, (_, index) =>

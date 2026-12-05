@@ -1,4 +1,4 @@
-## Tile
+## List Tile
 
 Use a single flat row for a title, optional description, and at most one action or boolean input.
 

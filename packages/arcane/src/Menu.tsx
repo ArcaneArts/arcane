@@ -1,19 +1,19 @@
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ContextMenu, DropdownMenu } from 'radix-ui';
-import { ActionButton, type ActionButtonProps } from './ActionButton';
+import { Button, type ButtonProps } from './Button';
 
 export type MenuAction = { id: string; label: string; onSelect: () => void; icon?: ReactNode; disabled?: boolean; destructive?: boolean; shortcutKey?: string };
 export type MenuActionGroup = { id: string; label?: string; actions: readonly MenuAction[] };
-export type ActionMenuProps = {
+export type MenuProps = {
   label: string;
   groups: readonly MenuActionGroup[];
   icon?: ReactNode;
   iconOnly?: boolean;
-  variant?: ActionButtonProps['variant'];
+  variant?: ButtonProps['variant'];
   contextTarget?: ReactNode;
 };
 
-export function ActionMenu({ groups, label, icon, iconOnly, variant, contextTarget }: ActionMenuProps) {
+export function Menu({ groups, label, icon, iconOnly, variant, contextTarget }: MenuProps) {
   const [contextOpen, setContextOpen] = useState(false);
   const target = useRef<HTMLDivElement>(null);
 
@@ -45,7 +45,7 @@ export function ActionMenu({ groups, label, icon, iconOnly, variant, contextTarg
       </ContextMenu.Portal>
     </ContextMenu.Root>}
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger asChild><ActionButton {...{ label, icon, iconOnly, variant }} /></DropdownMenu.Trigger>
+      <DropdownMenu.Trigger asChild><Button {...{ label, icon, iconOnly, variant }} /></DropdownMenu.Trigger>
       <DropdownMenu.Portal><DropdownMenu.Content className="arc-menu-panel" aria-label={label} align="end" sideOffset={6}>
         <MenuRows groups={groups} menu={DropdownMenu} />
       </DropdownMenu.Content></DropdownMenu.Portal>

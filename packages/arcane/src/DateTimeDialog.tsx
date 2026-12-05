@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { ActionButton } from './ActionButton';
+import { Button } from './Button';
 import { AdaptiveDialog, type AdaptiveDialogProps } from './AdaptiveDialog';
 
 type DateRange = { start: string; end: string };
@@ -66,10 +66,10 @@ function PickerForm({ props }: { props: DateTimeDialogProps }) {
         <input ref={candidate} className="arc-control" type="date" min={min} max={max}
           onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); addDate(); } }} />
       </label>
-      <ActionButton label="Add date" variant="outline" onClick={addDate} />
+      <Button label="Add date" variant="outline" onClick={addDate} />
       <p className="arc-picker-notice" role="status">{notice}</p>
       {dates.length > 0 && <ul className="arc-picker-dates" aria-label="Selected dates">{dates.map(date => <li key={date}>
-        <time dateTime={date}>{date}</time><ActionButton label={`Remove ${date}`} onClick={() => {
+        <time dateTime={date}>{date}</time><Button label={`Remove ${date}`} onClick={() => {
           setDates(current => current.filter(item => item !== date)); setNotice(`Removed ${date}.`); candidate.current?.focus();
         }} />
       </li>)}</ul>}
@@ -82,7 +82,7 @@ function PickerForm({ props }: { props: DateTimeDialogProps }) {
       <input className="arc-control" type={kind} name="value" required min={min} max={max} defaultValue={props.initialValue}
         step={kind === 'time' && props.seconds ? 1 : undefined} />
     </label>}
-    <div className="arc-dialog-actions"><ActionButton label={cancelLabel} onClick={() => props.onOpenChange(false)} />
-      <ActionButton label={confirmLabel} type="submit" variant="solid" /></div>
+    <div className="arc-dialog-actions"><Button label={cancelLabel} onClick={() => props.onOpenChange(false)} />
+      <Button label={confirmLabel} type="submit" variant="solid" /></div>
   </form>;
 }

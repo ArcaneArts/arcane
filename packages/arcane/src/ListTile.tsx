@@ -3,9 +3,9 @@ import type { ReactNode } from 'react';
 type TileMode = { mode?: 'plain' } | { mode: 'action'; onPress: () => void } |
   { mode: 'switch'; value: boolean; onChange: (value: boolean) => void } |
   { mode: 'checkbox'; value: boolean | 'mixed'; onChange: (value: boolean) => void };
-export type TileProps = TileMode & { title: string; description?: string; leading?: ReactNode; trailing?: ReactNode; disabled?: boolean; appearance?: 'plain' | 'glass'; controlPosition?: 'leading' | 'trailing' };
+export type ListTileProps = TileMode & { title: string; description?: string; leading?: ReactNode; trailing?: ReactNode; disabled?: boolean; appearance?: 'plain' | 'glass'; controlPosition?: 'leading' | 'trailing' };
 
-export function Tile(props: TileProps) {
+export function ListTile(props: ListTileProps) {
   const { title, description, leading, trailing, disabled, appearance = 'plain', controlPosition = 'trailing' } = props;
   const styles = { className: 'arc-tile', 'data-appearance': appearance };
   const body = <>{leading && <span aria-hidden="true">{leading}</span>}<span className="arc-tile-copy">{title}{description && <small>{description}</small>}</span>{trailing}</>;

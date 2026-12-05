@@ -28,7 +28,9 @@ export function closePlayground(section: Section) {
 }
 
 export function currentRoute() {
-  return location.hash.slice(1) || '/components';
+  const path = location.hash.slice(1) || '/components';
+  const aliases: Record<string, string> = { '/components/action-button': '/components/button', '/components/action-menu': '/components/menu', '/components/tile': '/components/list-tile' };
+  return aliases[path] ?? path;
 }
 
 export function useRoute() {

@@ -6,4 +6,4 @@ Pass `verification={{ text: 'DELETE' }}` to require a matching entry. Text is ca
 
 Only submitting a valid confirmation invokes `onConfirm`. Outside press, Escape and handle swipe dismiss an ordinary confirmation. A verification dialog requires Cancel or Close. The dialog starts focus on the title rather than the destructive action and returns it to the opener.
 
-Replaces `DialogConfirm`, `DialogConfirmText` and the delete icon button pattern in `lib/component/dialog/confirm.dart`, `lib/component/dialog/confirm_text.dart` and `lib/component/support/delete_icon_button.dart`. Use an icon-only Action Button as the trigger.
+Replaces `DialogConfirm`, `DialogConfirmText` and the delete icon button pattern in `lib/component/dialog/confirm.dart`, `lib/component/dialog/confirm_text.dart` and `lib/component/support/delete_icon_button.dart`. Use an icon-only Button as the trigger.

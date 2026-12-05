@@ -2,6 +2,20 @@ import { expect } from '@playwright/test';
 import { sampleRows } from './check-edge-blur.mjs';
 
 export async function checkNavigation(page, address, { verifyPixels }) {
+  for (const width of [390, 1240]) {
+    await page.setViewportSize({ width, height: 720 });
+    for (const slug of ['sidebar', 'bottom-tab-bar']) {
+      await page.goto(`${address}/#/components/${slug}`);
+      const nav = page.getByRole('navigation', { name: 'Mail folders' });
+      await nav.getByRole('button', { name: 'Starred' }).press('Enter');
+      await expect(page.getByRole('region', { name: 'Starred', exact: true })).toBeVisible();
+      await page.getByRole('switch', { name: slug === 'sidebar' ? 'Icon rail' : 'Disable archive' }).check();
+      if (slug === 'sidebar') await expect(nav.getByRole('button', { name: 'Inbox' })).toHaveAttribute('title', 'Inbox');
+      else await expect(nav.getByRole('button', { name: 'Archive' })).toBeDisabled();
+      await page.getByRole('button', { name: 'Reset parameters and preview' }).click();
+      await expect(nav.getByRole('button', { name: 'Inbox' })).toHaveAttribute('aria-current', 'page');
+    }
+  }
   const navigation = page.getByRole('navigation', { name: 'Print studio' });
   const collapse = page.getByRole('button', { name: 'Collapse sidebar' });
   const open = page.getByRole('button', { name: 'Open print studio' });

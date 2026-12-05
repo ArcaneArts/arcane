@@ -1,22 +1,14 @@
 import { useState, type ReactNode } from 'react';
-import { ActionButton } from './ActionButton';
+import { Button } from './Button';
 import { AdaptiveDialog } from './AdaptiveDialog';
 import { ScreenLayout, type ScreenLayoutProps } from './ScreenLayout';
 
-export type NavigationItem = {
-  id: string;
-  label: string;
-  icon: ReactNode;
-  activeIcon?: ReactNode;
-  disabled?: boolean;
-};
+import { Sidebar } from './Sidebar';
+import { BottomTabBar } from './BottomTabBar';
+import { NavigationLinks, type NavigationProps } from './NavigationLinks';
 
-export type AdaptiveNavigationProps = Pick<ScreenLayoutProps, 'children' | 'mode' | 'tint'> & {
+export type AdaptiveNavigationProps = Pick<ScreenLayoutProps, 'children' | 'mode' | 'tint'> & NavigationProps & {
   title: string;
-  label?: string;
-  items: readonly NavigationItem[];
-  activeId: string;
-  onNavigate: (id: string) => void;
   wide?: 'sidebar' | 'rail' | 'drawer';
   narrow?: 'tabs' | 'drawer';
   side?: 'start' | 'end';
@@ -31,40 +23,23 @@ export function AdaptiveNavigation({ title, label = 'Sections', items, activeId,
   const [open, setOpen] = useState(false);
   const rail = wide === 'rail' || collapsed;
 
-  function links(placement: 'sidebar' | 'tabs' | 'drawer') {
-    return <nav className="arc-nav-links" data-placement={placement} aria-label={label}>
-      {items.map(item => <button key={item.id} type="button" className="arc-action arc-nav-link"
-        aria-current={activeId === item.id ? 'page' : undefined} disabled={item.disabled}
-        title={placement === 'sidebar' && rail ? item.label : undefined}
-        onClick={() => {
-          if (placement === 'drawer') setOpen(false);
-          if (activeId !== item.id) onNavigate(item.id);
-        }}>
-        <span aria-hidden="true">{activeId === item.id ? item.activeIcon ?? item.icon : item.icon}</span>
-        <span className="arc-nav-label">{item.label}</span>
-      </button>)}
-    </nav>;
-  }
+  const nav = { label, items, activeId, onNavigate };
 
   return <div className="arc-nav" data-wide={wide} data-narrow={narrow} data-side={side} data-rail={rail}>
     <ScreenLayout label={title} mode={mode} tint={tint}
       header={<div className="arc-nav-header">
-        {wide === 'sidebar' && <span className="arc-nav-toggle"><ActionButton label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        {wide === 'sidebar' && <span className="arc-nav-toggle"><Button label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           icon={<NavigationIcon sidebar />} iconOnly onClick={() => setCollapsed(value => !value)} /></span>}
         {(wide === 'drawer' || narrow === 'drawer') && <span className="arc-nav-menu">
           <AdaptiveDialog open={open} onOpenChange={setOpen} title={label} description="Choose a section."
-            trigger={<ActionButton label={`Open ${label.toLowerCase()}`} icon={<NavigationIcon />} iconOnly />}>
-            {sidebarHeader}{links('drawer')}{sidebarFooter}
+            trigger={<Button label={`Open ${label.toLowerCase()}`} icon={<NavigationIcon />} iconOnly />}>
+            {sidebarHeader}<NavigationLinks {...nav} placement="drawer" onNavigate={id => { setOpen(false); if (id !== activeId) onNavigate(id); }} />{sidebarFooter}
           </AdaptiveDialog>
         </span>}
         <span className="arc-nav-title">{title}</span>{actions}
       </div>}
-      sidebar={wide !== 'drawer' ? <div className="arc-nav-sidebar">
-        {sidebarHeader && <div className="arc-nav-sidebar-extra">{sidebarHeader}</div>}
-        {links('sidebar')}
-        {sidebarFooter && <div className="arc-nav-sidebar-extra">{sidebarFooter}</div>}
-      </div> : undefined}
-      footer={narrow === 'tabs' ? links('tabs') : undefined}>
+      sidebar={wide !== 'drawer' ? <Sidebar {...nav} rail={rail} header={sidebarHeader} footer={sidebarFooter} /> : undefined}
+      footer={narrow === 'tabs' ? <BottomTabBar {...nav} /> : undefined}>
       {children}
     </ScreenLayout>
   </div>;

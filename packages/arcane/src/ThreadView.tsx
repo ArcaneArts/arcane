@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { ActionButton } from './ActionButton';
-import { ActionMenu, type MenuActionGroup } from './ActionMenu';
+import { Button } from './Button';
+import { Menu, type MenuActionGroup } from './Menu';
 import { ScreenLayout } from './ScreenLayout';
 
 export type ThreadMessage = {
@@ -81,7 +81,7 @@ export function ThreadView({ label, messages, ownId, variant = 'bubbles', groupM
           event.preventDefault(); event.currentTarget.form?.requestSubmit();
         }
       }} />
-    <ActionButton label={status === 'sending' ? 'Sending…' : 'Send'} type="submit" variant="solid"
+    <Button label={status === 'sending' ? 'Sending…' : 'Send'} type="submit" variant="solid"
       disabled={!draft.trim() || loading || status === 'sending'} />
     <p role="status" data-error={status === 'error' || undefined}>{status === 'error' ? 'Could not send. Try again.' : status === 'sent' ? 'Message sent.' : ''}</p>
   </form>}>
@@ -102,7 +102,7 @@ export function ThreadView({ label, messages, ownId, variant = 'bubbles', groupM
                 <strong>{message.sender.name}</strong> <time dateTime={message.sentAt.toISOString()}>{formatTime(message.sentAt)}</time>
               </header>}
               <div className="arc-thread-message-line"><div className="arc-thread-message-body">{message.body}</div>
-                {actions && actions.length > 0 && <ActionMenu label={`Actions for ${message.sender.name}'s message`} iconOnly icon="⋯" groups={actions} />}
+                {actions && actions.length > 0 && <Menu label={`Actions for ${message.sender.name}'s message`} iconOnly icon="⋯" groups={actions} />}
               </div>
             </article>
           </li>;

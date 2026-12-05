@@ -3,7 +3,7 @@ import { Ellipsis } from 'lucide-react';
 import { Choice, defineEntry } from '../../src/catalog/model';
 import Example, { variants, type Settings } from './Example';
 
-export default defineEntry<Settings>({ title: 'Action Menu', section: 'components', category: 'Overlays', icon: Ellipsis,
+export default defineEntry<Settings>({ title: 'Menu', section: 'components', category: 'Overlays', icon: Ellipsis,
   description: 'Open grouped actions from a button, right-click, or touch and hold.', Example,
   defaults: { context: true, iconOnly: true, variant: 'outline' },
   fields: (settings, change) => <>

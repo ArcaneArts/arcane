@@ -6,7 +6,7 @@ Use `SpecimenFrame` to present a live example. The index workbench and dedicated
 
 - `label`: required accessible name for the preview region.
 - `children`: the live specimen. The frame centers it and leaves its focus and pointer events alone.
-- `pattern`: `dots` (default), `grid`, or `plain`. All three surfaces follow the active color scheme. This replaces the former `paper` and `grid` props.
+- `pattern`: `plain` (default), `dots`, or `grid`. All three surfaces follow the active color scheme. This replaces the former `paper` and `grid` props.
 
 ### Usage
 

@@ -6,7 +6,8 @@ import { openPlayground } from './navigation';
 import { Input } from './components/ui/input';
 import { Button } from './components/ui/button';
 
-const filters = ['All', 'Primitives', 'Showcase'] as const;
+const filters = ['Essentials', 'All', 'Showcase'] as const;
+const essentials = ['button', 'menu', 'list-tile', 'bottom-tab-bar', 'sidebar', 'search-field', 'form-field', 'selector', 'adaptive-dialog', 'toast-stack', 'data-table', 'empty-state'];
 
 export function CatalogSearch({ section, query, onChange, input, dialogOpen }: {
   section: Section;
@@ -52,23 +53,27 @@ function EntryCard({ entry, order }: { entry: Entry; order: number }) {
 }
 
 export function IndexView({ section, title, query, clearQuery }: { section: Section; title: string; query: string; clearQuery: () => void }) {
-  const [group, setGroup] = useState<typeof filters[number]>('All');
-  const terms = query.toLowerCase().trim().split(/\s+/);
-  const cards = entries.filter(entry => entry.section === section).map((entry, order) => ({ entry, order })).filter(({ entry }) => {
-    const searchText = `${entry.title} ${entry.category} ${entry.description}`.toLowerCase();
-    return (group === 'All' || (group === 'Showcase') === (entry.category === 'Showcase')) && terms.every(term => searchText.includes(term));
-  });
+  const [group, setGroup] = useState<typeof filters[number]>('Essentials');
+  const search = query.trim().toLowerCase();
+  const terms = search.split(/\s+/);
+  const catalog = entries.filter(entry => entry.section === section);
+  const cards = search ? catalog.filter(entry => {
+    const text = `${entry.title} ${entry.category} ${entry.description}`.toLowerCase();
+    return terms.every(term => text.includes(term));
+  }) : section === 'screens' || group === 'All' ? catalog
+    : group === 'Showcase' ? catalog.filter(entry => entry.category === 'Showcase')
+    : essentials.flatMap(slug => catalog.filter(entry => entry.slug === slug));
 
   return <>
     <header className="page-heading gallery-heading"><h1>{title}</h1>
-      {section === 'components' && <div className="filters" role="group" aria-label="Component collection">
+      {section === 'components' && !search && <div className="filters" role="group" aria-label="Component collection">
         {filters.map(name => <Button key={name} variant="ghost" size="sm" aria-pressed={name === group} onClick={() => setGroup(name)}>{name}</Button>)}
       </div>}
     </header>
     <p className="sr-only" role="status">{cards.length} {section} found</p>
     {cards.length > 0 ? <ul className="entry-grid" aria-label={title}>
-      {cards.map(({ entry, order }) => <EntryCard key={entry.slug} entry={entry} order={order} />)}
+      {cards.map((entry, order) => <EntryCard key={entry.slug} entry={entry} order={order} />)}
     </ul> : <div className="empty"><SearchX size={22} aria-hidden="true" /><h2>No matches</h2><p>Try another name or category.</p>
-      <Button variant="outline" size="sm" onClick={() => { setGroup('All'); clearQuery(); }}>Clear filters</Button></div>}
+      <Button variant="outline" size="sm" onClick={() => { clearQuery(); }}>Clear filters</Button></div>}
   </>;
 }

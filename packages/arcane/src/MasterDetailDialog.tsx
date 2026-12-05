@@ -1,6 +1,6 @@
 import { useId, useRef, useState, type ReactNode } from 'react';
 import { AdaptiveDialog, type AdaptiveDialogProps } from './AdaptiveDialog';
-import { ActionButton } from './ActionButton';
+import { Button } from './Button';
 
 export type MasterDetailItem = { id: string; label: string; description?: string; icon?: ReactNode; children: ReactNode };
 export type MasterDetailDialogProps = Pick<AdaptiveDialogProps, 'title' | 'description' | 'open' | 'onOpenChange' | 'trigger'> & {
@@ -38,7 +38,7 @@ function MasterDetailBody({ items, initialItem, hideSingle }: Pick<MasterDetailD
       </button>)}
     </nav>}
     <section aria-labelledby={id} className="arc-master-panel">
-      {!single && <ActionButton className="arc-master-back" label="Back to list" onClick={() => { focusNext.current = 'list'; setShowDetail(false); }} />}
+      {!single && <Button className="arc-master-back" label="Back to list" onClick={() => { focusNext.current = 'list'; setShowDetail(false); }} />}
       <h3 id={id} tabIndex={-1} ref={node => focus(node, 'title')}>{current.label}</h3>
       <div key={current.id}>{current.children}</div>
     </section>

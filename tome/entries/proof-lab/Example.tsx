@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActionButton, AnimatedSurface, GlassSurface, ImageEffect, MarkdownView, ScreenLayout, Tabbed, type ImageEffectKind } from '@arcanearts/react';
+import { Button, AnimatedSurface, GlassSurface, ImageEffect, MarkdownView, ScreenLayout, Tabbed, type ImageEffectKind } from '@arcanearts/react';
 
 export const filters = ['rgb', 'edge', 'frost', 'pixelate-blur', 'warp'] as const satisfies readonly ImageEffectKind[];
 export type Settings = { filter: typeof filters[number]; glass: boolean; motion: boolean };
@@ -18,12 +18,12 @@ export default function Example({ filter, glass, motion }: Settings) {
   return <div className="screen-specimen proof-lab">
     <ScreenLayout label="Proof inspection" header={<div className="proof-lab-header"><h3>Registration proof</h3></div>}
       footer={<div className="proof-lab-footer"><span role="status">{review === 'checking' ? 'Checking proof' : review === 'checked' ? 'Proof checked' : 'Awaiting check'}</span>
-        <ActionButton label={review === 'checked' ? 'Check again' : 'Check proof'} disabled={review === 'checking'} onClick={() => setReview('checking')} /></div>}>
+        <Button label={review === 'checked' ? 'Check again' : 'Check proof'} disabled={review === 'checking'} onClick={() => setReview('checking')} /></div>}>
       <Tabbed label="Proof views" items={[
         { id: 'preview', label: 'Proof', children: <div className="proof-lab-art">
           <ImageEffect src={proof} alt="Three blue registration targets" effect={original ? 'original' : filter} />
           <GlassSurface disabled={!glass} className="proof-lab-controls">
-            <ActionButton label="Show original" aria-pressed={original} onClick={() => setOriginal(current => !current)} />
+            <Button label="Show original" aria-pressed={original} onClick={() => setOriginal(current => !current)} />
           </GlassSurface>
           {review === 'checking' && <AnimatedSurface variant="loader" color="#9daafa" playing={motion} className="proof-lab-loader" />}
         </div> },

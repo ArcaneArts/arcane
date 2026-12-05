@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { ActionButton } from './ActionButton';
+import { Button } from './Button';
 
 export type CarouselSlide = { id: string; content: ReactNode; artwork?: ReactNode };
 export type CardCarouselProps = {
@@ -66,9 +66,9 @@ export function CardCarousel({ label, slides, parallax = false, feather = 20 }: 
       </li>)}
     </ol>
     {slides.length > 1 && <div className="arc-carousel-controls">
-      <ActionButton label="Previous slide" aria-disabled={active === 0} icon="←" iconOnly onClick={() => go(active - 1)} />
+      <Button label="Previous slide" aria-disabled={active === 0} icon="←" iconOnly onClick={() => go(active - 1)} />
       <span role="status">{active + 1} / {slides.length}</span>
-      <ActionButton label="Next slide" aria-disabled={active >= last} icon="→" iconOnly onClick={() => go(active + 1)} />
+      <Button label="Next slide" aria-disabled={active >= last} icon="→" iconOnly onClick={() => go(active + 1)} />
     </div>}
   </section>;
 }

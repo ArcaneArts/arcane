@@ -6,7 +6,7 @@ export async function checkMenus(page, address) {
     await page.goto(`${address}/#/components/action-menu`);
     const button = page.getByRole('button', { name: 'Proof actions' });
     const menu = page.getByRole('menu', { name: 'Proof actions' });
-    const target = page.getByRole('region', { name: 'Action Menu preview' }).getByText('Cover proof', { exact: true });
+    const target = page.getByRole('region', { name: 'Menu preview' }).getByText('Cover proof', { exact: true });
     await button.press('ArrowDown');
     await expect(menu.getByRole('menuitem', { name: 'Pin proof' })).toBeFocused();
     await expect(menu.getByRole('menuitem', { name: 'Publish proof' })).toBeDisabled();
@@ -50,7 +50,7 @@ export async function checkMenus(page, address) {
 
 export async function checkTouchMenu(page, address, touch) {
   await page.goto(`${address}/#/components/action-menu`);
-  const contextTarget = page.getByRole('region', { name: 'Action Menu preview' }).locator('.arc-menu-target');
+  const contextTarget = page.getByRole('region', { name: 'Menu preview' }).locator('.arc-menu-target');
   await contextTarget.scrollIntoViewIfNeeded();
   const target = await contextTarget.boundingBox();
   expect(target).not.toBeNull();

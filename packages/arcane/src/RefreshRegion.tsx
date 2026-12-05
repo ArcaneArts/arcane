@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActionButton } from './ActionButton';
+import { Button } from './Button';
 
 type Loader = (signal: AbortSignal) => void | Promise<void>;
 type Edge = 'top' | 'bottom';
@@ -40,7 +40,7 @@ export function RefreshRegion({ label, onRefresh, onLoadMore, refreshLabel = 'Re
   function control(edge: Edge, action: Loader, text: string) {
     const current = state?.edge === edge ? state.status : null;
     return <div className="arc-refresh-control">
-      <ActionButton variant="outline" label={text} aria-disabled={busy || edge === 'bottom' && !hasMore}
+      <Button variant="outline" label={text} aria-disabled={busy || edge === 'bottom' && !hasMore}
         onClick={() => void load(edge, action)} />
       <span role="status" data-error={current === 'error' || undefined}>
         {current === 'pending' ? 'Loading…' : current === 'error' ? 'Could not load. Try again.' :

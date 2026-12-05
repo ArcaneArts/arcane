@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ActionButton, FormField, Section } from '@arcanearts/react';
+import { Button, FormField, Section } from '@arcanearts/react';
 
 type Draft = { title: string; notes: string; print: { includeCover: boolean } };
 export type Settings = { review: boolean; requireNotes: boolean };
@@ -55,8 +55,8 @@ export default function Example({ review, requireNotes }: Settings) {
           onChange={includeCover => setDraft(current => ({ ...current, print: { includeCover } }))} />
       </div>}
       <div className="edition-form-actions">
-        {reviewing && <ActionButton label="Back" onClick={() => setStage('edit')} />}
-        <ActionButton type="submit" label={review && !reviewing ? 'Review' : 'Save edition'} variant="solid" />
+        {reviewing && <Button label="Back" onClick={() => setStage('edit')} />}
+        <Button type="submit" label={review && !reviewing ? 'Review' : 'Save edition'} variant="solid" />
       </div>
       <output>{saved ? `Saved ${saved.title}` : 'No edition saved'}</output>
     </Section>

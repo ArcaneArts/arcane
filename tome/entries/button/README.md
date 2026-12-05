@@ -1,4 +1,4 @@
-## Action Button
+## Button
 
 Use a native button for a command. An icon-only action needs the same descriptive `label` as a visible button.
 

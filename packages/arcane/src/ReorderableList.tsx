@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { ActionButton } from './ActionButton';
+import { Button } from './Button';
 
 export type ReorderableItem = { id: string; label: string; content?: ReactNode; fixed?: boolean; locked?: boolean };
 export type ReorderableListProps = {
@@ -56,8 +56,8 @@ export function ReorderableList({ label, items, onReorder, mode = 'move', drag =
           {item.locked && <small>Locked</small>}{item.fixed && !item.locked && <small>Not draggable</small>}
         </div>
         <div className="arc-reorder-actions">
-          <ActionButton label={`Move ${item.label} up`} icon="↑" iconOnly aria-disabled={!getMove(index, index - 1)} onClick={() => move(index, index - 1)} />
-          <ActionButton label={`Move ${item.label} down`} icon="↓" iconOnly aria-disabled={!getMove(index, index + 1)} onClick={() => move(index, index + 1)} />
+          <Button label={`Move ${item.label} up`} icon="↑" iconOnly aria-disabled={!getMove(index, index - 1)} onClick={() => move(index, index - 1)} />
+          <Button label={`Move ${item.label} down`} icon="↓" iconOnly aria-disabled={!getMove(index, index + 1)} onClick={() => move(index, index + 1)} />
         </div>
       </li>)}
     </ol>

@@ -3,7 +3,7 @@ import { Pin } from 'lucide-react';
 import { Choice, defineEntry } from '../../src/catalog/model';
 import Example, { variants, type Settings } from './Example';
 
-export default defineEntry<Settings>({ title: 'Action Button', section: 'components', category: 'Inputs', icon: Pin,
+export default defineEntry<Settings>({ title: 'Button', section: 'components', category: 'Inputs', icon: Pin,
   description: 'Name an icon-only, inline, or labeled action.', Example, defaults: { variant: 'quiet', iconOnly: false, disabled: false },
   fields: (settings, change) => <>
     <Choice label="Variant" value={settings.variant} choices={variants} onChange={variant => change({ variant })} />

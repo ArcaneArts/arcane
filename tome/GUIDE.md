@@ -2,9 +2,11 @@ Tome is Arcane's working component catalog. **Components** contains the public R
 
 ## Use a specimen
 
+Essentials opens with Button, Menu, List Tile, Bottom Tab Bar, and Sidebar. Choose **All** for the complete library or **Showcase** for workbench helpers. Search always covers the whole current section.
+
 Use the search in the top bar, or press `/`, to find a component by name, category, or description. Open a card to try it in a full-screen playground. The address points to that playground, so you can share it. Close it to return to the grid without clearing your search.
 
-Change the parameters in **Preview**. **Reset** restores both the controls and the example's local state. **Code** shows the source of the running example. **Docs** explains the API, keyboard behavior, and port decisions.
+Change the parameters in **Preview**. **Reset** restores both the controls and the example's local state. **Code** shows the source of the running example. **Docs** explains the API, keyboard behavior, and usage.
 
 ## Use a component
 
@@ -32,9 +34,9 @@ export function DownloadProgress({ fraction }: { fraction: number }) {
 1. Put the reusable component and its prop type in `packages/arcane/src/` and export them from `index.ts`. Keep dependencies pointing from Tome to the library, never the other way around.
 2. Create `tome/entries/<kebab-case-name>/`. Write `Example.tsx` with a default component and a `Settings` type. Give the example real keyboard and pointer interactions where appropriate.
 3. In `entry.tsx`, call `defineEntry<Settings>` with the example, defaults, controls, and a Lucide icon. Use section `components` or `screens`. Use `ParameterField` for controls; `defineEntry` supplies the shared frame, parameter panel, and reset. No route or sidebar edits are needed.
-4. Write `README.md` in the same directory. Describe purpose, props, defaults, accessibility, and any differences from the original. The index, navigation, and source views discover these files together.
+4. Write `README.md` in the same directory. Describe purpose, props, defaults, and accessibility. Record historical differences only when useful to a migrating caller. The index, navigation, and source views discover these files together.
 5. Run `pnpm tome:check` and `pnpm build`, then open the entry. Try its controls, reset, source, and docs at desktop and phone widths. Add it to a screen demo when it helps explain how components work together.
 
 ## Catalog styling
 
-The library owns its CSS tokens in `packages/arcane/src/styles.css`. Tome maps shadcn's theme to those tokens in `tome/src/theme.css`. Use the local shadcn controls in `tome/src/components/ui` for the shell. The preview adapts the pointer effect from [React Bits’ Spotlight Card](https://github.com/DavidHDev/react-bits/blob/c83b5e7e026f003af33ff9ebc3d93afb5c86ad22/src/ts-default/Components/SpotlightCard/SpotlightCard.tsx). It stays off for touch and reduced motion. Keep app-specific effects out of the public component exports.
+The library owns its CSS tokens in `packages/arcane/src/styles.css`. Tome maps shadcn's theme to those tokens in `tome/src/theme.css`. Use the local shadcn controls in `tome/src/components/ui` for the shell. The shared playground has a plain surface. Hover, press, and focus feedback belong to the component being tested.

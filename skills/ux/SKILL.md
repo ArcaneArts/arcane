@@ -13,6 +13,8 @@ Consult this skill before choosing UI components or layouts, even for a quick pr
 - Use the header to identify the current view or object and put key actions within reach. If the object's title is editable, use the editable title as the heading instead of stacking an extra toolbar for secondary metadata above it. Keep the layout aligned with the content. Don't add a row just to fill it.
 - Leave the sidebar footer empty by default. Use it only for a control or information people need while navigating. Don't fill it with static badges, status dots, or implementation details. Put useful secondary metadata with the content it describes, such as in a content footer. If a limitation affects a user's decision, explain it at that point rather than pinning a reminder to the shell. Cut repeated headings and obvious instructions. Use `$unslop` for UI copy.
 
+- In a component catalog, lead with controls people reach for by name. Keep specialty effects searchable without making them the starting point. Give previews a plain stage; add sample content behind a component only when it demonstrates behavior such as backdrop blur. Hovering the stage should not change the specimen.
+
 ## Stack and visual style
 
 - When the stack is open, use React and shadcn. Use `$reactbits` for React Bits integration and as the reference for cards and motion. Adapt components to the app instead of copying demo styling wholesale. Assume `$reactbits` and `$unslop` are available.

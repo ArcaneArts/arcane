@@ -1,6 +1,6 @@
 import { useRef, type PointerEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { Dialog } from 'radix-ui';
-import { ActionButton } from './ActionButton';
+import { Button } from './Button';
 import { EdgeBlur } from './EdgeBlur';
 
 export type AdaptiveDialogProps = {
@@ -129,8 +129,8 @@ function ConfirmForm({ verification, destructive, confirmLabel, cancelLabel, onC
     {verification && <label className="arc-dialog-field">Type <code>{verification.text}</code> to confirm
       <input className="arc-control" name="verification" required autoComplete="off" onInput={event => event.currentTarget.setCustomValidity('')} />
     </label>}
-    <div className="arc-dialog-actions"><ActionButton label={cancelLabel} onClick={onCancel} />
-      <ActionButton type="submit" label={confirmLabel} variant="solid" className={destructive ? 'arc-dialog-danger' : undefined} /></div>
+    <div className="arc-dialog-actions"><Button label={cancelLabel} onClick={onCancel} />
+      <Button type="submit" label={confirmLabel} variant="solid" className={destructive ? 'arc-dialog-danger' : undefined} /></div>
   </form>;
 }
 
@@ -160,8 +160,8 @@ export function PromptDialog({ fieldLabel, kind = 'text', initialValue = '', pla
       <label className="arc-dialog-field">{fieldLabel}
         {kind === 'textarea' ? <textarea {...field} rows={3} /> : <input {...field} type={kind} autoComplete={kind === 'password' ? 'new-password' : undefined} />}
       </label>
-      <div className="arc-dialog-actions"><ActionButton label={cancelLabel} onClick={() => dialog.onOpenChange(false)} />
-        <ActionButton type="submit" label={confirmLabel} variant="solid" /></div>
+      <div className="arc-dialog-actions"><Button label={cancelLabel} onClick={() => dialog.onOpenChange(false)} />
+        <Button type="submit" label={confirmLabel} variant="solid" /></div>
     </form>
   </AdaptiveDialog>;
 }
