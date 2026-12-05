@@ -161,6 +161,8 @@ async function check(browserType, address) {
     await expect(lastCard).toBeFocused();
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBeforeOpen);
     await library.getByRole('link', { name: 'Screens' }).click();
+    await expect(cards.first()).toHaveText('Inbox');
+    await expect(cards.last()).toHaveText('Proof Lab');
     await expect(page.getByRole('main')).toBeFocused();
     await expect(search).toHaveAccessibleName('Search screens');
     await link('Print Queue').click();

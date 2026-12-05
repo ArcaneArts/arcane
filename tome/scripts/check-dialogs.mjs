@@ -13,7 +13,13 @@ export async function checkDialogs(page, address) {
     const bounds = await details.boundingBox();
     expect(bounds).not.toBeNull();
     expect(bounds.y + bounds.height).toBeCloseTo(width === 390 ? 680 : (680 + bounds.height) / 2, 0);
+    await expect(details).not.toHaveAttribute('data-content-above');
+    await expect(details).toHaveAttribute('data-content-below');
+    await expect(details.locator('.arc-dialog-header > .arc-edge-blur')).toHaveCSS('opacity', '0');
+    await expect(details.locator('.arc-dialog-footer > .arc-edge-blur')).toHaveCSS('opacity', '1');
     await details.evaluate(element => { element.scrollTop = 220; });
+    await expect(details).toHaveAttribute('data-content-above');
+    await expect(details.locator('.arc-dialog-header > .arc-edge-blur')).toHaveCSS('opacity', '1');
     await expect(details.getByRole('button', { name: 'Done' })).toBeInViewport();
     await expect(details.getByRole('heading')).toBeInViewport();
     await page.keyboard.press(nextControl);

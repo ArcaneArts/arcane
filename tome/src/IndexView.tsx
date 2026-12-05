@@ -8,6 +8,9 @@ import { Button } from './components/ui/button';
 
 const filters = ['Essentials', 'All', 'Showcase'] as const;
 const essentials = ['button', 'menu', 'list-tile', 'bottom-tab-bar', 'sidebar', 'search-field', 'form-field', 'selector', 'adaptive-dialog', 'toast-stack', 'data-table', 'empty-state'];
+/** Complete everyday flows first; the effects showcase last. */
+const screenOrder = ['inbox', 'edition-form', 'studio-chat', 'print-queue', 'reading-desk', 'proof-lab'];
+const screenRank = (slug: string) => { const rank = screenOrder.indexOf(slug); return rank === -1 ? screenOrder.length : rank; };
 
 export function CatalogSearch({ section, query, onChange, input, dialogOpen }: {
   section: Section;
@@ -60,7 +63,8 @@ export function IndexView({ section, title, query, clearQuery }: { section: Sect
   const cards = search ? catalog.filter(entry => {
     const text = `${entry.title} ${entry.category} ${entry.description}`.toLowerCase();
     return terms.every(term => text.includes(term));
-  }) : section === 'screens' || group === 'All' ? catalog
+  }) : section === 'screens' ? [...catalog].sort((left, right) => screenRank(left.slug) - screenRank(right.slug))
+    : group === 'All' ? catalog
     : group === 'Showcase' ? catalog.filter(entry => entry.category === 'Showcase')
     : essentials.flatMap(slug => catalog.filter(entry => entry.slug === slug));
 

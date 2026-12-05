@@ -1,4 +1,4 @@
-import { useRef, type PointerEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
+import { useCallback, useRef, useState, type PointerEvent, type ReactElement, type ReactNode, type RefObject } from 'react';
 import { Dialog } from 'radix-ui';
 import { Button } from './Button';
 import { EdgeBlur } from './EdgeBlur';
@@ -24,6 +24,25 @@ export function AdaptiveDialog({ open, onOpenChange, title, description, trigger
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [edges, setEdges] = useState({ top: false, bottom: false });
+
+  // Each bar blurs only while content runs beneath it, so a short dialog stays flat and sharp.
+  const measure = useCallback(() => {
+    const element = panel.current;
+    if (!element) return;
+    const top = element.scrollTop > 0;
+    const bottom = element.scrollTop + element.clientHeight < element.scrollHeight - 1;
+    setEdges(current => current.top === top && current.bottom === bottom ? current : { top, bottom });
+  }, []);
+  const observe = useCallback((node: HTMLDivElement | null) => {
+    panel.current = node;
+    if (!node) return;
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    for (const child of Array.from(node.children)) observer.observe(child);
+    return () => observer.disconnect();
+  }, [measure]);
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     if (dismissal !== 'outside' || !event.isPrimary || event.button !== 0) return;
@@ -49,7 +68,8 @@ export function AdaptiveDialog({ open, onOpenChange, title, description, trigger
       <div className="arc-dialog-layer" data-placement={placement}>
         <Dialog.Overlay className="arc-dialog-overlay" onPointerDown={event => { if (dismissal === 'explicit') event.preventDefault(); }}
           onClick={dismissal === 'outside' ? () => onOpenChange(false) : undefined} />
-        <Dialog.Content className="arc-dialog-panel" ref={panel} data-dismissal={dismissal}
+        <Dialog.Content className="arc-dialog-panel" ref={observe} data-dismissal={dismissal} onScroll={measure}
+          data-content-above={edges.top || undefined} data-content-below={edges.bottom || undefined}
           onOpenAutoFocus={event => {
             opener.current = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null;
             if (initialFocus === 'first-control') return;

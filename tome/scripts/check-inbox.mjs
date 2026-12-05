@@ -55,6 +55,10 @@ export async function checkInbox(page, address, { verifyPixels }) {
     await expect(message).toBeVisible();
     await expect(message.getByRole('heading', { name: 'Thursday proofs' })).toBeFocused();
     await expect(message).toContainText('The cover crop looks right.');
+    // A short message doesn't scroll, so neither bar blurs its text.
+    await expect(message).not.toHaveAttribute('data-content-above');
+    await expect(message).not.toHaveAttribute('data-content-below');
+    await expect(message.locator('.arc-dialog-footer > .arc-edge-blur')).toHaveCSS('opacity', '0');
     await page.keyboard.press('Escape');
     await expect(message).toHaveCount(0);
     await expect(proofs).toBeFocused();

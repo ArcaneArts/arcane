@@ -1,4 +1,4 @@
-Tome is Arcane's working component catalog. **Components** contains the public React library, including the primitives that showcase it. **Screens** puts those components together in Reading Desk, Print Queue, Edition Form, Studio Chat, and Proof Lab.
+Tome is Arcane's working component catalog. **Components** contains the public React library, including the primitives that showcase it. **Screens** puts those components together into complete flows, starting with Inbox, Edition Form, and Studio Chat.
 
 ## Use a specimen
 
@@ -29,11 +29,73 @@ export function DownloadProgress({ fraction }: { fraction: number }) {
 - `tome/entries/<slug>/entry.tsx` records its section, category, defaults, and adjustable parameters. Screen demos follow the same layout.
 - The [legacy migration map](./LEGACY-MAP.md) connects the original Flutter components at `b7f6df7` to their Tome entries. Inspect an original with `git show b7f6df7:lib/component/input/cycle_button.dart`.
 
+## Build a screen with these components
+
+This is the path for a coding agent, or anyone, turning a task into UI with Arcane and the repository's `$ux` skill. Copy what the examples do; don't ask a model to guess the style.
+
+1. **Name the task.** Write one sentence: what people come to this screen to see or do. Give that most of the space.
+2. **Pick the parts.** Start from the table below. Open each entry and read its Docs tab.
+3. **Copy the closest runnable example.** The Code tab is the exact source that runs. For a list with details and actions, start from [Inbox](entries/inbox/README.md). For a form, start from [Edition Form](entries/edition-form/README.md).
+4. **Make the behavior choices below**, then adjust content and data. Change presentation only through the component props and the tokens in `packages/arcane/src/styles.css`.
+5. **Check it** with the steps at the end of this section.
+
+| Task | Components | Example |
+| --- | --- | --- |
+| Switch top-level sections | `AdaptiveNavigation`, or `Sidebar` and `BottomTabBar` with one `activeId` | [Sidebar](entries/sidebar/README.md), [Inbox](entries/inbox/README.md) |
+| Show items people scan by name | `ListTile` rows in a labeled `ul`, `EmptyState` when none are left | [List Tile](entries/list-tile/README.md) |
+| Act on one item | `Menu` in the row's `actions`, wrapped in `MenuTarget` for right-click and touch hold | [Menu Target](entries/menu-target/README.md) |
+| Narrow a list | `SearchField`, `Selector` with `mode="segmented"` | [Search Field](entries/search-field/README.md), [Selector](entries/selector/README.md) |
+| Run a command | `Button`: one `solid` action per region, quieter variants for the rest | [Button](entries/button/README.md) |
+| Show details or a short task | `AdaptiveDialog`: a dialog on wide screens, a bottom sheet on phones | [Adaptive Dialog](entries/adaptive-dialog/README.md) |
+| Confirm something irreversible | `ConfirmDialog` with `destructive` | [Confirm Dialog](entries/confirm-dialog/README.md) |
+| Report what happened | A status line, or `ToastStack` for notices people may miss | [Toast Stack](entries/toast-stack/README.md) |
+
+### Behavior choices
+
+- **One state owner.** Keep the data, the selection, the filters and the open item in one component. Controls call back into it and keep no copy. Agents and people then change the same state through the same callbacks.
+- **One action list per item.** Build the item's actions once and pass the same groups to its `Menu`, its `MenuTarget` and any detail buttons. Labels, order and shortcuts then match everywhere.
+- **Width, not device.** `AdaptiveNavigation` switches on its container's width, and dialogs switch at 640 px. Don't branch on user agent.
+- **Reversible first.** Archive, move and mark actions run at once and say what happened. Ask for confirmation only before something can't be undone. Escape, an outside tap and a swipe always cancel.
+- **Focus goes somewhere sensible.** Dialogs focus their title and return focus to the opener. If the opener is gone, pass `returnFocus`.
+- **Plain previews, quiet chrome.** No decorative motion or hover effects on empty space. Leave effects such as glass and image treatments for imagery that needs them.
+
+### What uses UI SDK
+
+The library uses shadcn's UI SDK (`@ui-sdk/react`) where it takes over behavior that would otherwise be hand-written. Arcane components and tokens still own the look.
+
+| Part | Built on | Why |
+| --- | --- | --- |
+| `SearchField` | UI SDK `Input`, `InputGroup`, `InputClear` | Clear button, Escape-to-clear, focus return and change reasons come from the SDK. |
+| `Selector` `mode="segmented"` | UI SDK `SegmentedControl` | Radio-group keyboard behavior, a single tab stop and the sliding indicator. |
+| Tome's catalog search | UI SDK `Input` | Same value-change path for typing and agent actions. |
+| `Button`, `ListTile`, navigation buttons | Native elements | A plain button or link already does the job. |
+| `Menu`, `MenuTarget`, `AdaptiveDialog`, `ToastStack` | Radix | Focus trapping, typeahead, collision handling and the touch hold already work. Swapping them would change nothing people notice. |
+
+Radix layers mark every Escape key press as handled before the focused element sees it, and SDK parts ignore handled events. `SearchField` handles this case. If you put another SDK part with Escape behavior inside a Radix dialog, mark its wrapper with `data-arc-escape-local` and trigger the SDK action through its controller.
+
+### Check it
+
+- Run `pnpm tome:check`. Every public export needs an entry, and every entry needs a runnable example and docs.
+- Run `pnpm --dir tome workbench:check`. It builds Tome and drives it in headless Chromium and WebKit. Add assertions for your screen to a `scripts/check-*.mjs` file.
+- Try the screen at phone and desktop widths, in light and dark, and with reduced motion. Use the keyboard alone, then touch: open the row menu by touch and hold, dismiss a confirmation by swiping, and confirm nothing changed.
+- Where a bar blurs content scrolling beneath it, scroll textured content under it and check the rendered pixels, as `check-inbox.mjs` does. A computed style or a fade is not a blur.
+
+## Browser agents
+
+Tome registers UI SDK's `snapshot`, `act` and `query` tools with browsers that support WebMCP (`document.modelContext`). Elsewhere it registers nothing and every control works as usual. No server, model or API key is involved.
+
+An agent may only change reversible demo state you can see:
+
+- **No playground open:** set or clear the catalog search.
+- **A playground open:** set text in a search or input field, or choose an option in a segmented control, inside the visible Preview. Nothing else.
+
+Every step is checked against the page as it is: the target must be inside the active preview (or the catalog search), visible, and not under a hidden, inert or covered region. Presses, menus, dialogs, folder buttons, the Parameters panel, thumbnails, the Code and Docs tabs, a list behind an open dialog, and anything marked `data-agent-confirm` are refused. The rules live in `tome/src/agent.ts`.
+
+To try it, open [Inbox](entries/inbox/README.md), call `snapshot`, then `act` with `{"steps":[{"ref":"Show","action":"setValue","args":["Unread"]}]}`. The list filters exactly as if you had clicked **Unread**. `scripts/check-agent.mjs` runs these calls through a test WebMCP host. It proves registration, permissions and the shared callbacks, not what a real model would choose to do.
+
+Agents that write code learn from the same entries, props and checks as people. Registering browser tools doesn't teach anyone how to design a screen.
+
 ## Add to the catalog
-
-**For coding agents:** start with the catalog entry's Markdown and runnable example. Use the repository's `$ux` skill and its UI SDK behavior recipe for anything the example doesn't cover. For example, a mail folder screen should reuse `AdaptiveNavigation`, `ListTile`, and `Menu`, not generate its own sidebar, tap targets, or right-click handler.
-
-**For browser agents:** Tome registers UI SDK's WebMCP tools when the browser supports them. Try `snapshot`, then `act` with `{"steps":[{"ref":"Search components","action":"setValue","args":["sidebar"]}]}`. Search text can be set or cleared on the component and screen indexes. This does not expose arbitrary playground actions. Ordinary search works without WebMCP.
 
 1. Put the reusable component and its prop type in `packages/arcane/src/` and export them from `index.ts`. Keep dependencies pointing from Tome to the library, never the other way around.
 2. Create `tome/entries/<kebab-case-name>/`. Write `Example.tsx` with a default component and a `Settings` type. Give the example real keyboard and pointer interactions where appropriate.

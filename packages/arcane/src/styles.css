@@ -53,6 +53,9 @@
 .arc-dialog-close { width: 40px; padding: 0; background: transparent; }
 .arc-dialog-handle { display: none; }
 .arc-dialog-body { padding: .575rem 1rem 1rem; }
+.arc-dialog-header > .arc-edge-blur,.arc-dialog-footer > .arc-edge-blur { opacity: 0; transition: opacity .2s var(--arc-ease); }
+.arc-dialog-panel[data-content-above] > .arc-dialog-header > .arc-edge-blur,.arc-dialog-panel[data-content-below] > .arc-dialog-footer > .arc-edge-blur { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .arc-dialog-header > .arc-edge-blur,.arc-dialog-footer > .arc-edge-blur { transition: none; } }
 .arc-dialog-field { display: block; margin-block: .25rem 1rem; font-size: .875rem; }
 .arc-dialog-field :is(input,textarea) { display: block; margin-block-start: .375rem; }
 .arc-dialog-actions { display: flex; justify-content: end; flex-wrap: wrap; gap: .5rem; }
