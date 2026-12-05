@@ -121,3 +121,5 @@ Agents that write code learn from the same entries, props and checks as people. 
 The library owns its CSS tokens in `packages/arcane/src/styles.css`. Tome maps shadcn's theme to those tokens in `tome/src/theme.css`. Use the local shadcn controls in `tome/src/components/ui` for the shell. The shared playground has a plain surface. Hover, press, and focus feedback belong to the component being tested.
 
 In [Project Studio](entries/project-studio/README.md), open **Filters**, type a reviewer, and combine that selection with **Find a proof**. Collapse the sidebar and focus a destination to see its tooltip.
+
+Open a proof in Project Studio and drop a PDF or PNG on **Revised proof**. Remove the file or choose a replacement. Try [Inline Alert](entries/inline-alert/README.md) to retry a failed preview.

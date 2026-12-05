@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AdaptiveDialog, AdaptiveNavigation, Breadcrumbs, Button, Combobox, Popover, EmptyState, ListTile, SearchField } from '@arcanearts/react';
+import { AdaptiveDialog, AdaptiveNavigation, Breadcrumbs, Button, Combobox, FilePicker, Popover, EmptyState, ListTile, SearchField } from '@arcanearts/react';
 import { BookOpen, Layers3, Map, Newspaper } from 'lucide-react';
 import { enterGroup } from '../../src/enterGroup';
 
@@ -18,6 +18,7 @@ export default function Example({ groups }: Settings) {
   const [project, setProject] = useState<typeof projects[number]>(projects[0]);
   const [query, setQuery] = useState('');
   const [approved, setApproved] = useState<string[]>([]);
+  const [revisions, setRevisions] = useState<Record<string, File | null>>({});
   const [proof, setProof] = useState('');
   const [open, setOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -50,6 +51,8 @@ export default function Example({ groups }: Settings) {
       }} />}>
       <Breadcrumbs label="Project path" ancestors={[{ label: project.label, onSelect: () => setOpen(false) }]} current={proof} />
       <p className="proof-review-note">Review the trim, ink coverage and page order before releasing this proof to press.</p>
+      <FilePicker key={proof} label="Revised proof" accept=".pdf,.png" maxBytes={5 * 1024 * 1024}
+        value={revisions[proof] ?? null} onChange={file => setRevisions(current => ({ ...current, [proof]: file }))} />
     </AdaptiveDialog>
   </div>;
 }

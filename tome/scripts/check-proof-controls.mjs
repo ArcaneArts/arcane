@@ -36,3 +36,36 @@ export async function checkFilters(page, address, touch = false) {
   await expect(panel).toHaveCount(0);
   await expect(rows).toHaveCount(6);
 }
+
+export async function checkFiles(page, address) {
+  await page.goto(address + '/#/screens/project-studio');
+  const proof = page.getByRole('button', { name: /^Estuary foldout/ });
+  await proof.click();
+  const input = page.getByLabel('Revised proof', { exact: true });
+  const pdf = { name: 'revision.pdf', mimeType: 'application/pdf', buffer: Buffer.from('local fixture') };
+  await input.setInputFiles(pdf);
+  await expect(page.getByText(pdf.name, { exact: true })).toBeVisible();
+  const drop = (name, bytes) => page.locator('.arc-dropzone').evaluate((node, { name, bytes }) => {
+    const dataTransfer = new DataTransfer();
+    dataTransfer.items.add(new File([new Uint8Array(bytes)], name));
+    node.dispatchEvent(new DragEvent('drop', { bubbles: true, dataTransfer }));
+  }, { name, bytes });
+  await drop('notes.txt', 1);
+  await expect(page.getByRole('alert')).toContainText('.pdf');
+  await drop('large.pdf', 5242881);
+  await expect(page.getByRole('alert')).toContainText('smaller');
+  await expect(page.getByText(pdf.name, { exact: true })).toBeVisible();
+  await drop('cover.png', 8);
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Close dialog' }).click();
+  await proof.click();
+  await expect(page.getByText('cover.png', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove file' }).click();
+  await input.setInputFiles(pdf);
+  await page.getByRole('button', { name: 'Remove file' }).click();
+  await input.setInputFiles(pdf);
+  await expect(page.getByText(pdf.name, { exact: true })).toBeVisible();
+  await page.goto(address + '/#/components/inline-alert');
+  await page.getByRole('button', { name: 'Retry preview' }).click();
+  await expect(page.getByText('Preview ready.', { exact: true })).toBeVisible();
+}

@@ -48,3 +48,5 @@ export * from './Breadcrumbs';
 export * from './Popover';
 export * from './Tooltip';
 export * from './Combobox';
+export * from './FilePicker';
+export * from './InlineAlert';
