@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; background: var(--arc-bg); color: var(--arc-ink); }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
