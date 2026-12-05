@@ -15,6 +15,8 @@ Consult this skill before choosing UI components or layouts, even for a quick pr
 
 - In a component catalog, lead with controls people reach for by name. Keep specialty effects searchable without making them the starting point. Give previews a plain stage; add sample content behind a component only when it demonstrates behavior such as backdrop blur. Hovering the stage should not change the specimen.
 
+For a screen with filters, record details and attachments, keep the query and selection in the collection so returning from a detail restores the user’s place. The [review queue recipe](references/review-queue.md) covers component choices, recovery and the Arcane external starter.
+
 ## Stack and visual style
 
 When building with shadcn's UI SDK, follow [the behavior recipe](references/ui-sdk.md). Use SDK parts for interaction and project components and tokens for appearance. Registering browser tools lets agents operate controls; it does not teach them how to design a screen.
