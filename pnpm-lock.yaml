@@ -38,6 +38,9 @@ importers:
       '@arcanearts/react':
         specifier: workspace:*
         version: link:../packages/arcane
+      '@ui-sdk/react':
+        specifier: 0.1.0-beta.24
+        version: 0.1.0-beta.24(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1416,6 +1419,20 @@ packages:
 
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
+
+  '@ui-sdk/core@0.1.0-beta.24':
+    resolution: {integrity: sha512-TuWtM1As1YzkciHUqEgdNho7KbhPYa23LDHAHZTc+Yo+epnKhEYP9EHJxHJaBc0DNqzkAueF+cnNnWSebCIKTQ==}
+
+  '@ui-sdk/react@0.1.0-beta.24':
+    resolution: {integrity: sha512-6vYEgrOlZV+pj9JD4+f2WSAgLlq1ILoX6COdzfB0dawks/mnlcOUWGRVlWJd2mFVYkf5YMfMA841D6rrrCPHcA==}
+    peerDependencies:
+      '@types/react': '>=19.2.10'
+      '@ui-sdk/core': ^0.1.0-beta.24
+      react: '>=19'
+      react-dom: '>=19'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
 
   '@ungap/structured-clone@1.4.0':
     resolution: {integrity: sha512-1mEZtMKPM09vDmQt5y7YvmN2+DFTP7Tg0EWXdic8/C6VRnpb33e4ghisCIE3WZjsE2N8mf+QV1Zqh7ZFYLWInQ==}
@@ -3322,6 +3339,16 @@ snapshots:
   '@types/unist@2.0.11': {}
 
   '@types/unist@3.0.3': {}
+
+  '@ui-sdk/core@0.1.0-beta.24': {}
+
+  '@ui-sdk/react@0.1.0-beta.24(@types/react@19.3.3)(@ui-sdk/core@0.1.0-beta.24)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@ui-sdk/core': 0.1.0-beta.24
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
 
   '@ungap/structured-clone@1.4.0': {}
 

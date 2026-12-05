@@ -31,6 +31,10 @@ export function DownloadProgress({ fraction }: { fraction: number }) {
 
 ## Add to the catalog
 
+**For coding agents:** start with the catalog entry's Markdown and runnable example. Use the repository's `$ux` skill and its UI SDK behavior recipe for anything the example doesn't cover. For example, a mail folder screen should reuse `AdaptiveNavigation`, `ListTile`, and `Menu`, not generate its own sidebar, tap targets, or right-click handler.
+
+**For browser agents:** Tome registers UI SDK's WebMCP tools when the browser supports them. Try `snapshot`, then `act` with `{"steps":[{"ref":"Search components","action":"setValue","args":["sidebar"]}]}`. Search text can be set or cleared on the component and screen indexes. This does not expose arbitrary playground actions. Ordinary search works without WebMCP.
+
 1. Put the reusable component and its prop type in `packages/arcane/src/` and export them from `index.ts`. Keep dependencies pointing from Tome to the library, never the other way around.
 2. Create `tome/entries/<kebab-case-name>/`. Write `Example.tsx` with a default component and a `Settings` type. Give the example real keyboard and pointer interactions where appropriate.
 3. In `entry.tsx`, call `defineEntry<Settings>` with the example, defaults, controls, and a Lucide icon. Use section `components` or `screens`. Use `ParameterField` for controls; `defineEntry` supplies the shared frame, parameter panel, and reset. No route or sidebar edits are needed.

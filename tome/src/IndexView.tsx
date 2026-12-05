@@ -30,7 +30,7 @@ export function CatalogSearch({ section, query, onChange, input, dialogOpen }: {
 
   return <div className="search" role="search"><Search size={16} aria-hidden="true" />
     <Input ref={input} aria-label={`Search ${section}`} placeholder={`Search ${section}…`} type="search" value={query}
-      onChange={event => onChange(event.target.value)} />
+      onValueChange={onChange} />
     {query ? <Button variant="ghost" size="icon-xs" aria-label="Clear search" onClick={() => { onChange(''); input.current?.focus(); }}><X /></Button>
       : <kbd aria-hidden="true">/</kbd>}
   </div>;

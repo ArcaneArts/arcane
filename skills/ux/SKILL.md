@@ -17,6 +17,8 @@ Consult this skill before choosing UI components or layouts, even for a quick pr
 
 ## Stack and visual style
 
+When building with shadcn's UI SDK, follow [the behavior recipe](references/ui-sdk.md). Use SDK parts for interaction and project components and tokens for appearance. Registering browser tools lets agents operate controls; it does not teach them how to design a screen.
+
 - When the stack is open, use React and shadcn. Use `$reactbits` for React Bits integration and as the reference for cards and motion. Adapt components to the app instead of copying demo styling wholesale. Assume `$reactbits` and `$unslop` are available.
 - Support Light, Dark, and System. Default to System and follow live system theme changes while it is selected.
 - Keep the overall UI mostly monochrome. In dark mode, use a neutral near-black or deep charcoal canvas, soft tonal contrast, and readable text. Any accent hue is fine. Save most of it for primary actions and selected states.

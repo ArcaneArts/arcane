@@ -15,6 +15,7 @@ import { checkContent } from './check-content.mjs';
 import { checkImageEffects } from './check-image-effects.mjs';
 import { checkAnimatedSurface } from './check-animated-surface.mjs';
 import { checkProofLab } from './check-proof-lab.mjs';
+import { checkAgent } from './check-agent.mjs';
 
 async function checkTouchDismissal(browser, address) {
   const page = await browser.newPage({ viewport: { width: 390, height: 600 }, hasTouch: true, reducedMotion: 'reduce' });
@@ -48,6 +49,7 @@ async function checkTouchDismissal(browser, address) {
 async function check(browserType, address) {
   const browser = await browserType.launch();
   try {
+    await checkAgent(browser, address);
     const page = await browser.newPage({ viewport: { width: 1240, height: 720 }, colorScheme: 'light' });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));

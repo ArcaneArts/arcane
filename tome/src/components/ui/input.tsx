@@ -1,9 +1,10 @@
 import * as React from "react"
+import { Input as BehaviorInput } from "@ui-sdk/react/input"
 import { cn } from "cn"
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({ className, type, ...props }: React.ComponentProps<typeof BehaviorInput>) {
   return (
-    <input
+    <BehaviorInput
       type={type}
       data-slot="input"
       className={cn(
