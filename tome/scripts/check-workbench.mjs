@@ -67,8 +67,9 @@ async function check(browserType, address) {
 
     await page.goto(address);
     expect((await cards.allTextContents()).slice(0, 5)).toEqual(['Button', 'Menu', 'List Tile', 'Bottom Tab Bar', 'Sidebar']);
-    const [firstRow, secondRow] = await page.locator('.entry-card').evaluateAll(items => items.map(item => item.offsetTop));
-    expect(firstRow).toBe(secondRow);
+    const [firstRow, secondRow] = await page.locator('.entry-card').evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+    expect(secondRow).toBeGreaterThan(firstRow);
+    await expect(page.locator('.entry-art')).toHaveCount(0);
     await expect(page.getByRole('progressbar')).toHaveCount(0);
     await page.keyboard.press('/');
     await expect(search).toBeFocused();

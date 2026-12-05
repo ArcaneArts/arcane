@@ -519,3 +519,9 @@ button.arc-tile-main:disabled { opacity: .5; cursor: not-allowed; }
 @media (pointer:coarse) { .arc-menu-area { -webkit-user-select: none; user-select: none; } }
 
 .arc-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes arc-enter { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .arc-enter { animation: arc-enter 380ms var(--arc-ease) backwards; animation-delay: min(385ms, calc(var(--arc-enter-order, 0) * 35ms)); }
+  .arc-enter:focus-within { animation: none; }
+}

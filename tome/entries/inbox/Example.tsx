@@ -1,3 +1,4 @@
+import { enterGroup } from '../../src/enterGroup';
 import { useRef, useState } from 'react';
 import {
   AdaptiveDialog, AdaptiveNavigation, Button, ConfirmDialog, EmptyState, ListTile, Menu, MenuTarget, SearchField, Selector,
@@ -109,7 +110,7 @@ function InboxScreen({ previews, counts, emptyInbox, narrow }: Settings) {
         <p className="inbox-summary" ref={summary} tabIndex={-1}>
           {inView.length === 1 ? '1 message' : `${inView.length} messages`}{show === 'unread' || terms.length ? ` · ${visible.length} shown` : ''}
         </p>
-        {visible.length ? <ul className="example-rows inbox-list" aria-label={`${current.label} messages`}>{visible.map(message => {
+        {visible.length ? <ul key={folder} ref={enterGroup} data-searching={terms.length ? '' : undefined} className="example-rows inbox-list" aria-label={`${current.label} messages`}>{visible.map(message => {
           const groups = actionsFor(message);
           const label = `Actions for ${message.subject}`;
           return <li key={message.id}><MenuTarget label={label} groups={groups}>

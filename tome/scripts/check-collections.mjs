@@ -5,7 +5,7 @@ export async function checkCollections(page, address) {
     await page.setViewportSize({ width, height: 720 });
     await page.goto(`${address}/#/components/collection`);
     const collection = page.getByRole('region', { name: 'Studio records' });
-    const positions = () => collection.getByRole('region', { name: 'Proofs' }).getByRole('article').evaluateAll(items =>
+    const positions = () => collection.getByRole('region', { name: 'Proofs' }).getByRole('listitem').evaluateAll(items =>
       items.map(item => { const { x, y, width } = item.getBoundingClientRect(); return { x, y, width }; }));
     const layout = page.getByLabel('Layout', { exact: true });
     const reset = page.getByRole('button', { name: 'Reset parameters and preview' });

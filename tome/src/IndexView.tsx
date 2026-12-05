@@ -1,8 +1,9 @@
-import { useEffect, useState, type CSSProperties, type RefObject } from 'react';
-import { ArrowUpRight, Search, SearchX, X } from 'lucide-react';
+import { useEffect, useState, type RefObject } from 'react';
+import { Search, SearchX, X } from 'lucide-react';
 import { entries, type Entry } from './catalog/registry';
 import type { Section } from './catalog/model';
 import { openPlayground } from './navigation';
+import { enterGroup } from './enterGroup';
 import { Input } from './components/ui/input';
 import { Button } from './components/ui/button';
 
@@ -39,18 +40,17 @@ export function CatalogSearch({ section, query, onChange, input, dialogOpen }: {
   </div>;
 }
 
-function EntryCard({ entry, order }: { entry: Entry; order: number }) {
-  const style: CSSProperties & { '--entry-order': number } = { '--entry-order': Math.min(order, 10) };
-  return <li className="entry-card" style={style}>
-    <div className="entry-art" inert aria-hidden="true" data-agent-hidden><div><entry.Thumbnail /></div></div>
+function EntryCard({ entry, visual }: { entry: Entry; visual: boolean }) {
+  return <li className="entry-card">
+    {visual && <div className="entry-art" inert aria-hidden="true" data-agent-hidden><div><entry.Thumbnail /></div></div>}
     <div className="entry-caption">
-      <entry.icon size={17} aria-hidden="true" />
+      {!visual && <entry.icon size={20} strokeWidth={1.6} aria-hidden="true" />}
       <div><h2><a href={entry.href} aria-haspopup="dialog" onClick={event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         openPlayground(entry);
-      }}>{entry.title}</a></h2><p>{entry.category}</p></div>
-      <ArrowUpRight className="entry-open" size={16} aria-hidden="true" />
+      }}>{entry.title}</a></h2><p>{entry.description}</p></div>
+
     </div>
   </li>;
 }
@@ -68,6 +68,7 @@ export function IndexView({ section, title, query, clearQuery }: { section: Sect
     : group === 'Showcase' ? catalog.filter(entry => entry.category === 'Showcase')
     : essentials.flatMap(slug => catalog.filter(entry => entry.slug === slug));
 
+  const visual = !search && (section === 'screens' || group === 'Showcase');
   return <>
     <header className="page-heading gallery-heading"><h1>{title}</h1>
       {section === 'components' && !search && <div className="filters" role="group" aria-label="Component collection">
@@ -75,8 +76,8 @@ export function IndexView({ section, title, query, clearQuery }: { section: Sect
       </div>}
     </header>
     <p className="sr-only" role="status">{cards.length} {section} found</p>
-    {cards.length > 0 ? <ul className="entry-grid" aria-label={title}>
-      {cards.map((entry, order) => <EntryCard key={entry.slug} entry={entry} order={order} />)}
+    {cards.length > 0 ? <ul key={group} ref={enterGroup} data-searching={search ? '' : undefined} className={visual ? 'entry-grid' : 'entry-list'} aria-label={title}>
+      {cards.map(entry => <EntryCard key={entry.slug} entry={entry} visual={visual} />)}
     </ul> : <div className="empty"><SearchX size={22} aria-hidden="true" /><h2>No matches</h2><p>Try another name or category.</p>
       <Button variant="outline" size="sm" onClick={() => { clearQuery(); }}>Clear filters</Button></div>}
   </>;
