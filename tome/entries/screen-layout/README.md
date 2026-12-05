@@ -24,3 +24,5 @@ import '@arcanearts/react/styles.css';
 Focus the scroll region and use the browser's scroll keys, or use the scrollbar, wheel, or touch. Top and bottom bars account for safe-area insets.
 
 Replaces the layout behavior from legacy `lib/component/screen/{abstract_screen,fill_screen,sliver_screen}.dart` and the slots in `lib/component/view/bar.dart`. Compose the slots directly in JSX. Native overflow replaces slivers; Flutter lifecycle and context injection are not React APIs.
+
+In scroll mode the pane tracks content above and below independently. At the start the header feather stays inside its bar. At the end the footer does the same. Resizing the pane or changing its content updates both edges.

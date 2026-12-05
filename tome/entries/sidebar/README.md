@@ -21,7 +21,7 @@ export function MailFolders() {
 
 | Prop | Default | Use |
 | --- | --- | --- |
-| `items` | required | `{ id, label, icon, activeIcon?, disabled?, badge? }[]`. `badge` is a short count read as part of the name, such as “Inbox, 2”. |
+| `items` | required | `{ id, label, icon, activeIcon?, disabled?, badge?, group? }[]`. `badge` is a short count read as part of the name, such as “Inbox, 2”. |
 | `activeId`, `onNavigate` | required | The one selection you own. Update it and the displayed content together. |
 | `label` | `Sections` | Names the navigation landmark. |
 | `rail` | `false` | Icons only, with each label as the accessible name and tooltip. Badges move onto the icon. |
@@ -30,6 +30,7 @@ export function MailFolders() {
 ### Behavior
 
 - Each destination is a native button. Tab moves between them; Enter or Space selects. The current one has `aria-current="page"` and a soft fill; there are no dividers between the sidebar and the content.
+- Consecutive items with the same optional group share a label in the expanded sidebar and drawer. The rail and bottom tabs retain the individual destinations.
 - Disabled destinations are skipped by Tab.
 - Keep the selection in one place. `Sidebar`, `BottomTabBar` and `AdaptiveNavigation` take the same `items`, `activeId` and `onNavigate`, so switching layouts never loses the current section.
 

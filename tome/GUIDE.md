@@ -1,10 +1,10 @@
-Tome is Arcane's working component catalog. **Components** contains the public React library, including the primitives that showcase it. **Screens** puts those components together into complete flows, starting with Inbox, Edition Form, and Studio Chat.
+Tome is Arcane's working component catalog. **Components** contains the public React library, including the primitives that showcase it. **Screens** puts those components together into complete flows, including Field Library, Project Studio, Inbox and Edition Form.
 
 ## Use a specimen
 
 Essentials opens with Button, Menu, List Tile, Bottom Tab Bar, and Sidebar. Choose **All** for the complete library or **Showcase** for workbench helpers. Search always covers the whole current section.
 
-Use the search in the top bar, or press `/`, to find a component by name, category, or description. Select a result to open its playground. Components and search results use flat rows with a name and description. Screens and Showcase include visual previews. The address points to that playground, so you can share it. Close it to return to the grid without clearing your search.
+Use the search in the top bar, or press `/`, to find a component by name, category, or description. Select a result to open its playground. Components opens in Grid on a fresh visit. Hover or focus a preview to expand its caption. On touch, the description is already visible and one tap opens the entry. Select List for flat rows. Search and the collection filters keep your chosen layout, and Tome remembers the choice across visits when storage is available. The address points to that playground, so you can share it. Close it to return to your results without clearing your search.
 
 Change the parameters in **Preview**. **Reset** restores both the controls and the example's local state. **Code** shows the source of the running example. **Docs** explains the API, keyboard behavior, and usage.
 
@@ -61,11 +61,16 @@ This is the path for a coding agent, or anyone, turning a task into UI with Arca
 
 ### Compose the surfaces and motion
 
-Start with the content people recognize. In [Collection](entries/collection/README.md), switching from List to Quilt changes both the layout and the item treatment. The list uses plain tiles. The quilt uses cards with spans. Tome’s Components index uses the same name-first approach, while Screens keeps a visual preview of each composition. Keep the playground canvas clear around a working example so its own surfaces are recognizable.
+Start with the content people recognize. In [Collection](entries/collection/README.md), switching from List to Quilt changes both the layout and the item treatment. The list uses plain tiles. The quilt uses cards with spans. Tome’s Components index offers both presentations. The [Preview Card](entries/preview-card/README.md) keeps its title over the specimen and expands its blurred caption inside the same frame. Keep the playground canvas clear around a working example so its own surfaces are recognizable.
 
 Open [Edge Blur](entries/edge-blur/README.md) and scroll the same lines under each edge. The host includes the full control area. The blur radius decreases into the scrolling text, and a separate theme tint keeps the controls legible. In the catalog shell and playground, the taper stays within the bar at a scroll boundary. A scrolling dialog measures its own content above and below independently.
 
 Open [Inbox](entries/inbox/README.md) and switch folders. The group enters once in reading order. Star a message or type in Search mail and the remaining rows stay still. For the same effect, apply the shared `arc-enter` class to each entering sibling and set its zero-based `--arc-enter-order`. Tome’s `src/enterGroup.ts` callback does this on mount and removes the class when the animation finishes. Give the group a key for its view or folder and each item a key for its record. The stylesheet supplies the curve, delay cap, focus treatment and reduced-motion behavior.
+
+### Explore navigation in a scene
+
+- In [Field Library](entries/field-library/README.md), open an edition, save it, and find it in Saved. Narrow the preview until the shelves move to bottom tabs. Scroll Browse to see the header and safe-area tab bar taper independently.
+- In [Project Studio](entries/project-studio/README.md), choose a project from the sidebar or phone drawer. Find a proof from the [Top Bar](entries/top-bar/README.md), open it and follow the [Breadcrumbs](entries/breadcrumbs/README.md) back to the filtered project. Approving a proof updates its row.
 
 ### What uses UI SDK
 
