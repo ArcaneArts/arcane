@@ -7,6 +7,8 @@ import { Button } from './components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs';
 import type { Entry } from './catalog/registry';
 
+import { useScrollEdges } from './useScrollEdges';
+
 function ExampleCode({ entry }: { entry: Entry }) {
   const [result, setResult] = useState('Copy code');
   return <section aria-label="Example source" className="code-panel"><header><code>{entry.slug}/Example.tsx</code>
@@ -33,7 +35,8 @@ function EntryWorkbench({ entry }: { entry: Entry }) {
 }
 
 export function PlaygroundDialog({ entry, onClose, onReturnFocus }: { entry: Entry; onClose: () => void; onReturnFocus: () => void }) {
-  const panel = useRef<HTMLDivElement>(null);
+  const [panel, setPanel] = useState<HTMLDivElement | null>(null);
+  useScrollEdges(panel);
   const title = useRef<HTMLHeadingElement>(null);
   const swipe = useRef<{ pointer: number; x: number; y: number } | null>(null);
   const closing = useRef(false);
@@ -45,7 +48,7 @@ export function PlaygroundDialog({ entry, onClose, onReturnFocus }: { entry: Ent
   }
 
   function startSwipe(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== 'touch' || !event.isPrimary || !matchMedia('(max-width: 640px)').matches || panel.current?.scrollTop !== 0) return;
+    if (event.pointerType !== 'touch' || !event.isPrimary || !matchMedia('(max-width: 640px)').matches || panel?.scrollTop !== 0) return;
     if (event.target instanceof Element && event.target.closest('button')) return;
     swipe.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY };
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -60,23 +63,23 @@ export function PlaygroundDialog({ entry, onClose, onReturnFocus }: { entry: Ent
 
   function resetSwipe() {
     swipe.current = null;
-    panel.current?.style.removeProperty('--swipe-offset');
+    panel?.style.removeProperty('--swipe-offset');
   }
 
   return <Dialog.Root open onOpenChange={open => { if (!open) dismiss(); }}>
     <Dialog.Portal>
       <Dialog.Overlay className="playground-overlay" />
-      <Dialog.Content ref={panel} className="playground-dialog" onEscapeKeyDown={event => {
+      <Dialog.Content ref={setPanel} className="playground-dialog" onEscapeKeyDown={event => {
         if (!(event.target instanceof Element)) return;
         const focusedDialog = event.target.closest('[role="dialog"], [role="alertdialog"]');
-        if (event.target.closest('[data-arc-escape-local]') || focusedDialog && focusedDialog !== panel.current) event.preventDefault();
+        if (event.target.closest('[data-arc-escape-local]') || focusedDialog && focusedDialog !== panel) event.preventDefault();
       }} onOpenAutoFocus={event => {
         event.preventDefault(); title.current?.focus({ preventScroll: true });
       }} onCloseAutoFocus={event => {
         event.preventDefault(); onReturnFocus();
       }}>
         <header className="playground-header" onPointerDown={startSwipe} onPointerMove={event => {
-          if (swipe.current?.pointer === event.pointerId) panel.current?.style.setProperty('--swipe-offset', `${swipeDistance(event)}px`);
+          if (swipe.current?.pointer === event.pointerId) panel?.style.setProperty('--swipe-offset', `${swipeDistance(event)}px`);
         }} onPointerUp={event => {
           const passedThreshold = swipeDistance(event) > 88;
           resetSwipe();

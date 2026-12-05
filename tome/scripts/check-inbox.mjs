@@ -168,7 +168,7 @@ async function checkTabBarBlur(page, address) {
     const pane = page.locator('.inbox-screen .arc-screen-pane');
     await pane.evaluate(element => { element.scrollTop = element.scrollHeight / 3; });
     const bar = page.locator('.inbox-screen .arc-screen-bar[data-edge=bottom]');
-    await expect(bar.locator('.arc-edge-blur-core')).toHaveCSS('backdrop-filter', 'blur(20px)');
+    await expect(bar.locator('.arc-edge-blur-band').last()).toHaveCSS('backdrop-filter', 'blur(16px)');
     const box = await bar.boundingBox();
     const x = Math.ceil(box.x);
     const middle = Math.floor(box.y + box.height / 2);

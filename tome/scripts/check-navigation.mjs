@@ -72,7 +72,7 @@ export async function checkNavigation(page, address, { verifyPixels }) {
   expect(await top.boundingBox()).toEqual(firstTop);
   expect(await bottom.boundingBox()).toEqual(firstBottom);
   for (const bar of [top, bottom]) {
-    await expect(bar.locator('.arc-edge-blur-core')).toHaveCSS('backdrop-filter', 'blur(20px)');
+    await expect(bar.locator('.arc-edge-blur-band').last()).toHaveCSS('backdrop-filter', 'blur(16px)');
   }
   if (verifyPixels) {
     const fixture = await page.addStyleTag({ content: `

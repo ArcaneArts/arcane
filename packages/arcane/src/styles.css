@@ -136,22 +136,21 @@
 .arc-section-copy h3 { margin: 0; font-size: 1rem; font-weight: 600; overflow-wrap: anywhere; }
 .arc-section-copy p { margin: .125rem 0 0; font-size: .8rem; color: var(--arc-muted); }
 .arc-section-header [aria-expanded=true] .arc-section-chevron { transform: rotate(180deg); }
-.arc-edge-blur > span { position: absolute; inset: 0; }
+.arc-edge-blur > span { --arc-edge-reach: 3rem; position: absolute; inset: 0; }
 .arc-edge-blur[data-edge=top] > span { bottom: calc(-1 * var(--arc-edge-reach)); }
 .arc-edge-blur[data-edge=bottom] > span { top: calc(-1 * var(--arc-edge-reach)); }
-.arc-edge-blur-far { --arc-edge-reach: 36px; --arc-edge-radius: 3px; }
-.arc-edge-blur-near { --arc-edge-reach: 24px; --arc-edge-radius: 8px; }
-.arc-edge-blur-core { --arc-edge-reach: 12px; --arc-edge-radius: 20px; }
-.arc-edge-blur :is(.arc-edge-blur-far, .arc-edge-blur-near, .arc-edge-blur-core) {
+.arc-edge-blur-band {
+  --arc-band-mask: linear-gradient(var(--arc-edge-direction), #000 calc(100% - var(--arc-mask-start)), transparent calc(100% - var(--arc-mask-end)));
+  -webkit-mask-image: var(--arc-band-mask);
+  mask-image: var(--arc-band-mask);
   -webkit-backdrop-filter: blur(var(--arc-edge-radius));
   backdrop-filter: blur(var(--arc-edge-radius));
-  -webkit-mask-image: linear-gradient(var(--arc-edge-direction), #000 calc(100% - var(--arc-edge-reach)), transparent);
-  mask-image: linear-gradient(var(--arc-edge-direction), #000 calc(100% - var(--arc-edge-reach)), transparent);
 }
 .arc-edge-blur-tint {
-  --arc-edge-reach: 32px;
   --arc-edge-fill: color-mix(in srgb, var(--arc-bg) var(--arc-edge-tint), transparent);
-  background: linear-gradient(var(--arc-edge-direction), var(--arc-edge-fill) calc(100% - var(--arc-edge-reach)), transparent);
+  background: linear-gradient(var(--arc-edge-direction), var(--arc-edge-fill) calc(100% - 3rem),
+    color-mix(in srgb,var(--arc-edge-fill) 84%,transparent) calc(100% - 2.25rem),
+    color-mix(in srgb,var(--arc-edge-fill) 16%,transparent) calc(100% - .75rem), transparent);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .arc-edge-blur-tint { --arc-edge-fill: var(--arc-bg); }

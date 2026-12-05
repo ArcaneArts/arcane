@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import { entries } from './catalog/registry';
 import { CatalogSearch, IndexView } from './IndexView';
 import { PlaygroundDialog } from './DetailView';
+import { useScrollEdges } from './useScrollEdges';
 import { ThemeControl } from './ThemeControl';
 import { closePlayground, currentRoute, useRoute } from './navigation';
 import guide from '../GUIDE.md?raw';
@@ -18,6 +19,8 @@ const destinations = [
 ] as const;
 
 export default function App() {
+  const [shell, setShell] = useState<HTMLDivElement | null>(null);
+  useScrollEdges(shell, true);
   const path = useRoute();
   const readingMigration = path === '/guide/legacy';
   const entry = entries.find(item => item.href === `#${path}`);
@@ -38,7 +41,7 @@ export default function App() {
     }
   }, [entry, page, title]);
 
-  return <><div className="shell"><a className="skip" href="#main" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
+  return <><div className="shell" ref={setShell}><a className="skip" href="#main" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
     <header className="topbar"><EdgeBlur edge="top" /><div className="topbar-inner">
       <a className="brand" href="#/components" aria-label="Tome"><img src="./tome.svg" alt="" /><span>Tome</span></a>
       {section && <CatalogSearch section={section} input={search} query={queries[section]} dialogOpen={Boolean(entry)}

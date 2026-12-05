@@ -20,6 +20,9 @@ a { color: inherit; text-decoration: none; }
 .shell-content { display: grid; grid-template-columns: clamp(174px,16vw,225px) minmax(0,1fr); }
 .topbar,.playground-header { position: sticky; top: 0; padding-top: env(safe-area-inset-top); }
 .topbar { z-index: 3; }
+.shell:not([data-content-above]) > .topbar > .arc-edge-blur,
+.shell:not([data-content-below]) .library-nav-blur,
+.playground-dialog:not([data-content-above]) .playground-header > .arc-edge-blur { overflow: clip; }
 .topbar-inner { height: var(--topbar-height); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: calc(var(--rail-inset) + 10px) var(--workspace-gutter); }
 .brand { display: inline-flex; align-items: center; flex: none; gap: 8px; min-height: 40px; border-radius: var(--arc-radius); font-size: 19px; font-weight: 650; letter-spacing: -.045em; }
 .brand img { width: 27px; height: 27px; }
