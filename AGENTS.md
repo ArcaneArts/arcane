@@ -6,6 +6,8 @@
 - Read [README.md](README.md) for the project and install instructions. For UX work, read [`skills/ux/SKILL.md`](skills/ux/SKILL.md) first. The skill is named `ux` and invoked as `$ux`. Its defaults can also apply without an explicit invocation when an agent recognizes the UI task.
 - The skill is a set of fallback decisions, not a design-system replacement. Explicit requests and existing project rules come first. Default to React and shadcn only when the stack is open. Use `$reactbits` for the component and motion style and `$unslop` for copy; neither is bundled here.
 
+For an app outside this workspace, start with the [review queue recipe](docs/build-review-queue.md). It uses the same screen source as Project Studio.
+
 ## Carry the decisions forward
 
 For React library or catalog work, read [Tome's field guide](tome/GUIDE.md). Every public component, including showcase primitives, ships with a discoverable entry, runnable example, adjustable parameters, and Markdown in the same change. Keep `packages/arcane` independent of `tome`. Screen demos compose the public components rather than copying their markup.

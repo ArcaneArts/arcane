@@ -7,6 +7,10 @@ for these skills. `ArcaneArts/ArcaneArts` was their former home. The previous
 Arcane Flutter toolkit and its history are preserved on the `legacy` branch
 of this repository.
 
+## Start a React app
+
+From this checkout, run `sh scripts/create-review-queue.sh ../review-queue`, then `cd ../review-queue` and `pnpm dev`. The [review queue recipe](docs/build-review-queue.md) covers tool versions, data, themes and verification.
+
 ## Run Tome
 
 From the repo root, with Node 22.13+ and pnpm 11:
