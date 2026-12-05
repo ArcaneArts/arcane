@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AdaptiveDialog, AdaptiveNavigation, Breadcrumbs, Button, EmptyState, ListTile, SearchField } from '@arcanearts/react';
+import { AdaptiveDialog, AdaptiveNavigation, Breadcrumbs, Button, Combobox, Popover, EmptyState, ListTile, SearchField } from '@arcanearts/react';
 import { BookOpen, Layers3, Map, Newspaper } from 'lucide-react';
 import { enterGroup } from '../../src/enterGroup';
 
@@ -11,6 +11,9 @@ const projects = [
   { id: 'swatch', label: 'Colour studies', group: 'Periodicals', icon: <Layers3 size={17} />, proofs: ['Warm greys', 'Blue overprint', 'Ink density', 'Separation plate', 'Paper samples', 'Spot colours'] },
 ] as const;
 
+const assignees = ['Mira Chen', 'Leo Grant', 'Imani Cole'];
+const options = assignees.map(label => ({ label, value: label }));
+
 export default function Example({ groups }: Settings) {
   const [project, setProject] = useState<typeof projects[number]>(projects[0]);
   const [query, setQuery] = useState('');
@@ -18,19 +21,27 @@ export default function Example({ groups }: Settings) {
   const [proof, setProof] = useState('');
   const [open, setOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const visible = project.proofs.filter(name => name.toLowerCase().includes(query.toLowerCase()));
+  const [assignee, setAssignee] = useState<string | null>(null);
+  const [filters, setFilters] = useState(false);
+  const visible = project.proofs.map((name, index) => ({ name, owner: assignees[index % assignees.length] }))
+    .filter(({ name, owner }) => (!assignee || owner === assignee) && name.toLowerCase().includes(query.toLowerCase()));
   return <div className="navigation-scene"><AdaptiveNavigation title={project.label} label="Projects" narrow="drawer"
     items={projects.map(item => ({ ...item, group: groups ? item.group : undefined }))} activeId={project.id}
     onNavigate={id => {
       const next = projects.find(item => item.id === id);
       if (next) { setProject(next); setQuery(''); }
-    }} actions={<SearchField mode="expandable" label="Find a proof" value={query} onChange={setQuery} />}>
+    }} actions={<><SearchField mode="expandable" label="Find a proof" value={query} onChange={setQuery} />
+      <Popover title="Filter proofs" description="Show proofs assigned to a reviewer." open={filters} onOpenChange={setFilters}
+        trigger={<Button label="Filters" aria-pressed={Boolean(assignee)} />}>
+        <Combobox label="Assignee" options={options} value={assignee} onChange={setAssignee} placeholder="All reviewers" />
+        <Button label="Clear filter" disabled={!assignee} onClick={() => setAssignee(null)} />
+      </Popover></>}>
     <div className="scene-content"><h3 tabIndex={-1} ref={heading}>Proof desk</h3>
       {visible.length ? <ul className="example-rows" key={project.id} ref={enterGroup} data-searching={query ? '' : undefined}>
-        {visible.map(name => <li key={name}><ListTile mode="action" popup="dialog" title={name}
-          description={approved.includes(name) ? 'Approved for press' : 'Awaiting review'} leading={<Layers3 size={19} />}
+        {visible.map(({ name, owner }) => <li key={name}><ListTile mode="action" popup="dialog" title={name}
+          description={(approved.includes(name) ? 'Approved for press' : 'Awaiting review') + ' · ' + owner} leading={<Layers3 size={19} />}
           onPress={() => { setProof(name); setOpen(true); }} /></li>)}
-      </ul> : <EmptyState title="No matching proofs" description="Try another title in this project." />}
+      </ul> : <EmptyState title="No matching proofs" description="Change the title search or reviewer filter." />}
     </div>
   </AdaptiveNavigation>
     <AdaptiveDialog open={open} onOpenChange={setOpen} title={proof} description={project.label + ' · Production review'} returnFocus={heading}

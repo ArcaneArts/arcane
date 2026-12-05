@@ -45,3 +45,6 @@ export type { NavigationItem } from './NavigationLinks';
 export * from './PreviewCard';
 export * from './TopBar';
 export * from './Breadcrumbs';
+export * from './Popover';
+export * from './Tooltip';
+export * from './Combobox';

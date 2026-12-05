@@ -1,3 +1,4 @@
+import { checkFilters } from './check-proof-controls.mjs';
 import { readFile } from 'node:fs/promises';
 import { chromium, webkit, expect } from '@playwright/test';
 import { preview } from 'vite';
@@ -44,6 +45,7 @@ async function checkTouchDismissal(browser, address) {
     await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(confirmation).toHaveCount(0);
     await expect(page.getByRole('status')).toHaveText('Proof still on desk');
+    await checkFilters(page, address, true);
     await checkTouchMenu(page, address, touch);
     await checkTouchRowMenu(page, address, touch);
     await checkTouchInbox(page, address, touch);
@@ -204,6 +206,7 @@ async function check(browserType, address) {
     await expect(page.getByRole('table').first()).toBeVisible();
     await link('Edge Blur').click();
     await expect(dialog).toHaveAccessibleName('Edge Blur');
+    await checkFilters(page, address);
     await checkCatalogScenes(page, address, { verifyPixels: browserType === chromium });
     await checkLayout(page, address);
     await checkInputs(page, address);
