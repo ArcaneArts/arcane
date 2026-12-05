@@ -19,6 +19,8 @@ A small mail client composed only from public components: `AdaptiveNavigation` f
 - **Reversible by default.** Archive, Move to Trash and Move to Inbox act at once and say what happened in the status line. Only Delete forever asks first.
 - **Focus.** Opening a message focuses its title. Closing returns focus to the row; if the row has gone, for example after archiving, focus moves to the message count above the list via `returnFocus`.
 
+When you open a folder, its message rows enter in order with a short, capped delay. Each message keeps its identity when you search or star it. Keyboard focus reveals a row immediately, and reduced motion shows the entire group at once.
+
 ### Parameters
 
 `Message previews` adds the first line of each message. `Unread count` shows the inbox badge. `Start with an empty inbox` begins with the empty state. `Phone navigation` picks bottom tabs or a drawer at phone width. **Reset** restores the sample mail, folder, search, filter and settings.

@@ -20,6 +20,8 @@ On macOS, Windows, and graphical Linux sessions, the launcher runs Tome in a Tau
 
 Use `pnpm tome --web` to run only the web server, or `pnpm tome --desktop` to run only Tauri and see a native failure without fallback. `pnpm build` writes the static catalog to `tome/dist`. The Tauri development window uses loopback port 1420; the web-only command can pick another port if it is busy.
 
+Browse Components by name or open Screens to compare layouts. Try Inbox to see the SDK-backed search and filter working inside Arcane’s flat message list. Scroll the field guide on a phone to see the same edge material under the header and bottom tabs.
+
 Start with the [field guide](tome/GUIDE.md), [component and screen entries](tome/entries), and [public exports](packages/arcane/src/index.ts). Each entry keeps its Markdown, runnable example, and playground settings together. Run `pnpm tome:check` to check catalog coverage when adding a public component.
 
 To test the workbench in Chromium and WebKit, run `pnpm --dir tome exec playwright install chromium webkit` once, then `pnpm --dir tome workbench:check`. The check builds Tome and opens the catalog in headless browsers on a temporary port.

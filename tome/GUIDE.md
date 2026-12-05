@@ -4,7 +4,7 @@ Tome is Arcane's working component catalog. **Components** contains the public R
 
 Essentials opens with Button, Menu, List Tile, Bottom Tab Bar, and Sidebar. Choose **All** for the complete library or **Showcase** for workbench helpers. Search always covers the whole current section.
 
-Use the search in the top bar, or press `/`, to find a component by name, category, or description. Open a card to try it in a full-screen playground. The address points to that playground, so you can share it. Close it to return to the grid without clearing your search.
+Use the search in the top bar, or press `/`, to find a component by name, category, or description. Select a result to open its playground. Components and search results use flat rows with a name and description. Screens and Showcase include visual previews. The address points to that playground, so you can share it. Close it to return to the grid without clearing your search.
 
 Change the parameters in **Preview**. **Reset** restores both the controls and the example's local state. **Code** shows the source of the running example. **Docs** explains the API, keyboard behavior, and usage.
 
@@ -58,6 +58,14 @@ This is the path for a coding agent, or anyone, turning a task into UI with Arca
 - **Reversible first.** Archive, move and mark actions run at once and say what happened. Ask for confirmation only before something can't be undone. Escape, an outside tap and a swipe always cancel.
 - **Focus goes somewhere sensible.** Dialogs focus their title and return focus to the opener. If the opener is gone, pass `returnFocus`.
 - **Plain previews, quiet chrome.** No decorative motion or hover effects on empty space. Leave effects such as glass and image treatments for imagery that needs them.
+
+### Compose the surfaces and motion
+
+Start with the content people recognize. In [Collection](entries/collection/README.md), switching from List to Quilt changes both the layout and the item treatment. The list uses plain tiles. The quilt uses cards with spans. Tome’s Components index uses the same name-first approach, while Screens keeps a visual preview of each composition. Keep the playground canvas clear around a working example so its own surfaces are recognizable.
+
+Open [Edge Blur](entries/edge-blur/README.md) and scroll the same lines under each edge. The host includes the full control area. The blur radius decreases into the scrolling text, and a separate theme tint keeps the controls legible. In the catalog shell and playground, the taper stays within the bar at a scroll boundary. A scrolling dialog measures its own content above and below independently.
+
+Open [Inbox](entries/inbox/README.md) and switch folders. The group enters once in reading order. Star a message or type in Search mail and the remaining rows stay still. For the same effect, apply the shared `arc-enter` class to each entering sibling and set its zero-based `--arc-enter-order`. Tome’s `src/enterGroup.ts` callback does this on mount and removes the class when the animation finishes. Give the group a key for its view or folder and each item a key for its record. The stylesheet supplies the curve, delay cap, focus treatment and reduced-motion behavior.
 
 ### What uses UI SDK
 
