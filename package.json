@@ -9,6 +9,7 @@
     "tome:web": "pnpm --dir tome dev",
     "tome:desktop": "pnpm --dir tome desktop",
     "build": "pnpm --dir tome build",
+    "review-queue:check": "node tome/scripts/check-external-review-queue.mjs",
     "tome:check": "pnpm --dir tome catalog:check"
   }
 }
