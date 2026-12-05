@@ -249,3 +249,17 @@ main { outline: none; }
 .nav-sample section { padding: 1rem; flex: 1; }
 .nav-sample p { color: var(--arc-muted); font-size: .85rem; }
 .nav-sample[data-layout=bottom-tab-bar] { flex-direction: column-reverse; }
+
+.example-panel { width: min(100%, 26rem); display: grid; gap: .75rem; font-size: 14px; }
+.example-panel > output { color: var(--arc-muted); font-size: 13px; }
+.example-meta { margin: 0; color: var(--arc-muted); font-size: 12px; }
+.example-body { margin: 0; line-height: 1.55; }
+.example-note { margin: 0; color: var(--arc-muted); font-size: 13px; }
+.example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.example-rows { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.message-preview { display: grid; gap: 2px; font-size: 13px; }
+.message-preview strong { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
+.message-preview[data-unread] strong { font-weight: 650; }
+.message-preview small { color: var(--arc-muted); font-size: 12px; }
+.nav-sample section { min-width: 0; }
+.nav-sample h3 { margin: 0 0 .5rem; padding-inline: .65rem; font-size: 15px; font-weight: 620; }

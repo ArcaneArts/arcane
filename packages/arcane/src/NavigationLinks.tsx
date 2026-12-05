@@ -6,6 +6,8 @@ export type NavigationItem = {
   icon: ReactNode;
   activeIcon?: ReactNode;
   disabled?: boolean;
+  /** A short count or status read as part of the name, such as unread messages. */
+  badge?: string | number;
 };
 
 export type NavigationProps = {
@@ -20,9 +22,14 @@ export function NavigationLinks({ placement, rail = false, label = 'Sections', i
   return <nav className="arc-nav-links" data-placement={placement} data-rail={rail} aria-label={label}>
     {items.map(item => <button key={item.id} type="button" className="arc-action arc-nav-link"
       aria-current={activeId === item.id ? 'page' : undefined} disabled={item.disabled}
-      title={rail ? item.label : undefined} onClick={() => { if (activeId !== item.id || placement === 'drawer') onNavigate(item.id); }}>
+      title={rail ? item.label : undefined} aria-label={hasBadge(item) ? `${item.label}, ${item.badge}` : undefined} onClick={() => { if (activeId !== item.id || placement === 'drawer') onNavigate(item.id); }}>
       <span aria-hidden="true">{activeId === item.id ? item.activeIcon ?? item.icon : item.icon}</span>
       <span className="arc-nav-label">{item.label}</span>
+      {hasBadge(item) && <span className="arc-nav-badge" aria-hidden="true">{item.badge}</span>}
     </button>)}
   </nav>;
+}
+
+function hasBadge(item: NavigationItem) {
+  return item.badge !== undefined && item.badge !== '';
 }

@@ -4,10 +4,14 @@ import { Choice, defineEntry } from '../../src/catalog/model';
 import Example, { modes, positions, type Settings } from './Example';
 
 export default defineEntry<Settings>({ title: 'List Tile', section: 'components', category: 'Display', icon: Rows3,
-  description: 'Show a flat row, action, switch, or tri-state checkbox.', Example, defaults: { mode: 'checkbox', glass: false, controlPosition: 'trailing' },
+  description: 'Show text-first rows that open, toggle, select, or carry their own controls.', Example,
+  defaults: { mode: 'action', descriptions: true, actions: true, controlPosition: 'trailing' },
   fields: (settings, change) => <>
     <Choice label="Mode" value={settings.mode} choices={modes} onChange={mode => change({ mode })} />
-    <Choice label="Control position" value={settings.controlPosition} choices={positions} onChange={controlPosition => change({ controlPosition })} />
-    <ParameterField kind="toggle" label="Glass" value={settings.glass} onChange={glass => change({ glass })} />
+    <ParameterField kind="toggle" label="Descriptions" value={settings.descriptions} onChange={descriptions => change({ descriptions })} />
+    {(settings.mode === 'action' || settings.mode === 'plain') &&
+      <ParameterField kind="toggle" label="Trailing controls" value={settings.actions} onChange={actions => change({ actions })} />}
+    {(settings.mode === 'switch' || settings.mode === 'checkbox') &&
+      <Choice label="Control position" value={settings.controlPosition} choices={positions} onChange={controlPosition => change({ controlPosition })} />}
   </>,
 });

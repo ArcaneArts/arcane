@@ -39,7 +39,7 @@ export function CatalogSearch({ section, query, onChange, input, dialogOpen }: {
 function EntryCard({ entry, order }: { entry: Entry; order: number }) {
   const style: CSSProperties & { '--entry-order': number } = { '--entry-order': Math.min(order, 10) };
   return <li className="entry-card" style={style}>
-    <div className="entry-art" inert aria-hidden="true"><div><entry.Thumbnail /></div></div>
+    <div className="entry-art" inert aria-hidden="true" data-agent-hidden><div><entry.Thumbnail /></div></div>
     <div className="entry-caption">
       <entry.icon size={17} aria-hidden="true" />
       <div><h2><a href={entry.href} aria-haspopup="dialog" onClick={event => {

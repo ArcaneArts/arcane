@@ -7,11 +7,24 @@ export async function checkActions(page, address) {
   for (const width of [1240, 390]) {
     await page.setViewportSize({ width, height: 680 });
     await open('action-button');
-    const pin = dialog.getByRole('button', { name: 'Pin proof' });
-    await pin.press('Space');
-    await expect(pin).toHaveAttribute('aria-pressed', 'true');
+    const status = dialog.getByRole('status');
+    const important = dialog.getByRole('button', { name: 'Mark important' });
+    const send = dialog.getByRole('button', { name: 'Send reply' });
+    await important.press('Space');
+    await expect(important).toHaveAttribute('aria-pressed', 'true');
+    await dialog.getByRole('button', { name: 'Save draft' }).press('Enter');
+    await expect(status).toHaveText('Draft saved · Marked important');
+    await dialog.getByRole('switch', { name: 'Offline (disable Send)' }).check();
+    await expect(send).toBeDisabled();
+    await expect(send).toHaveAccessibleDescription(/You’re offline/);
+    await send.click({ force: true });
+    await expect(status).toHaveText('Draft saved · Marked important');
     await dialog.getByRole('button', { name: 'Reset parameters and preview' }).click();
-    await expect(pin).toHaveAttribute('aria-pressed', 'false');
+    await expect(important).toHaveAttribute('aria-pressed', 'false');
+    await expect(send).toBeEnabled();
+    await expect(status).toHaveText('Draft not saved');
+    await send.click();
+    await expect(status).toHaveText('Reply sent');
 
     await open('floating-actions');
     const trigger = dialog.getByRole('button', { name: 'New', exact: true });
@@ -42,11 +55,27 @@ export async function checkActions(page, address) {
     await expect(dialog.getByText('Pinned to your desk')).toBeVisible();
 
     await open('tile');
+    const rows = dialog.getByRole('list', { name: 'Messages' });
+    const star = rows.getByRole('button', { name: 'Star Thursday proofs' });
+    await star.press('Enter');
+    await expect(star).toHaveAttribute('aria-pressed', 'true');
+    await expect(dialog.getByRole('status')).toHaveText('2 unread · 2 starred');
+    const row = rows.getByRole('button', { name: /^Mara Lin/ });
+    await row.press('Enter');
+    await expect(star).toHaveAttribute('aria-pressed', 'true');
+    await expect(row).toHaveAttribute('aria-current', 'true');
+    await expect(dialog.getByRole('status')).toHaveText('Opened Thursday proofs · 2 starred');
     await dialog.getByLabel('Mode').selectOption('checkbox');
-    const checkbox = dialog.getByRole('checkbox', { name: /Proof visible/ });
-    await expect(checkbox).toBeChecked({ indeterminate: true });
-    await checkbox.press('Space');
-    await expect(checkbox).toBeChecked();
-    await expect(dialog.getByRole('status')).toHaveText('All reviewers');
+    const all = dialog.getByRole('checkbox', { name: 'All messages' });
+    await expect(all).toBeChecked({ indeterminate: true });
+    await all.press('Space');
+    await expect(dialog.getByRole('status')).toHaveText('3 selected');
+    await dialog.getByRole('checkbox', { name: /^Theo Park/ }).uncheck();
+    await expect(all).toBeChecked({ indeterminate: true });
+    await dialog.getByLabel('Mode').selectOption('plain');
+    await dialog.getByRole('button', { name: 'Manage storage' }).click();
+    await expect(dialog.getByRole('status')).toHaveText('Manage storage opened');
+    await dialog.getByRole('button', { name: 'Reset parameters and preview' }).click();
+    await expect(dialog.getByRole('status')).toHaveText('2 unread · 1 starred');
   }
 }

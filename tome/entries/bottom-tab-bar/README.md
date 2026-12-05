@@ -1,9 +1,27 @@
 ## Bottom Tab Bar
 
-Switch sections with labeled tabs along the bottom of a screen. Import `BottomTabBar` from `@arcanearts/react`. See `Example.tsx` for a controlled mail-folder switcher.
+Switch between three to five top-level sections at phone width. Wider layouts show the same items in a `Sidebar`; `AdaptiveNavigation` switches between them by available width.
 
-Pass `items` (unique `id`, `label`, `icon`, optional `activeIcon` and `disabled`), the selected `activeId`, and `onNavigate(id)`. Update the selection and displayed content together. `label` names the navigation landmark and defaults to “Sections”.
+```tsx
+import { useState } from 'react';
+import { BottomTabBar, ScreenLayout } from '@arcanearts/react';
 
-Place the bar in the `footer` of `ScreenLayout` to keep it at the bottom with backdrop blur and safe-area spacing. On its own it stays in document flow. The active tab changes its text and icon emphasis without a selection pill.
+export function MailApp() {
+  const [activeId, setActiveId] = useState('inbox');
+  return <ScreenLayout label="Mail" footer={<BottomTabBar label="Mail folders" items={folders} activeId={activeId} onNavigate={setActiveId} />}>
+    <FolderContents id={activeId} />
+  </ScreenLayout>;
+}
+```
 
-Tab to a destination and press Enter or Space. The active button exposes `aria-current="page"`; disabled destinations skip keyboard focus.
+### Props
+
+Takes the same navigation props as `Sidebar`: `items` (`{ id, label, icon, activeIcon?, disabled?, badge? }[]`), `activeId`, `onNavigate`, and `label` (default `Sections`). A `badge` sits on the icon and is read with the name.
+
+### Behavior
+
+- Tabs share the width evenly, with the icon centered above a visible label. The current tab emphasizes its icon and label without a background pill. Hover shows a soft fill, and press makes it one step brighter.
+- Each tab is a native button with `aria-current="page"` on the current one. Keyboard focus has its own ring, separate from selection. Disabled tabs are skipped.
+- Inside `ScreenLayout`'s `footer` the bar stays at the bottom, reserves the safe area, and blurs content that scrolls beneath it with a tapered edge. On its own it stays in document flow, as in this preview.
+
+Keep the selection in one owner shared with your wide layout so resizing never changes the current section.

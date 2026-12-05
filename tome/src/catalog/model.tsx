@@ -27,7 +27,7 @@ export function defineEntry<Settings extends object>(spec: Meta & {
       <PreviewSurface label={`${spec.title} preview`}>
         <Example key={revision} {...settings} />
       </PreviewSurface>
-      <aside className="parameters" aria-label="Parameters">
+      <aside className="parameters" aria-label="Parameters" data-agent-hidden>
         <header><h3>Parameters</h3>
           <Button type="button" variant="ghost" size="sm" aria-label="Reset parameters and preview" onClick={() => {
             setSettings(defaults); reset(current => current + 1);

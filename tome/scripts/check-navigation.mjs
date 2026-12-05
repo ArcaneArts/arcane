@@ -9,11 +9,17 @@ export async function checkNavigation(page, address, { verifyPixels }) {
       const nav = page.getByRole('navigation', { name: 'Mail folders' });
       await nav.getByRole('button', { name: 'Starred' }).press('Enter');
       await expect(page.getByRole('region', { name: 'Starred', exact: true })).toBeVisible();
+      await expect(nav.getByRole('button', { name: 'Inbox, 2', exact: true })).toBeVisible();
+      await nav.getByRole('button', { name: 'Archive' }).click();
+      await expect(page.getByRole('region', { name: 'Archive', exact: true }).getByText('Nothing archived')).toBeVisible();
+      await page.getByRole('switch', { name: 'Unread counts' }).uncheck();
+      await expect(nav.getByRole('button', { name: 'Inbox', exact: true })).toBeVisible();
+      await expect(nav.getByRole('button', { name: 'Archive' })).toHaveAttribute('aria-current', 'page');
       await page.getByRole('switch', { name: slug === 'sidebar' ? 'Icon rail' : 'Disable archive' }).check();
       if (slug === 'sidebar') await expect(nav.getByRole('button', { name: 'Inbox' })).toHaveAttribute('title', 'Inbox');
       else await expect(nav.getByRole('button', { name: 'Archive' })).toBeDisabled();
       await page.getByRole('button', { name: 'Reset parameters and preview' }).click();
-      await expect(nav.getByRole('button', { name: 'Inbox' })).toHaveAttribute('aria-current', 'page');
+      await expect(nav.getByRole('button', { name: 'Inbox, 2', exact: true })).toHaveAttribute('aria-current', 'page');
     }
   }
   const navigation = page.getByRole('navigation', { name: 'Print studio' });
@@ -56,6 +62,7 @@ export async function checkNavigation(page, address, { verifyPixels }) {
   await expect(navigation.getByRole('button', { name: 'Desk' })).toHaveAttribute('aria-current', 'page');
 
   await page.goto(`${address}/#/components/screen-layout`);
+  await page.getByRole('dialog').evaluate(dialog => Promise.allSettled(dialog.getAnimations().map(animation => animation.finished)));
   const region = page.getByRole('region', { name: 'Production schedule', exact: true });
   const top = region.locator('.arc-screen-bar[data-edge=top]');
   const bottom = region.locator('.arc-screen-bar[data-edge=bottom]');

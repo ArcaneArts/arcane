@@ -1,9 +1,36 @@
 ## Sidebar
 
-Move between sections using a vertical list or compact icon rail. Import `Sidebar` from `@arcanearts/react`. See `Example.tsx` for a controlled mail-folder switcher.
+Switch between a few top-level sections on wide screens. At phone width, show the same items in a `BottomTabBar`, or let `AdaptiveNavigation` choose by available width.
 
-Pass `items` (unique `id`, `label`, `icon`, optional `activeIcon` and `disabled`), the selected `activeId`, and `onNavigate(id)`. Update the selection and displayed content together. `label` names the navigation landmark and defaults to “Sections”.
+```tsx
+import { useState } from 'react';
+import { Sidebar, type NavigationItem } from '@arcanearts/react';
 
-Set `rail` (default `false`) to show just the icons. Optional `header` and `footer` slots are hidden in rail mode.
+const folders: NavigationItem[] = [
+  { id: 'inbox', label: 'Inbox', icon: <Inbox size={18} />, badge: 2 },
+  { id: 'starred', label: 'Starred', icon: <Star size={18} /> },
+];
 
-Tab to a destination and press Enter or Space. The active button exposes `aria-current="page"`; disabled destinations skip keyboard focus.
+export function MailFolders() {
+  const [activeId, setActiveId] = useState('inbox');
+  return <Sidebar label="Mail folders" items={folders} activeId={activeId} onNavigate={setActiveId} />;
+}
+```
+
+### Props
+
+| Prop | Default | Use |
+| --- | --- | --- |
+| `items` | required | `{ id, label, icon, activeIcon?, disabled?, badge? }[]`. `badge` is a short count read as part of the name, such as “Inbox, 2”. |
+| `activeId`, `onNavigate` | required | The one selection you own. Update it and the displayed content together. |
+| `label` | `Sections` | Names the navigation landmark. |
+| `rail` | `false` | Icons only, with each label as the accessible name and tooltip. Badges move onto the icon. |
+| `header`, `footer` | none | Optional slots, hidden in rail mode. Leave the footer empty unless people need it while navigating. |
+
+### Behavior
+
+- Each destination is a native button. Tab moves between them; Enter or Space selects. The current one has `aria-current="page"` and a soft fill; there are no dividers between the sidebar and the content.
+- Disabled destinations are skipped by Tab.
+- Keep the selection in one place. `Sidebar`, `BottomTabBar` and `AdaptiveNavigation` take the same `items`, `activeId` and `onNavigate`, so switching layouts never loses the current section.
+
+The buttons stay native: this is navigation with `aria-current`, not a tab list, so UI SDK's Tabs would announce the wrong pattern.

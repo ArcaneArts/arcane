@@ -1,13 +1,14 @@
 import { ParameterField } from '@arcanearts/react';
-import { Pin } from 'lucide-react';
+import { MousePointerClick } from 'lucide-react';
 import { Choice, defineEntry } from '../../src/catalog/model';
-import Example, { variants, type Settings } from './Example';
+import Example, { secondaryStyles, type Settings } from './Example';
 
-export default defineEntry<Settings>({ title: 'Button', section: 'components', category: 'Inputs', icon: Pin,
-  description: 'Name an icon-only, inline, or labeled action.', Example, defaults: { variant: 'quiet', iconOnly: false, disabled: false },
+export default defineEntry<Settings>({ title: 'Button', section: 'components', category: 'Inputs', icon: MousePointerClick,
+  description: 'Run a primary, secondary, or icon-only command.', Example,
+  defaults: { secondary: 'outline', offline: false, iconOnly: true },
   fields: (settings, change) => <>
-    <Choice label="Variant" value={settings.variant} choices={variants} onChange={variant => change({ variant })} />
-    <ParameterField kind="toggle" label="Icon only" value={settings.iconOnly} onChange={iconOnly => change({ iconOnly })} />
-    <ParameterField kind="toggle" label="Disabled" value={settings.disabled} onChange={disabled => change({ disabled })} />
+    <Choice label="Secondary style" value={settings.secondary} choices={secondaryStyles} onChange={secondary => change({ secondary })} />
+    <ParameterField kind="toggle" label="Offline (disable Send)" value={settings.offline} onChange={offline => change({ offline })} />
+    <ParameterField kind="toggle" label="Icon-only toggle" value={settings.iconOnly} onChange={iconOnly => change({ iconOnly })} />
   </>,
 });

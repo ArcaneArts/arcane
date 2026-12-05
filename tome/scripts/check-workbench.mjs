@@ -6,7 +6,7 @@ import { checkLayout, checkSectionAndForm } from './check-layout.mjs';
 import { checkInputs } from './check-inputs.mjs';
 import { checkActions } from './check-actions.mjs';
 import { checkDateTimeDialog, checkDialogs, checkSelectionDialogs } from './check-dialogs.mjs';
-import { checkMenus, checkTouchMenu } from './check-menus.mjs';
+import { checkMenus, checkTouchMenu, checkTouchRowMenu } from './check-menus.mjs';
 import { checkNavigation } from './check-navigation.mjs';
 import { checkThread } from './check-thread.mjs';
 import { checkCollections } from './check-collections.mjs';
@@ -43,6 +43,7 @@ async function checkTouchDismissal(browser, address) {
     await expect(confirmation).toHaveCount(0);
     await expect(page.getByRole('status')).toHaveText('Proof still on desk');
     await checkTouchMenu(page, address, touch);
+    await checkTouchRowMenu(page, address, touch);
   } finally { await page.close(); }
 }
 

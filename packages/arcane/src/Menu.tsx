@@ -12,38 +12,60 @@ export type MenuProps = {
   variant?: ButtonProps['variant'];
   contextTarget?: ReactNode;
 };
+export type MenuTargetProps = {
+  label: string;
+  groups: readonly MenuActionGroup[];
+  children: ReactNode;
+  /** Make the area itself a tab stop. Leave off when it already holds focusable controls, such as a list row. */
+  focusable?: boolean;
+  className?: string;
+};
+
+function runShortcut(groups: readonly MenuActionGroup[], event: KeyboardEvent) {
+  if (event.defaultPrevented || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.repeat || event.nativeEvent.isComposing) return;
+  if (event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable=true]')) return;
+  const action = groups.flatMap(group => group.actions).find(item => !item.disabled && item.shortcutKey?.toLowerCase() === event.key.toLowerCase());
+  if (action) {
+    event.preventDefault();
+    action.onSelect();
+  }
+}
+
+/** Opens the same actions as a `Menu` by right-click, touch and hold, Shift+F10 or the Context Menu key anywhere inside it. */
+export function MenuTarget({ label, groups, children, focusable = false, className }: MenuTargetProps) {
+  const [open, setOpen] = useState(false);
+  const area = useRef<HTMLDivElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  return <ContextMenu.Root open={open} onOpenChange={next => {
+    if (next) returnFocus.current = document.activeElement instanceof HTMLElement && area.current?.contains(document.activeElement) ? document.activeElement : null;
+    setOpen(next);
+  }}>
+    <ContextMenu.Trigger asChild>
+      <div className={className ? `arc-menu-area ${className}` : 'arc-menu-area'} ref={area} tabIndex={focusable ? 0 : undefined}
+        onKeyDown={event => {
+          runShortcut(groups, event);
+          if (event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) return;
+          if (event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable=true]')) return;
+          event.preventDefault();
+          const source = event.target instanceof HTMLElement ? event.target : event.currentTarget;
+          const { left, bottom } = source.getBoundingClientRect();
+          event.currentTarget.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: left, clientY: bottom }));
+        }}>{children}</div>
+    </ContextMenu.Trigger>
+    {open && <ContextMenu.Portal><div className="arc-menu-wash" aria-hidden="true" /></ContextMenu.Portal>}
+    <ContextMenu.Portal>
+      <ContextMenu.Content className="arc-menu-panel" aria-label={label} onCloseAutoFocus={event => {
+        event.preventDefault();
+        const destination = returnFocus.current?.isConnected ? returnFocus.current : area.current;
+        destination?.focus({ preventScroll: true });
+      }}><MenuRows groups={groups} menu={ContextMenu} /></ContextMenu.Content>
+    </ContextMenu.Portal>
+  </ContextMenu.Root>;
+}
 
 export function Menu({ groups, label, icon, iconOnly, variant, contextTarget }: MenuProps) {
-  const [contextOpen, setContextOpen] = useState(false);
-  const target = useRef<HTMLDivElement>(null);
-
-  function activateShortcut(event: KeyboardEvent) {
-    if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.repeat || event.nativeEvent.isComposing) return;
-    if (event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable=true]')) return;
-    const action = groups.flatMap(group => group.actions).find(item => !item.disabled && item.shortcutKey?.toLowerCase() === event.key.toLowerCase());
-    if (action) {
-      event.preventDefault();
-      action.onSelect();
-    }
-  }
-
-  return <div className="arc-menu-owner" onKeyDown={activateShortcut}>
-    {contextTarget && <ContextMenu.Root open={contextOpen} onOpenChange={setContextOpen}>
-      <ContextMenu.Trigger asChild>
-        <div className="arc-menu-target" ref={target} tabIndex={0} onKeyDown={event => {
-          if (event.key !== 'ContextMenu' && !(event.key === 'F10' && event.shiftKey)) return;
-          event.preventDefault();
-          const { left, bottom } = event.currentTarget.getBoundingClientRect();
-          event.currentTarget.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: left, clientY: bottom }));
-        }}>{contextTarget}</div>
-      </ContextMenu.Trigger>
-      {contextOpen && <ContextMenu.Portal><div className="arc-menu-wash" aria-hidden="true" /></ContextMenu.Portal>}
-      <ContextMenu.Portal>
-        <ContextMenu.Content className="arc-menu-panel" aria-label={label} onCloseAutoFocus={event => {
-          event.preventDefault(); target.current?.focus({ preventScroll: true });
-        }}><MenuRows groups={groups} menu={ContextMenu} /></ContextMenu.Content>
-      </ContextMenu.Portal>
-    </ContextMenu.Root>}
+  return <div className="arc-menu-owner" onKeyDown={event => runShortcut(groups, event)}>
+    {contextTarget && <MenuTarget label={label} groups={groups} focusable className="arc-menu-target">{contextTarget}</MenuTarget>}
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild><Button {...{ label, icon, iconOnly, variant }} /></DropdownMenu.Trigger>
       <DropdownMenu.Portal><DropdownMenu.Content className="arc-menu-panel" aria-label={label} align="end" sideOffset={6}>
