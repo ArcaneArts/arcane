@@ -1,5 +1,6 @@
-import { useEffect, useState, type RefObject } from 'react';
-import { Search, SearchX, X } from 'lucide-react';
+import { useEffect, useState, type MouseEvent, type RefObject } from 'react';
+import { Grid2X2, List, Search, SearchX, X } from 'lucide-react';
+import { PreviewCard } from '@arcanearts/react';
 import { entries, type Entry } from './catalog/registry';
 import type { Section } from './catalog/model';
 import { openPlayground } from './navigation';
@@ -41,15 +42,20 @@ export function CatalogSearch({ section, query, onChange, input, dialogOpen }: {
 }
 
 function EntryCard({ entry, visual }: { entry: Entry; visual: boolean }) {
+  function open(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openPlayground(entry);
+  }
+  if (visual && entry.section === 'components') return <li className="entry-card">
+    <PreviewCard href={entry.href} title={entry.title} description={entry.description} aria-haspopup="dialog" onClick={open}
+      preview={<div className="catalog-specimen" data-category={entry.category}><entry.Thumbnail /></div>} />
+  </li>;
   return <li className="entry-card">
     {visual && <div className="entry-art" inert aria-hidden="true" data-agent-hidden><div><entry.Thumbnail /></div></div>}
     <div className="entry-caption">
       {!visual && <entry.icon size={20} strokeWidth={1.6} aria-hidden="true" />}
-      <div><h2><a href={entry.href} aria-haspopup="dialog" onClick={event => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        openPlayground(entry);
-      }}>{entry.title}</a></h2><p>{entry.description}</p></div>
+      <div><h2><a href={entry.href} aria-haspopup="dialog" onClick={open}>{entry.title}</a></h2><p>{entry.description}</p></div>
 
     </div>
   </li>;
@@ -57,6 +63,14 @@ function EntryCard({ entry, visual }: { entry: Entry; visual: boolean }) {
 
 export function IndexView({ section, title, query, clearQuery }: { section: Section; title: string; query: string; clearQuery: () => void }) {
   const [group, setGroup] = useState<typeof filters[number]>('Essentials');
+  const [layout, setLayout] = useState<'grid' | 'list'>(() => {
+    try { return localStorage.getItem('tome-component-layout') === 'list' ? 'list' : 'grid'; }
+    catch { return 'grid'; }
+  });
+  function chooseLayout(next: 'grid' | 'list') {
+    setLayout(next);
+    try { localStorage.setItem('tome-component-layout', next); } catch { /* Storage is optional. */ }
+  }
   const search = query.trim().toLowerCase();
   const terms = search.split(/\s+/);
   const catalog = entries.filter(entry => entry.section === section);
@@ -68,12 +82,17 @@ export function IndexView({ section, title, query, clearQuery }: { section: Sect
     : group === 'Showcase' ? catalog.filter(entry => entry.category === 'Showcase')
     : essentials.flatMap(slug => catalog.filter(entry => entry.slug === slug));
 
-  const visual = !search && (section === 'screens' || group === 'Showcase');
+  const visual = section === 'components' ? layout === 'grid' : !search;
   return <>
     <header className="page-heading gallery-heading"><h1>{title}</h1>
+      <div className="catalog-tools">
       {section === 'components' && !search && <div className="filters" role="group" aria-label="Component collection">
         {filters.map(name => <Button key={name} variant="ghost" size="sm" aria-pressed={name === group} onClick={() => setGroup(name)}>{name}</Button>)}
       </div>}
+      {section === 'components' && <div className="filters" role="group" aria-label="Component layout">
+        <Button variant="ghost" size="icon" aria-label="Grid view" title="Grid view" aria-pressed={layout === 'grid'} onClick={() => chooseLayout('grid')}><Grid2X2 /></Button>
+        <Button variant="ghost" size="icon" aria-label="List view" title="List view" aria-pressed={layout === 'list'} onClick={() => chooseLayout('list')}><List /></Button>
+      </div>}</div>
     </header>
     <p className="sr-only" role="status">{cards.length} {section} found</p>
     {cards.length > 0 ? <ul key={group} ref={enterGroup} data-searching={search ? '' : undefined} className={visual ? 'entry-grid' : 'entry-list'} aria-label={title}>

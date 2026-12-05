@@ -67,6 +67,11 @@ async function check(browserType, address) {
 
     await page.goto(address);
     expect((await cards.allTextContents()).slice(0, 5)).toEqual(['Button', 'Menu', 'List Tile', 'Bottom Tab Bar', 'Sidebar']);
+    await expect(button('Grid view')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.arc-preview-card').first()).toBeVisible();
+    await button('List view').click();
+    await page.reload();
+    await expect(button('List view')).toHaveAttribute('aria-pressed', 'true');
     const [firstRow, secondRow] = await page.locator('.entry-card').evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
     expect(secondRow).toBeGreaterThan(firstRow);
     await expect(page.locator('.entry-art')).toHaveCount(0);
@@ -75,6 +80,8 @@ async function check(browserType, address) {
     await expect(search).toBeFocused();
     await search.fill('progress feedback');
     await expect(cards).toHaveCount(1);
+    await button('Grid view').click();
+    await expect(search).toHaveValue('progress feedback');
     await link('Fancy Progress').press('Enter');
     await expect(dialog).toHaveAccessibleName('Fancy Progress');
     await expect(dialog.getByRole('heading', { name: 'Fancy Progress' })).toBeFocused();
