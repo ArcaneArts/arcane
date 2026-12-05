@@ -13,7 +13,13 @@ Consult this skill before choosing UI components or layouts, even for a quick pr
 - Use the header to identify the current view or object and put key actions within reach. If the object's title is editable, use the editable title as the heading instead of stacking an extra toolbar for secondary metadata above it. Keep the layout aligned with the content. Don't add a row just to fill it.
 - Leave the sidebar footer empty by default. Use it only for a control or information people need while navigating. Don't fill it with static badges, status dots, or implementation details. Put useful secondary metadata with the content it describes, such as in a content footer. If a limitation affects a user's decision, explain it at that point rather than pinning a reminder to the shell. Cut repeated headings and obvious instructions. Use `$unslop` for UI copy.
 
+- In a component catalog, lead with controls people reach for by name. Keep specialty effects searchable without making them the starting point. Give previews a plain stage; add sample content behind a component only when it demonstrates behavior such as backdrop blur. Hovering the stage should not change the specimen.
+
+For a screen with filters, record details and attachments, keep the query and selection in the collection so returning from a detail restores the user’s place. The [review queue recipe](references/review-queue.md) covers component choices, recovery and the Arcane external starter.
+
 ## Stack and visual style
+
+When building with shadcn's UI SDK, follow [the behavior recipe](references/ui-sdk.md). Use SDK parts for interaction and project components and tokens for appearance. Registering browser tools lets agents operate controls; it does not teach them how to design a screen.
 
 - When the stack is open, use React and shadcn. Use `$reactbits` for React Bits integration and as the reference for cards and motion. Adapt components to the app instead of copying demo styling wholesale. Assume `$reactbits` and `$unslop` are available.
 - Support Light, Dark, and System. Default to System and follow live system theme changes while it is selected.
@@ -29,6 +35,8 @@ Consult this skill before choosing UI components or layouts, even for a quick pr
 - Reuse the project's shared list and row components, or define the pattern once if it's missing. Use subtle hover and press fills only where the row itself is actionable, a visible keyboard focus state, and a distinct tint for the current item. Use link semantics for navigation and button semantics for actions. Keep trailing controls independently focusable and operable without also triggering the row. At narrow widths, wrap those controls below the text rather than hiding them or squeezing the label.
 - If people recognize items by their imagery, use artwork-first cards. Let the art fill its frame edge to edge with no inner padding or extra box. Pick a consistent aspect ratio for the set and use a matching placeholder when artwork is missing. Use a rail for one section among several or a grid when browsing the collection is the main task. A screen can use both cards and rows when people scan each group differently.
 
+- Choose the presentation again when the task changes. A visual catalog can open in a preview grid and offer flat rows for people who know the name. Keep the chosen layout when searching or filtering. Both views should open the same item and return to the same results. In a component playground, leave the area around the working example clear unless a boundary explains its size, clipping, or scroll behavior.
+
 ### Put text where people look to identify the item
 
 - When distinct artwork does most of the work, favor a compact caption over the full-bleed image. Put progressive blur behind the text and taper it into sharp art. Darken or lighten the caption area to suit the theme and keep the text legible without turning it into a separate band.
@@ -38,6 +46,7 @@ Consult this skill before choosing UI components or layouts, even for a quick pr
 
 ### Taper blur at the edge
 
+- At the start of a scroll area, keep the top feather inside the bar so the first heading stays sharp. At the end, do the same for the bottom edge. Measure the scroll area the bar belongs to, including after a resize or content change.
 - **Headers.** If a header uses backdrop blur, carry it across the full width behind the controls. When scroll content passes behind it, feather the blur downward past the header into sharp content. Don't replace the feather with a divider. Leave opaque headers alone.
 - **Mobile bottom tab bars.** When page content scrolls behind the tabs, blur it behind the full bar, including the bottom safe area, and feather upward into the page. If the layout keeps content clear of the bar, use the same flat fill as the shell instead of decorative blur.
 - **Mobile flyouts.** When the flyout's own content scrolls under a pinned header or footer, blur that content behind the controls. Feather down from the header and up from the footer. Treat the two edges independently so each feathers only while content runs underneath it. Sample the flyout's scroll content, not the dimmed page behind the flyout. Leave short, non-scrolling flyouts flat.
@@ -99,6 +108,7 @@ Implement the dialog and flyout as the same interaction with the same fields, ac
 - When a group enters, fade its sibling blocks upward in reading order, including large tiles and static or noninteractive cards. Treat each card or section as one unit. Don't cascade its labels and icons separately or pile up delays across nested groups. Keep persistent navigation and immediate feedback out of the queue.
 - Start the first item immediately and overlap the rest so the group reads as one wave. Start each item slightly below its resting position, about 10–12 px, with optional subtle scale from about 98%. A step of about 35 ms is a starting point, not a fixed rule. Cap the delay around 400 ms and start the remaining items together at the cap so even a long grid settles in under a second.
 - For a simple cascade, prefer a shared opt-in CSS pattern over per-item timers or a new motion dependency. Animate opacity and transform without shifting layout. Apply the starting pose during the delay so items don't flash first. Put entrance motion on an outer wrapper if hover or press transforms run inside it.
+- Give the group a stable identity for its destination, folder, or view. A search term or a row’s selected state makes a poor group key because it changes during ordinary use. Test by typing into a populated list midway through an entrance and by moving keyboard focus to a late item.
 - Play the wave when a group first appears or a view is genuinely re-entered. Keep item identities stable so refetches and ordinary re-renders don't replay the wave; newly inserted items can enter on their own. Don't delay access to controls. Show a focused item immediately, and skip both the motion and delays when reduced motion is on.
 
 ## Check the result
