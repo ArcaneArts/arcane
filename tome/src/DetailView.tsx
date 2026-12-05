@@ -1,3 +1,4 @@
+import { titlebarDragRegion } from './windowChrome';
 import { useRef, useState, type PointerEvent } from 'react';
 import { EdgeBlur } from '@arcanearts/react';
 import { Check, Code2, Copy, FileText, Scan, X } from 'lucide-react';
@@ -78,7 +79,7 @@ export function PlaygroundDialog({ entry, onClose, onReturnFocus }: { entry: Ent
       }} onCloseAutoFocus={event => {
         event.preventDefault(); onReturnFocus();
       }}>
-        <header className="playground-header" onPointerDown={startSwipe} onPointerMove={event => {
+        <header className="playground-header" data-tauri-drag-region={titlebarDragRegion} onPointerDown={startSwipe} onPointerMove={event => {
           if (swipe.current?.pointer === event.pointerId) panel?.style.setProperty('--swipe-offset', `${swipeDistance(event)}px`);
         }} onPointerUp={event => {
           const passedThreshold = swipeDistance(event) > 88;
@@ -86,7 +87,7 @@ export function PlaygroundDialog({ entry, onClose, onReturnFocus }: { entry: Ent
           if (passedThreshold) dismiss();
         }} onLostPointerCapture={resetSwipe}>
           <EdgeBlur edge="top" />
-          <div className="playground-inner">
+          <div className="playground-inner" data-tauri-drag-region={titlebarDragRegion}>
             <Dialog.Title ref={title} tabIndex={-1}>{entry.title}</Dialog.Title>
             <Dialog.Close asChild><Button variant="ghost" size="icon" aria-label="Close playground"><X /></Button></Dialog.Close>
           </div>

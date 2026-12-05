@@ -317,3 +317,13 @@ main { outline: none; }
 .navigation-thumbnail strong,.navigation-thumbnail small { display: block; }
 .navigation-thumbnail small { font-size: .75rem; color: var(--arc-muted); }
 .proof-review-note { line-height: 1.55; margin-block-start: 1rem; }
+
+/* The native traffic lights overlay the webview. Only the controls need an
+   inset; the header and its backdrop still span the whole window. */
+.mac-window .topbar-inner { padding-inline-start: max(92px, var(--workspace-gutter)); }
+@media (min-width:641px) {
+  .mac-window .playground-dialog { top: var(--topbar-inset); }
+}
+@media (max-width:640px) {
+  .mac-window .playground-header > .playground-inner { padding-inline-start: 92px; }
+}

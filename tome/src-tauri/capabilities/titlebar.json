@@ -1,0 +1,7 @@
+{
+  "identifier": "mac-titlebar",
+  "description": "Let the empty areas of Tome’s macOS header drag and zoom the window.",
+  "platforms": ["macOS"],
+  "windows": ["main"],
+  "permissions": ["core:window:allow-start-dragging", "core:window:allow-internal-toggle-maximize"]
+}

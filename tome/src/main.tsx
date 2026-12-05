@@ -5,6 +5,9 @@ import '@arcanearts/react/styles.css';
 import './tome.css';
 import App from './App';
 import { startAgentBridge } from './agent';
+import { macWindow } from './windowChrome';
+
+document.documentElement.classList.toggle('mac-window', macWindow);
 
 const unregister = startAgentBridge();
 if (import.meta.hot) import.meta.hot.dispose(unregister);

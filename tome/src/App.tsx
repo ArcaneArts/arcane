@@ -1,3 +1,4 @@
+import { titlebarDragRegion } from './windowChrome';
 import { useEffect, useRef, useState } from 'react';
 import { EdgeBlur } from '@arcanearts/react';
 import { BookOpen, Component, PanelsTopLeft } from 'lucide-react';
@@ -42,7 +43,7 @@ export default function App() {
   }, [entry, page, title]);
 
   return <><div className="shell" ref={setShell}><a className="skip" href="#main" onClick={event => { event.preventDefault(); main.current?.focus(); }}>Skip to content</a>
-    <header className="topbar"><EdgeBlur edge="top" /><div className="topbar-inner">
+    <header className="topbar" data-tauri-drag-region={titlebarDragRegion}><EdgeBlur edge="top" /><div className="topbar-inner" data-tauri-drag-region={titlebarDragRegion}>
       <a className="brand" href="#/components" aria-label="Tome"><img src="./tome.svg" alt="" /><span>Tome</span></a>
       {section && <CatalogSearch section={section} input={search} query={queries[section]} dialogOpen={Boolean(entry)}
         onChange={value => setQueries(current => ({ ...current, [section]: value }))} />}
