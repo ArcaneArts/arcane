@@ -301,3 +301,15 @@ main { outline: none; }
 .specimen-actions { display: flex; align-items: center; gap: .6rem; }
 .catalog-specimen > .arc-nav-sidebar { min-height: auto; }
 .scene-bar-example { width: min(100%,28rem); height: 14rem; }
+
+.navigation-scene { width: 100%; height: min(32rem,65dvh); min-height: 16rem; }
+.scene-content { padding: .25rem clamp(.65rem,2vw,1.5rem) 1.5rem; }
+.scene-content > h3 { font-size: clamp(1.35rem,2vw,1.9rem); font-weight: 620; letter-spacing: -.045em; margin: .4rem .65rem 1rem; }
+.field-cover { display: inline-block; width: 2.2rem; height: 3rem; border-radius: 2px 4px 4px 2px; background: repeating-radial-gradient(ellipse at 0% 95%,transparent 0 4px,#dfd0a9 4.5px 5px,transparent 5.5px 7px),#48726b; box-shadow: inset 3px 0 #0003; }
+.field-cover[data-subject=Photography] { background-color: #4a527b; }
+.field-cover[data-subject=Cartography],.field-cover[data-subject=Wayfinding] { background-color: #975342; }
+.field-cover[data-subject=Botany] { background-color: #57603c; }
+.navigation-thumbnail { display: flex; align-items: center; gap: .9rem; }
+.navigation-thumbnail strong,.navigation-thumbnail small { display: block; }
+.navigation-thumbnail small { font-size: .75rem; color: var(--arc-muted); }
+.proof-review-note { line-height: 1.55; margin-block-start: 1rem; }

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { chromium, webkit, expect } from '@playwright/test';
 import { preview } from 'vite';
+import { checkCatalogScenes } from './check-catalog-scenes.mjs';
 import { checkEdgeBlur } from './check-edge-blur.mjs';
 import { checkLayout, checkSectionAndForm } from './check-layout.mjs';
 import { checkInputs } from './check-inputs.mjs';
@@ -63,7 +64,7 @@ async function check(browserType, address) {
     const search = page.getByRole('banner').getByRole('searchbox');
     const dialog = page.getByRole('dialog');
     const close = button('Close playground');
-    const cards = page.locator('.entry-card a');
+    const cards = page.locator('.entry-card').getByRole('link');
 
     await page.goto(address);
     expect((await cards.allTextContents()).slice(0, 5)).toEqual(['Button', 'Menu', 'List Tile', 'Bottom Tab Bar', 'Sidebar']);
@@ -169,7 +170,7 @@ async function check(browserType, address) {
     await expect(lastCard).toBeFocused();
     await expect.poll(() => page.evaluate(() => scrollY)).toBe(scrollBeforeOpen);
     await library.getByRole('link', { name: 'Screens' }).click();
-    await expect(cards.first()).toHaveText('Inbox');
+    await expect(cards.first()).toHaveText('Field Library');
     await expect(cards.last()).toHaveText('Proof Lab');
     await expect(page.getByRole('main')).toBeFocused();
     await expect(search).toHaveAccessibleName('Search screens');
@@ -203,6 +204,7 @@ async function check(browserType, address) {
     await expect(page.getByRole('table').first()).toBeVisible();
     await link('Edge Blur').click();
     await expect(dialog).toHaveAccessibleName('Edge Blur');
+    await checkCatalogScenes(page, address, { verifyPixels: browserType === chromium });
     await checkLayout(page, address);
     await checkInputs(page, address);
     await checkActions(page, address);
