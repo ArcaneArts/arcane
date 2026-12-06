@@ -13,7 +13,7 @@ function subscribe(notify: () => void) {
 }
 
 export function openPlayground(entry: { section: Section; href: string }) {
-  history.pushState({ tomeCatalog: entry.section }, '', entry.href);
+  history.pushState({ tomeCatalog: entry.section, tomeOrigin: currentRoute() }, '', entry.href);
   window.dispatchEvent(new Event(routeChanged));
 }
 

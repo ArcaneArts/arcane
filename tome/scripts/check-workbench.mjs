@@ -1,3 +1,4 @@
+import { checkLibraryRoutes } from './check-library-routes.mjs';
 import { checkIdentity, checkLoadingAndSlider } from './check-shadcn.mjs';
 import { checkFiles, checkFilters, checkPagination } from './check-proof-controls.mjs';
 import { readFile } from 'node:fs/promises';
@@ -104,15 +105,15 @@ async function check(browserType, address) {
 
     await search.fill('no such component');
     await button('Clear filters').click();
-    await button('Showcase').click();
+    await link('Showcase').click();
     await expect(cards).toHaveCount(2);
     await link('Specimen Frame').click();
     await page.getByLabel('Pattern', { exact: true }).selectOption('plain');
     await expect(dialog.getByRole('region', { name: 'Frame sample' })).toHaveAttribute('data-pattern', 'plain');
     await close.click();
     await expect(cards).toHaveCount(2);
-    await expect(button('Showcase')).toHaveAttribute('aria-pressed', 'true');
-    await button('All').click();
+    await expect(link('Showcase')).toHaveAttribute('aria-current', 'page');
+    await link('All components').click();
     await link('Cycle Button').click();
     await expect(page).toHaveURL(/#\/components\/cycle-button$/);
     await button('View: Grid. Next: List').press('Space');
@@ -131,7 +132,7 @@ async function check(browserType, address) {
     const entries = new URL('../entries/', import.meta.url);
     for (const section of ['components', 'screens']) {
       await go(section);
-      if (section === 'components') await button('All').click();
+      if (section === 'components') await link('All components').click();
       await cards.first().waitFor({ state: 'attached' });
       for (const path of await cards.evaluateAll(items => items.map(anchor => anchor.hash.slice(2)))) {
         const slug = path.split('/').at(-1);
@@ -212,6 +213,7 @@ async function check(browserType, address) {
     await checkFilters(page, address);
     await checkFiles(page, address);
     await checkPagination(page, address);
+    await checkLibraryRoutes(page, address);
     await checkCatalogScenes(page, address, { verifyPixels: browserType === chromium });
     await checkLayout(page, address);
     await checkInputs(page, address);

@@ -2,7 +2,7 @@ Tome is Arcane's working component catalog. **Components** contains the public R
 
 ## Use a specimen
 
-Essentials opens with Button, Menu, List Tile, Bottom Tab Bar, and Sidebar. Choose **All** for the complete library or **Showcase** for workbench helpers. Search always covers the whole current section.
+The Components root opens its essentials collection with Button, Menu, List Tile, Bottom Tab Bar, and Sidebar. Choose **All components** for the complete library or **Showcase** for workbench helpers. Desktop roots open their landing screen and reveal the secondary destinations underneath. On phones, tap a root in the bottom bar and use its section links above the content. Each collection has a shareable address. Search always covers the whole current section.
 
 Use the search in the top bar, or press `/`, to find a component by name, category, or description. Select a result to open its playground. Components opens in Grid on a fresh visit. Hover or focus a preview to expand its caption. On touch, the description is already visible and one tap opens the entry. Select List for flat rows. Search and the collection filters keep your chosen layout, and Tome remembers the choice across visits when storage is available. The address points to that playground, so you can share it. Close it to return to your results without clearing your search.
 
