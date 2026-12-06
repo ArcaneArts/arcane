@@ -10,6 +10,12 @@ export async function checkActions(page, address) {
     const status = dialog.getByRole('status');
     const important = dialog.getByRole('button', { name: 'Mark important' });
     const send = dialog.getByRole('button', { name: 'Send reply' });
+    for (const button of [send, important, dialog.getByRole('button', { name: 'Save draft' })]) {
+      await page.mouse.move(0, 0);
+      const restingFill = await button.evaluate(node => getComputedStyle(node).backgroundColor);
+      await button.hover();
+      await expect(button).toHaveCSS('background-color', restingFill);
+    }
     await important.press('Space');
     await expect(important).toHaveAttribute('aria-pressed', 'true');
     await dialog.getByRole('button', { name: 'Save draft' }).press('Enter');

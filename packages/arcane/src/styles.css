@@ -194,7 +194,6 @@
 .arc-action:disabled { opacity: .5; cursor: not-allowed; }
 .arc-action:focus-visible { outline: 2px solid var(--arc-accent); outline-offset: 3px; }
 .arc-button-panel[data-compact=true] .arc-action { min-height: 32px; padding-inline: .55rem; }
-@media (hover:hover) { .arc-action:not(:disabled):hover { background: color-mix(in srgb, var(--arc-ink) 8%, var(--arc-soft)); } }
 @media (pointer:coarse) { .arc-button-panel .arc-action { min-height: 44px; } }
 .arc-control { box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px; padding: .5rem .7rem; border: 1px solid var(--arc-line); border-radius: var(--arc-radius); background: var(--arc-bg); color: var(--arc-ink); font: inherit; }
 textarea.arc-control { min-height: 5rem; resize: vertical; }
@@ -228,7 +227,13 @@ textarea.arc-control { min-height: 5rem; resize: vertical; }
 .arc-action[data-variant=outline] { border-color: var(--arc-line); background: var(--arc-bg); }
 .arc-action[data-variant=inline] { background: transparent; text-decoration: underline; text-underline-offset: .2em; }
 .arc-action[data-icon-only=true] { aspect-ratio: 1; padding-inline: .55rem; }
-@media (hover:hover) { .arc-action:is([data-variant=solid],[data-variant=outline],[data-variant=inline]):not(:disabled):hover { filter: brightness(.94); } }
+/* Tint each action's existing surface without changing its foreground contrast. */
+@media (hover:hover) {
+  .arc-action:not(:disabled):hover {
+    --arc-hover-tint: color-mix(in srgb, currentColor 6%, transparent);
+    background-image: linear-gradient(var(--arc-hover-tint), var(--arc-hover-tint));
+  }
+}
 @media (pointer:coarse) { .arc-action { min-height: 44px; } }
 .arc-floating-actions { position: relative; display: inline-flex; }
 .arc-floating-actions > .arc-action { border-radius: 999px; }
