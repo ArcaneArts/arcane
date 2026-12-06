@@ -20,3 +20,31 @@ export async function checkIdentity(page, address) {
   await page.getByRole('button', { name: 'Approve proof' }).click();
   await expect(proof.locator('.arc-badge')).toHaveText('Approved for press');
 }
+
+export async function checkLoadingAndSlider(page, address) {
+  await page.goto(address + '/#/components/skeleton');
+  const card = page.locator('.skeleton-proof');
+  const wait = page.locator('.proof-specimen [role=status]');
+  await expect(wait).toHaveText('Proof ready');
+  const before = await card.boundingBox();
+  await page.getByRole('button', { name: 'Reload proof' }).click();
+  await expect(wait).toHaveText('Loading proof');
+  await expect(card.locator('.arc-skeleton')).toHaveCount(3);
+  const after = await card.boundingBox();
+  expect([after.width, after.height]).toEqual([before.width, before.height]);
+  await expect(wait).toHaveText('Proof ready');
+  await page.goto(address + '/#/components/slider');
+  const thumb = page.getByRole('slider', { name: 'Ink opacity' });
+  await thumb.press('End');
+  await thumb.press('ArrowLeft');
+  await expect(thumb).toHaveAttribute('aria-valuetext', '95%');
+  await expect(page.getByAltText('Registration proof')).toHaveCSS('opacity', '0.95');
+  await thumb.press('Home');
+  await expect(thumb).toHaveAttribute('aria-valuenow', '0');
+  await page.locator('.arc-slider-control').click();
+  await expect(thumb).toHaveAttribute('aria-valuenow', '50');
+  await page.getByLabel('Mode', { exact: true }).selectOption('locked');
+  await expect(thumb).toBeDisabled();
+  await page.locator('.arc-slider-control').click({ position: { x: 10, y: 20 } });
+  await expect(thumb).toHaveAttribute('aria-valuenow', '50');
+}

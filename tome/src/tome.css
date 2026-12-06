@@ -328,3 +328,12 @@ main { outline: none; }
 @media (max-width:640px) {
   .mac-window .playground-header > .playground-inner { padding-inline-start: 92px; }
 }
+
+.proof-specimen { width: min(20rem,100%); display: grid; gap: .85rem; justify-items: start; }
+.proof-plate { display: block; width: 100%; height: auto; aspect-ratio: 660 / 216; object-fit: cover; border-radius: var(--arc-radius); }
+.skeleton-proof { width: 100%; }
+.proof-name,.proof-meta { display: flex; align-items: center; min-height: 1.5rem; }
+.proof-name { margin-top: .65rem; }
+.proof-meta { color: var(--arc-muted); font-size: .85rem; }
+.slider-sample { position: relative; height: 5px; border-radius: 5px; background: linear-gradient(to right,var(--arc-accent) 65%,var(--arc-soft) 65%); }
+.slider-sample::after { content: ''; position: absolute; left: 65%; top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%,-50%); background: var(--arc-bg); border: 2px solid var(--arc-accent); }
