@@ -17,7 +17,16 @@ export async function checkNavigation(page, address, { verifyPixels }) {
       await expect(nav.getByRole('button', { name: 'Archive' })).toHaveAttribute('aria-current', 'page');
       await page.getByRole('switch', { name: slug === 'sidebar' ? 'Icon rail' : 'Disable archive' }).check();
       if (slug === 'sidebar') {
-        await nav.getByRole('button', { name: 'Inbox' }).hover();
+        const inbox = nav.getByRole('button', { name: 'Inbox', exact: true });
+        await expect(inbox).toHaveAttribute('aria-expanded', 'false');
+        await expect(nav.getByRole('button', { name: 'Starred' })).toHaveCount(0);
+        await inbox.press('Enter');
+        await expect(inbox).toHaveAttribute('aria-expanded', 'true');
+        await nav.getByRole('button', { name: 'Starred' }).press('Enter');
+        await expect(nav.getByRole('button', { name: 'Starred' })).toHaveAttribute('aria-current', 'page');
+        await inbox.press('Enter');
+        await expect(inbox).toHaveAttribute('aria-current', 'page');
+        await inbox.hover();
         await expect(page.getByRole('tooltip')).toHaveText('Inbox');
       }
       else await expect(nav.getByRole('button', { name: 'Archive' })).toBeDisabled();

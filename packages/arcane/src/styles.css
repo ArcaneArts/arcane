@@ -606,3 +606,21 @@ button.arc-tile-main:disabled { opacity: .5; cursor: not-allowed; }
 .arc-slider-track > span { position: absolute; height: 100%; background: var(--arc-accent); }
 .arc-slider-thumb { display: block; width: 18px; height: 18px; border-radius: 50%; background: var(--arc-bg); border: 2px solid var(--arc-accent); }
 .arc-slider-thumb:focus-visible { outline: 2px solid var(--arc-accent); outline-offset: 3px; }
+
+/* The parent opens the landing page. Only secondary destinations are indented. */
+.arc-nav-branch .arc-nav-link { width: 100%; }
+.arc-nav-branch > .arc-nav-link[aria-expanded=true] { background-color: transparent; color: var(--arc-accent); }
+.arc-nav-links a.arc-nav-link { text-decoration: none; }
+.arc-nav-children { display: grid; grid-template-rows: 1fr; opacity: 1; }
+.arc-nav-children[inert] { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
+.arc-nav-children > div { min-height: 0; overflow: hidden; }
+.arc-nav-children ul { margin: 0; padding: .15rem 0 .35rem 1.5rem; list-style: none; }
+.arc-nav-children .arc-nav-link { min-height: 34px; font-weight: 450; font-size: .83rem; color: var(--arc-muted); }
+.arc-nav-children .arc-nav-link:focus-visible { outline-offset: -2px; }
+.arc-nav-links[data-rail=false] .arc-nav-children .arc-nav-icon { display: none; }
+.arc-nav-links[data-rail=true] .arc-nav-children ul { padding-inline-start: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .arc-nav-children { transition: grid-template-rows 340ms var(--arc-ease), opacity 230ms var(--arc-ease); }
+  .arc-screen-enter { animation: arc-screen-reveal 340ms var(--arc-ease); }
+}
+@keyframes arc-screen-reveal { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } }
