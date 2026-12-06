@@ -63,6 +63,11 @@ When building with shadcn's UI SDK, follow [the behavior recipe](references/ui-s
 
 ## Navigation
 
+For a sidebar with related screens, make each named root open its landing view. Give the landing view the hero content; omit a duplicate “Home” or “Overview” subtab. Reveal only that root’s secondary destinations in a short indented list on the same surface. Selecting a child keeps its parent expanded; selecting the root returns directly to the landing view. Accent the active parent and give the current child a quiet selection fill.
+
+Animate the nested list’s height and opacity with a quick exponential ease-out. Remove closing links from keyboard and accessibility navigation immediately. A short blur/fade can introduce the new content while the sidebar and header stay sharp and stationary. Replay on destination changes, keep it still on edits or ordinary rerenders, and switch immediately with reduced motion. At phone widths, keep the active section when changing layout and provide direct access to both its root and siblings.
+
+
 Choose the layout by available width, not device type. A desktop window or split view at phone width uses the phone layout, including its flyouts.
 
 | Layout | Primary navigation | Modal presentation |
