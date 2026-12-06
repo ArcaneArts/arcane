@@ -129,3 +129,5 @@ Agents that write code learn from the same entries, props and checks as people. 
 ## Catalog styling
 
 The library owns its CSS tokens in `packages/arcane/src/styles.css`. Tome maps shadcn's theme to those tokens in `tome/src/theme.css`. Use the local shadcn controls in `tome/src/components/ui` for the shell. The shared playground has a plain surface. Hover, press, and focus feedback belong to the component being tested.
+
+In [Edition House](entries/edition-house/README.md), each book opens on its cover. Its sidebar reveals only the secondary pages. Select a different edition to see one branch fold away while the other opens. The content blur/fade leaves navigation and the header sharp. On a phone, switch editions from the menu and sections from the bottom tabs.

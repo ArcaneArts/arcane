@@ -28,3 +28,7 @@ export function Studio() {
 Tab through the visible navigation, then use Enter or Space to select. Escape closes the drawer without switching sections and returns focus to its opener. The scroll bars use `EdgeBlur`; no second navigation is exposed to assistive technology at the same width.
 
 Adapts legacy `lib/component/navigation/{bottom_navigation_bar,sidebar}.dart` and `lib/component/screen/navigation_screen.dart`. The web version leaves routing and retained section state to its caller instead of keeping every destination mounted in an `IndexedStack`.
+
+### Editions with secondary pages
+
+Pass sidebar items with a one-level `children` array to give a destination secondary pages. Use a unique ID for each page, and render the landing content for the root ID. In a narrow tab layout the menu opens the destination tree and the tabs belong to the active parent. For a complete example, open Edition House in Screens. Keep data that must survive navigation above the keyed content area.

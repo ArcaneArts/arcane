@@ -624,3 +624,6 @@ button.arc-tile-main:disabled { opacity: .5; cursor: not-allowed; }
   .arc-screen-enter { animation: arc-screen-reveal 340ms var(--arc-ease); }
 }
 @keyframes arc-screen-reveal { from { opacity: 0; filter: blur(6px); transform: translateY(6px); } }
+@container arcane-navigation (max-width: 36rem) {
+  .arc-nav[data-nested=true][data-narrow=tabs] .arc-nav-menu { display: inline-flex; }
+}

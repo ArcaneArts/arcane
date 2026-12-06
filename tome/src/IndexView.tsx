@@ -10,7 +10,7 @@ import { Button } from './components/ui/button';
 
 const essentials = ['button', 'menu', 'list-tile', 'bottom-tab-bar', 'sidebar', 'search-field', 'form-field', 'selector', 'adaptive-dialog', 'toast-stack', 'data-table', 'empty-state'];
 /** Complete everyday flows first; the effects showcase last. */
-const screenOrder = ['field-library', 'project-studio', 'inbox', 'edition-form', 'studio-chat', 'print-queue', 'reading-desk', 'proof-lab'];
+const screenOrder = ['field-library', 'edition-house', 'project-studio', 'inbox', 'edition-form', 'studio-chat', 'print-queue', 'reading-desk', 'proof-lab'];
 const screenRank = (slug: string) => { const rank = screenOrder.indexOf(slug); return rank === -1 ? screenOrder.length : rank; };
 
 export function CatalogSearch({ section, query, onChange, input, dialogOpen }: {

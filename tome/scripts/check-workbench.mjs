@@ -1,4 +1,4 @@
-import { checkLibraryRoutes } from './check-library-routes.mjs';
+import { checkEditionHouse, checkLibraryRoutes } from './check-library-routes.mjs';
 import { checkIdentity, checkLoadingAndSlider } from './check-shadcn.mjs';
 import { checkFiles, checkFilters, checkPagination } from './check-proof-controls.mjs';
 import { readFile } from 'node:fs/promises';
@@ -214,6 +214,7 @@ async function check(browserType, address) {
     await checkFiles(page, address);
     await checkPagination(page, address);
     await checkLibraryRoutes(page, address);
+    await checkEditionHouse(page, address);
     await checkCatalogScenes(page, address, { verifyPixels: browserType === chromium });
     await checkLayout(page, address);
     await checkInputs(page, address);
