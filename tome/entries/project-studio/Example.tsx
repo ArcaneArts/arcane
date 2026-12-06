@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { AdaptiveDialog, AdaptiveNavigation, Breadcrumbs, Button, Combobox, EmptyState, FilePicker, ListTile, Popover, SearchField } from '@arcanearts/react';
+import { AdaptiveDialog, AdaptiveNavigation, Avatar, Badge, Breadcrumbs, Button, Combobox, EmptyState, FilePicker, ListTile, Popover, SearchField } from '@arcanearts/react';
 import { enterGroup } from '@arcanearts/react/motion';
 import { Layers3 } from 'lucide-react';
 import './review-queue.css';
@@ -44,10 +44,13 @@ export default function ReviewQueue({ projects, reviewers, groups = true, projec
       </Popover></>}>
     <div className="review-desk"><h3 tabIndex={-1} ref={heading}>Proof desk</h3>
       {visible.length ? <ul aria-label="Proofs" key={project.id} ref={enterGroup} data-searching={query || ownerId ? '' : undefined}>
-        {visible.map(item => <li key={item.id}><ListTile mode="action" popup="dialog" title={item.title}
-          description={(approved.has(item.id) ? 'Approved for press' : 'Awaiting review') + ' · ' +
-            (reviewers.find(owner => owner.id === item.ownerId)?.name ?? 'Unassigned')} leading={<Layers3 size={19} />}
-          onPress={() => setProofId(item.id)} /></li>)}
+        {visible.map(item => {
+          const owner = reviewers.find(person => person.id === item.ownerId)?.name ?? 'Unassigned';
+          const ready = approved.has(item.id);
+          return <li key={item.id}><ListTile mode="action" popup="dialog" title={item.title} description={owner}
+            leading={<Avatar name={owner} decorative />} trailing={<Badge tone={ready ? 'accent' : 'neutral'}>{ready ? 'Approved for press' : 'Awaiting review'}</Badge>}
+            onPress={() => setProofId(item.id)} /></li>;
+        })}
       </ul> : <EmptyState title="No matching proofs" description="Change the title search or reviewer filter." />}
     </div>
   </AdaptiveNavigation>

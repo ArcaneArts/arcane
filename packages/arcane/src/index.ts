@@ -51,3 +51,5 @@ export * from './Combobox';
 export * from './FilePicker';
 export * from './InlineAlert';
 export * from './Pagination';
+export * from './Avatar';
+export * from './Badge';

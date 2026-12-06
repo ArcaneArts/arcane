@@ -1,3 +1,4 @@
+import { checkIdentity } from './check-shadcn.mjs';
 import { checkFiles, checkFilters, checkPagination } from './check-proof-controls.mjs';
 import { readFile } from 'node:fs/promises';
 import { chromium, webkit, expect } from '@playwright/test';
@@ -206,6 +207,7 @@ async function check(browserType, address) {
     await expect(page.getByRole('table').first()).toBeVisible();
     await link('Edge Blur').click();
     await expect(dialog).toHaveAccessibleName('Edge Blur');
+    await checkIdentity(page, address);
     await checkFilters(page, address);
     await checkFiles(page, address);
     await checkPagination(page, address);
